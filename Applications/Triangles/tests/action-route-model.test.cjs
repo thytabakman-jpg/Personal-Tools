@@ -3,12 +3,12 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
-const source=fs.readFileSync(path.join(__dirname,'../src/components/runtime/terminal-objects.js'),'utf8');
+const source=fs.readFileSync(path.join(__dirname,'../src/components/runtime/object-geometry.js'),'utf8');
 const start=source.indexOf('function terminalProgress(');
-const end=source.indexOf('function reviewedTerminalGlyph(',start);
+const end=source.length;
 assert.ok(start>=0&&end>start,'production route model exists');
 const context=vm.createContext({Math});
-vm.runInContext(fs.readFileSync(path.join(__dirname,'../src/components/runtime/object-geometry.js'),'utf8')+source.slice(start,end),context);
+vm.runInContext(source,context);
 const route=JSON.parse(JSON.stringify(context.actionRouteModel()));
 test('action route is ordered and nondegenerate',()=>{
  assert.equal(route.points.length,5);

@@ -23,17 +23,17 @@
  * - Build, tests and publication: Applications/Triangles/README.md.
  *
  * TERMINAL REVIEW CONTRACT
- * - All 27 canonical identities use reviewedTerminalGlyph in terminal-objects.js; terminalGlyph
+ * - All 27 canonical identities use reviewedTerminalGlyph in object-rendering.js; terminalGlyph
  *   retains only a generic fallback for identities outside that registry.
  * - terminalCoordinateContract owns XYZ projection, camera-space depth and
- *   intentional screen-aligned overlays. terminal-objects.js owns terminal
- *   faces, loops and route painting; do not reintroduce projectors.
+ *   intentional screen-aligned overlays. object-geometry.js owns terminal
+ *   faces and loops; object-rendering.js composes route painting; do not reintroduce projectors.
  * - The canonical cases use authored XYZ geometry with screen-aligned labels.
  *   Possibility and Choice render XYZ indirectly through drawModalAlternatives.
  *   A projected line alone does not establish volumetric form: evaluate
  *   silhouette, occlusion, lighting and conceptual legibility in motion.
  * - Terminal semantic models: modalAlternativesModel and necessityContextsModel
- *   in terminal-objects.js;
+ *   in object-geometry.js;
  *   visual changes must retain alternative/commitment/invariant distinctions.
  * - Paint order and Gallery camera forwarding are integration contracts;
  *   changing the glyph projector alone cannot establish Gallery parity.
@@ -53,7 +53,7 @@
  *    Relationship semantics, animation, depth presentation and clearances.
  * 6. registerSceneLabelHits -> sceneRelationshipIndex -> drawScene
  *    Label-hit registration, relationship lookup and scene composition.
- * For terminal models and fallback, open terminal-objects.js; artwork is in named object files
+ * For shared object models use object-geometry.js; fallback is in object-rendering.js
  * and follow its local AI navigation map.
  *
  * COORDINATE CONTRACT
@@ -419,7 +419,7 @@ function drawLeafDive(k,interactive=true){
  if(interactive){hit=[];edgeHit=[];}
  if(raw>=1&&motion)leafTransition=null;
 }
-// Terminal composition and fallback are defined in terminal-objects.js.
+// Terminal composition and fallback are defined in object-rendering.js.
 // === Return emphasis ===
 // Emphasize the restored child only once the parent has settled.
 function drawReturnContext(){

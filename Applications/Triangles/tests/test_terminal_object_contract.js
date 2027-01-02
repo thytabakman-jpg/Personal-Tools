@@ -6,7 +6,7 @@ const path=require('node:path');
 const vm=require('node:vm');
 const runtime=path.resolve(__dirname,'../src/components/runtime');
 const read=name=>fs.readFileSync(path.join(runtime,name),'utf8');
-const source=read('terminal-objects.js');
+const source=read('object-rendering.js');
 const definitions=read('object-definitions.js');
 const artwork=Object.fromEntries(fs.readdirSync(runtime).filter(n=>n.endsWith('-object.js')).map(n=>[n,read(n)]));
 const bundle=[read('object-definitions.js'),read('object-geometry.js'),...Object.values(artwork),source].join('\n');

@@ -5,8 +5,8 @@
  * Outputs: validated detail-object lookup and parent/child relationships.
  * Invariants: Graph spaces own anchors; detail content owns descendants;
  * parent validation is iterative rather than depth-limited.
- * Terminal identity dispatch lives in runtime/terminal-objects.js:
- * REVIEWED_TERMINAL_IDENTITIES and reviewedTerminalGlyph().
+ * Terminal identities and artwork dispatch live in runtime/object-definitions.js;
+ * reviewedTerminalGlyph() composes paint state in runtime/object-rendering.js.
  * Navigation: Applications/Triangles/Documentation/Terminal Object Audit.md.
  */
 function tdObjectIndex(records,anchors){

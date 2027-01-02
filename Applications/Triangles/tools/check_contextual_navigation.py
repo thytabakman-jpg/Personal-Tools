@@ -24,7 +24,7 @@ SYMBOLS = {
         ("cameraVector", "project", "drawScene"),
     "Applications/Triangles/src/components/runtime/object-geometry.js":
         ("objectSpatialPainter",),
-    "Applications/Triangles/src/components/runtime/terminal-objects.js":
+    "Applications/Triangles/src/components/runtime/object-rendering.js":
         ("reviewedTerminalGlyph", "terminalGlyph"),
     "Applications/Triangles/src/components/runtime/semantic-geometry.js":
         ("semanticSpec", "semanticProject"),
@@ -65,7 +65,7 @@ manifest = json.loads((ROOT / "Applications/Triangles/src/manifest.json").read_t
 loaded = set(manifest.get("js", ()))
 for path in (
     "components/runtime/geometry.js",
-    "components/runtime/terminal-objects.js",
+    "components/runtime/object-rendering.js",
     "components/runtime/semantic-geometry.js",
     "components/runtime/animation.js",
     "components/runtime/presentation-display.js",

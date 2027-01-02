@@ -61,7 +61,7 @@ function rotateKey(r,key){
  else return false;
  return true;
 }
-const sourceName=r=>r.kind==='glyph'?'terminal-objects.js':r.kind==='gyro'||r.kind==='tetra'?'semantic-geometry.js':r.kind==='pad'||r.kind==='axis'?'pad.js':'geometry.js';
+const sourceName=r=>r.kind==='glyph'?'object-rendering.js':r.kind==='gyro'||r.kind==='tetra'?'semantic-geometry.js':r.kind==='pad'||r.kind==='axis'?'pad.js':'geometry.js';
 // Record camera state belongs to each card; no shared camera singleton.
 const defaults = () => ({
   yaw: 0, pitch: 0, roll: 0, zoom: 1, panX: 0, panY: 0,

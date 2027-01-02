@@ -89,7 +89,7 @@ function installTriangleIsolatedView(spec) {
     }
   }
 
-  // === Camera and paint dispatch (geometry.js, semantic-geometry.js, terminal-objects.js) ===
+  // === Camera and paint dispatch (geometry.js, semantic-geometry.js, object-rendering.js) ===
   function paint(){
     hit=[];edgeHit=[];
     const centre={x:W/2,y:H/2};

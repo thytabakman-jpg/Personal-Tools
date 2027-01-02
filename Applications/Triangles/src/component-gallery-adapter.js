@@ -1,7 +1,7 @@
 /* Drawing Library consumer adapter. The UI owns its existing review IDs,
  * notes, filters, camera controls and timeline. Native renderers own painting.
  * No dependency on Study Guide HTML or private repository credentials.
- * Canonical geometry: src/components/runtime/geometry.js (cameraVector, project); src/components/runtime/terminal-objects.js (reviewedTerminalGlyph).
+ * Canonical geometry: src/components/runtime/geometry.js (cameraVector, project); src/components/runtime/object-rendering.js (reviewedTerminalGlyph).
  * Navigation: Applications/Triangles/README.md and Documentation/Terminal Object Audit.md.
  * This adapter forwards camera and timeline state; it is not a second glyph renderer.
  * API: nativeId maps identities; mount owns transport; render reuses by host;

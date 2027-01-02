@@ -2,13 +2,13 @@
 
 **Purpose:** Explain how terminal glyphs are authored, why many still look flat, and how to make their geometry, motion and interaction teach the underlying concepts. For build, publishing and live verification, use the [Triangles README](../README.md). This file is a technical reference, **not** a second release checklist.
 
-**Direct code route (search these exact symbols):** [`cameraVector()`](../src/components/runtime/geometry.js) rotates 3D coordinates → [`projectCameraVector()`](../src/components/runtime/geometry.js) projects at a caller-owned anchor and scale → [`project()`](../src/components/runtime/geometry.js) supplies viewport anchoring → [`reviewedTerminalGlyph()`](../src/components/runtime/terminal-objects.js) paints the 27 reviewed identities → [`terminalGlyph()`](../src/components/runtime/terminal-objects.js) provides the caller/fallback boundary → [`NativeTriangleGallery.mount()`](../src/component-gallery-adapter.js) forwards Gallery state. The [Triangles README](../README.md) owns the release process.
+**Direct code route (search these exact symbols):** [`cameraVector()`](../src/components/runtime/geometry.js) rotates 3D coordinates → [`projectCameraVector()`](../src/components/runtime/geometry.js) projects at a caller-owned anchor and scale → [`project()`](../src/components/runtime/geometry.js) supplies viewport anchoring → [`reviewedTerminalGlyph()`](../src/components/runtime/object-rendering.js) paints the 27 reviewed identities → [`terminalGlyph()`](../src/components/runtime/object-rendering.js) provides the caller/fallback boundary → [`NativeTriangleGallery.mount()`](../src/component-gallery-adapter.js) forwards Gallery state. The [Triangles README](../README.md) owns the release process.
 
 ## Authoritative implementation
 
 | Concern | Source |
 | --- | --- |
-| Reviewed terminal identity dispatch and glyph artwork | [terminal-objects.js](../src/components/runtime/terminal-objects.js) |
+| Reviewed terminal identity dispatch and glyph artwork | [object-rendering.js](../src/components/runtime/object-rendering.js) |
 | Camera and Canvas projection | [geometry.js](../src/components/runtime/geometry.js) |
 | Semantic layouts and special dimensional models | [semantic-geometry.js](../src/components/runtime/semantic-geometry.js) |
 | Animation clocks and transitions | [animation.js](../src/components/runtime/animation.js) |
@@ -36,7 +36,7 @@ The application already has a native 3D camera and perspective projection in [ge
 | Action process | Choice, Planning, Execution, Repetition, Automaticity | Show selecting, anticipating, acting, repeating and cue-driven automatic action |
 | Reactive | Orienting, Approach, Defence | Show attention, movement toward and distinct threat responses |
 
-The inventory describes **conceptual families**, not a current visual-quality score. Inspect [terminal-objects.js](../src/components/runtime/terminal-objects.js) for the current implementation before deciding an object is still flat.
+The inventory describes **conceptual families**, not a current visual-quality score. Inspect [object-rendering.js](../src/components/runtime/object-rendering.js) for the current implementation before deciding an object is still flat.
 
 ## Executable terminal contract checks
 
@@ -144,48 +144,11 @@ length, shifting internodes away from the intended anatomical positions.
 The action-potential pulse still uses true XYZ arc length, independently
 of sheath placement. No other identity's artwork was altered.
 
-## Machine-readable identity comparison index
+## Identity and artwork navigation
 
-`TERMINAL_OBJECT_CONTRACTS` in `terminal-objects.js` provides one immutable
-record for each of the 27 reviewed identities, with `intent`, `geometry`
-and `invariant` fields. This is a navigation and comparison index, **not**
-a second artwork registry or a rendering selector. The original identity
-dispatch, coordinates, animation, camera, colours and labels remain owned by
-the existing family cases.
+[object-definitions.js](../src/components/runtime/object-definitions.js) owns the 27 identity contracts and `paintTerminalObject()` dispatch. Named `*-object.js` files own their individual artwork. [object-geometry.js](../src/components/runtime/object-geometry.js) owns shared spatial models and painting primitives; [object-rendering.js](../src/components/runtime/object-rendering.js) composes paint state and provides the fallback.
 
-Every actual artwork case now carries the same review-order marker:
-**intent → parameters → XYZ geometry → motion → rendering → labels →
-invariant**. The three valence identities have three independent index
-entries but share one existing artwork case, yielding 25 case markers.
-The executable contract test checks the complete identity-to-index mapping,
-immutable records and all case markers. To add or rename a reviewed identity,
-update the existing identity registry, its artwork case and this index
-together.
-
-## Uniform code outline for all 27 reviewed objects
-
-The source of truth remains `terminal-objects.js`. Each reviewed case now carries
-a concise **XYZ geometry** and **invariant** navigation comment. The shared case
-contract is **intent → parameters → XYZ geometry → motion → rendering → labels
-→ invariants**. These are reading and authoring stages, not mandatory new
-functions, new files or a shared shape template. Existing coordinates, paint
-order, motion, colours and labels remain individual to each object.
-
-**AI review route:** locate `REVIEWED_TERMINAL_IDENTITIES`, then
-`paintTerminalConcepts`, `paintTerminalExperience` or
-`paintTerminalActions`; find the identity's `case` and its geometry/invariant
-comment. Shared calculations belong in `terminalCompositionHelpers` or
-pure semantic models only when mathematics and meaning genuinely match.
-`terminalSpatialPainter` owns XYZ painting, not camera projection.
-
-**Qualification matrix for every identity:** exact dispatch coverage; finite
-XYZ coordinates; connected or deliberately separated paths; stable reduced
-motion; front, side, rear and edge-on camera views; small and expanded radii;
-native standalone, Gallery and OBS output. Add identity-specific assertions:
-Neural branch connectivity and distance-based axon progression; Value finite
-face normals; Planning/Execution continuous route sampling; modal branch
-selection; Defence six distinct still-mode responses. Static source inspection
-alone cannot certify visual quality or publication.
+For each identity, retain its meaning, XYZ geometry, motion, labels and reduced-motion pose. Check small and expanded views, camera rotation and the shared standalone, Gallery and OBS consumers. Static source inspection alone cannot establish visual quality.
 
 ## Terminal object visual quality standard
 
@@ -232,7 +195,9 @@ Read the current implementation, apply the five-part design contract to the high
 ## Repair ownership
 
 - `geometry.js`: canonical camera, projection, relationship path sampling/Canvas painting and scene composition.
-- `terminal-objects.js`: explicit 27-identity registry, semantic models, shared spatial painter, `terminalCompositionHelpers()`, reviewed glyph compositions and compatibility fallback.
+- `object-definitions.js`: identity contracts and artwork dispatch.
+- `object-geometry.js`: shared spatial models, motion parameters and painter.
+- `object-rendering.js`: shared composition, motion context and fallback.
 - `semantic-geometry.js`: four-peer Ought group layout, hit targets and sixteen research illustrations; semantic dive transitions live in `navigation.js`.
 - `animation.js`: native phase and frame timing, `RELATION_MOTION`, `relationMotion()` and `relationGlyphFrame()` choreography.
 - `visual-definitions.js`: authored `RELATION_GLYPH_PATHS` silhouettes consumed by animation and geometry.

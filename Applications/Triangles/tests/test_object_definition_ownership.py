@@ -18,7 +18,7 @@ class ObjectDefinitionOwnershipTests(unittest.TestCase):
     def setUpClass(cls):
         cls.definitions = (RUNTIME / "object-definitions.js").read_text(encoding="utf-8")
         cls.graph = (SRC / "components" / "model" / "graph.js").read_text(encoding="utf-8")
-        cls.terminal = (RUNTIME / "terminal-objects.js").read_text(encoding="utf-8")
+        cls.terminal = (RUNTIME / "object-rendering.js").read_text(encoding="utf-8")
         cls.geometry = (RUNTIME / "object-geometry.js").read_text(encoding="utf-8")
         cls.semantic = (RUNTIME / "semantic-geometry.js").read_text(encoding="utf-8")
         cls.manifest = json.loads((SRC / "manifest.json").read_text(encoding="utf-8"))["js"]
@@ -26,14 +26,14 @@ class ObjectDefinitionOwnershipTests(unittest.TestCase):
     def test_manifest_loads_contracts_before_both_renderers(self):
         owner = "components/runtime/object-definitions.js"
         self.assertEqual(self.manifest.count(owner), 1)
-        for renderer in ("components/runtime/terminal-objects.js",
+        for renderer in ("components/runtime/object-rendering.js",
                          "components/runtime/semantic-geometry.js"):
             self.assertLess(self.manifest.index(owner), self.manifest.index(renderer))
 
     def test_shared_geometry_loads_before_artwork(self):
         owner = "components/runtime/object-definitions.js"
         helpers = "components/runtime/object-geometry.js"
-        painter = "components/runtime/terminal-objects.js"
+        painter = "components/runtime/object-rendering.js"
         self.assertEqual(self.manifest.count(helpers), 1)
         self.assertLess(self.manifest.index(owner), self.manifest.index(helpers))
         self.assertLess(self.manifest.index(helpers), self.manifest.index(painter))

@@ -12,8 +12,8 @@ The editable runtime is assembled in the exact order specified by [../../manifes
 | `object-hit.js` | Object hit testing |
 | `geometry.js` | Main Canvas camera, projection, drawing primitives and scene composition |
 | `object-definitions.js` | Canonical object contracts and terminal and Ought detail artwork dispatch |
-| `object-geometry.js` | Shared 3D object geometry and painter |
-| `terminal-objects.js` | Terminal motion, composition and fallback; artwork lives in named object files |
+| `object-geometry.js` | Shared 3D object geometry, semantic models, motion parameters and painter |
+| `object-rendering.js` | Terminal composition, motion context and fallback; artwork lives in named object files |
 | `labels.js` | Runtime label presentation |
 | `pad.js` | On-screen navigation pad |
 | `semantic-geometry.js` | Semantic stage geometry |
