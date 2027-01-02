@@ -35,9 +35,11 @@ def source_locations():
             raise SystemExit(f"Invalid canonical source for {key}: {path}")
         return path
     docs = resolve("library-runtime")
-    for key in ("catalogues-and-mappings", "library-scripts", "templates"):
+    for key in ("catalogues-and-mappings", "templates"):
         if resolve(key) != docs:
             raise SystemExit(f"Unsupported source move: {key}")
+    if resolve("library-scripts") != pathlib.Path(__file__).resolve().parent / "tools":
+        raise SystemExit("Library tools ownership mismatch")
     if resolve("artwork-drawings") != docs / "Drawings":
         raise SystemExit("Artwork source relocation requires staging support")
     if resolve("artwork-feedback") != docs / "Feedback":
