@@ -627,7 +627,7 @@ function paintSceneLabels(k,pts,labelItems,interactive,localEdgeHits,departAlpha
             const relation=labelItems.find(a=>a.id==='edge:Discrepancy');
             if(portal?.length&&relation)relation.avoidPortal=portal;
         }
-        const placed=layoutSceneLabels(k,labelItems);
+        const placed=layoutSceneLabels(k,labelItems,k==='PAD'?labelBands():undefined);
         if (interactive) registerSceneLabelHits(placed, localEdgeHits);
         for(const a of placed)if(a.visible){
             if(!a.departing){renderSceneLabel(a);continue;}
