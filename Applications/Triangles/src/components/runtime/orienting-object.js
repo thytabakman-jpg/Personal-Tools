@@ -7,6 +7,7 @@ function paintOrientingObject(state){
    const attention=spatialMix([model.focusStart[0],0,-.19],b,u);
    agent(a,.18);shell(b,.16,.46);spatialNode(b,.09);
    spatialLoop(a,.24,'yz',.22);
-   arrow(a,attention,.70*o,1.2);shell(attention,.15,.62*o);
+   // The agent stays fixed; a prominent attention vector turns to the stimulus.
+   arrow(a,attention,.95*o,1.7);shell(attention,.17,.72*o);
    lab([0,.80],'Attention shifts');
 }

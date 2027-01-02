@@ -29,14 +29,15 @@ function paintNeuralObject(state){
     for(let j=1;j<branch.length;j++)
      spatialLine(branch[j-1],branch[j],.86-j*.09,Math.max(.7,2.4-j*.46-(i>3?.2:0)));
    });
-   art.ellipsoid(soma,[.20,.17,.15],undefined,.84);
-   spatialNode(soma,.16,.78);
-   spatialNode([-.39,.02,.055],.064,.88); // nucleus, offset within soma
+   // Stronger soma silhouette and clearly secondary nucleus aid recognition.
+   art.ellipsoid(soma,[.22,.19,.17],undefined,.96);
+   spatialNode(soma,.17,.85);
+   spatialNode([-.39,.02,.055],.05,.72); // nucleus, offset within soma
    const hillock=[[-.19,-.025,.012],[-.11,-.04,.035]];
    spatialPath([soma,...hillock],.95,2.6);
    const axon=[hillock[1],[.07,-.07,.07],[.25,-.055,.11],
     [.43,-.075,.09],[.60,-.055,.14],[.74,-.07,.18]];
-   spatialPath(axon,.89,1.35);
+   spatialPath(axon,.95,1.9);
    // Separate sheath internodes, with visible unmyelinated Ranvier gaps.
    // Small paired contours imply thickness without false ring connections.
    const axonDistances=terminalArcDistances(axon);
@@ -56,7 +57,7 @@ function paintNeuralObject(state){
     // Sample each crossed polyline vertex so the sheath follows the axon
     // instead of cutting diagonally across its bends.
     const sheath=[p,...axon.filter(v=>v[0]>start&&v[0]<end),q];
-    spatialPath(sheath,.95,4.1);
+    spatialPath(sheath,.95,4.4);
     spatialNode(p,.028,.45);spatialNode(q,.028,.45);
    }
    const terminal=[
@@ -70,7 +71,7 @@ function paintNeuralObject(state){
    terminal.forEach(branch=>spatialNode(branch.at(-1),.038,.92));
    // The action potential follows the axon, never the dendrites backwards.
    const pulse=unit((phase-.24)/.65);
-   if(pulse>0&&pulse<1)spatialNode(actionSpatialPoint(axon,axonDistances,pulse),.047,.92,c);
+   if(pulse>0&&pulse<1)spatialNode(actionSpatialPoint(axon,axonDistances,pulse),.075,1,c);
    lab([-.39,.78],'Soma · dendrites');
    lab([.53,.78],'Myelinated axon');
 }
