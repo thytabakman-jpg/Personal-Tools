@@ -4,7 +4,7 @@
 
 ### Start here: change → live website
 
-A request explicitly including **live publication** includes both implementation and publication. Work on source repairs continues independently when publication capability is unavailable; do not conflate source completion with a live release.
+For an authorised Triangles or Gallery repository repair, the default completion route includes scoped verification, integration into `main`, qualified publication and live read-back. A source-only assessment or explicitly requested unpublished experiment is an exception, not the default. Work on independent source repairs continues when publication capability is unavailable, but report the release milestone as incomplete rather than treating a draft PR as finished. A larger unfinished quality target does not block merging and publishing independently qualified repairs. Do not create an extra review or approval gate merely because further improvements remain.
 
 1. **Inspect before implementing:** identify the existing canonical subsystem, its entry point, camera/projection, animation, component identities, tests and all consumers. **Reuse the installed subsystem first; do not introduce parallel projection, rendering, camera, transport or publication infrastructure for a local artwork repair.** Then edit the canonical [source directory](../src/) files. Gallery uses the shared renderer, not a second artwork implementation.
 2. Run the focused tests and repair failures. For a complete standalone release, prepare the existing release candidate on authorised Windows with Python, Node 22 and Edge:
