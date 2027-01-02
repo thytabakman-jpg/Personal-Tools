@@ -13,17 +13,29 @@
   const views=new WeakMap();
 
   // === Identity mapping ===
+  // Contract: never transmit an incomplete or ambiguous identity to the iframe.
+  // A malformed Gallery record is a data error, not a request for a default scene.
+  function identityPart(value, field) {
+    if (typeof value !== 'string' || !value.trim() || value !== value.trim() ||
+        value.includes(':')) {
+      throw TypeError('Invalid Gallery identity field: ' + field);
+    }
+    return value;
+  }
   function nativeId(r){
     if (!r || typeof r.kind !== 'string') throw TypeError('Gallery record kind is required');
     switch(r.kind){
-      case 'triangle':return 'space:'+r.key;
-      case 'gyro':return 'space:Is';
-      case 'tetra':return 'group:Ought:Four';
-      case 'pad':return 'space:Feelings';
-      case 'axis':return 'axis:Feelings:'+r.key;
-      case 'glyph':return 'glyph:'+r.key;
-      case 'relation':return 'edge:'+r.space+':'+r.edge.a+':'+r.edge.b;
-      default:throw Error('No canonical viewer identity: '+r.kind);
+      case 'triangle': return 'space:' + identityPart(r.key, 'key');
+      case 'gyro': return 'space:Is';
+      case 'tetra': return 'group:Ought:Four';
+      case 'pad': return 'space:Feelings';
+      case 'axis': return 'axis:Feelings:' + identityPart(r.key, 'key');
+      case 'glyph': return 'glyph:' + identityPart(r.key, 'key');
+      case 'relation':
+        if (!r.edge || typeof r.edge !== 'object') throw TypeError('Gallery relation requires an edge');
+        return 'edge:' + identityPart(r.space, 'space') + ':' +
+          identityPart(r.edge.a, 'edge.a') + ':' + identityPart(r.edge.b, 'edge.b');
+      default: throw Error('No canonical viewer identity: ' + r.kind);
     }
   }
   // === Mount and state forwarding (component-transport.js) ===
