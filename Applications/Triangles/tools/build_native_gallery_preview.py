@@ -73,6 +73,8 @@ def build_metadata():
 def build(template):
     """Embed authored assets, metadata and release identity into the page."""
     interface = read_gallery_asset("Triangle Gallery Interface.js", r"</script")
+    catalogue = read_gallery_asset("Triangle Gallery Catalogue.js", r"</script")
+    interface = replace_once(interface, "/*__GALLERY_CATALOGUE__*/", catalogue)
     base_styles = read_gallery_asset("Triangle Gallery Base.css", r"</style")
     metadata, revision = build_metadata()
     template = replace_once(template, "/*__GALLERY_INTERFACE__*/\n", interface)
