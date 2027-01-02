@@ -1,0 +1,54 @@
+name: Retire verified superseded Triangles branches
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/retire-triangles-superseded.yml']
+permissions:
+  contents: write
+  pull-requests: read
+  actions: read
+jobs:
+  retire:
+    if: github.repository == 'thytabakman-jpg/Personal-Tools' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify content equivalence and retire exact branches
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          main=$(gh api "repos/$repo/git/ref/heads/main" --jq .object.sha)
+          [[ "$main" == "$GITHUB_SHA" ]] || { echo "Main changed"; exit 1; }
+          for item in 'audit/triangles-components-ownership-20270101 a1c03dc940f18c33365a39d460bc12e5de03beb6' 'repair/triangle-object-identity-pilot-20270101 f4786ede0ea698584b7f5cce2ce7a308ea401121'; do
+            read -r branch expected <<< "$item"
+            actual=$(gh api "repos/$repo/git/ref/heads/$branch" --jq .object.sha)
+            [[ "$actual" == "$expected" ]] || { echo "Branch tip changed: $branch"; exit 1; }
+            [[ "$(gh api "repos/$repo/branches/$branch" --jq .protected)" == false ]] || exit 1
+            [[ "$(gh api -X GET "repos/$repo/pulls" -f state=open -f head="thytabakman-jpg:$branch" --jq length)" == 0 ]] || exit 1
+            for status in queued in_progress waiting requested pending; do
+              [[ "$(gh api -X GET "repos/$repo/actions/runs" -f branch="$branch" -f status="$status" -F per_page=1 --jq .total_count)" == 0 ]] || { echo "Active run on $branch"; exit 1; }
+            done
+            if [[ "$branch" == audit/* ]]; then
+              old=$(gh api "repos/$repo/contents/Applications/Triangles/src/components/README.md?ref=$expected" --jq .sha)
+              current=$(gh api "repos/$repo/contents/Applications/Triangles/src/components/README.md?ref=$main" --jq .sha)
+              [[ "$old" == "$current" ]] || { echo "README differs"; exit 1; }
+            else
+              for file in Applications/Triangles/src/components/model/object-registry.js Applications/Triangles/src/components/model/detail-topology.js Applications/Triangles/tests/relationship-identity.test.cjs; do
+                gh api "repos/$repo/contents/$file?ref=$main" --jq .sha >/dev/null
+              done
+              registry=$(gh api "repos/$repo/contents/Applications/Triangles/src/components/model/object-registry.js?ref=$main" --jq .content | base64 -d)
+              topology=$(gh api "repos/$repo/contents/Applications/Triangles/src/components/model/detail-topology.js?ref=$main" --jq .content | base64 -d)
+              testfile=$(gh api "repos/$repo/contents/Applications/Triangles/tests/relationship-identity.test.cjs?ref=$main" --jq .content | base64 -d)
+              grep -Fq 'function tdRelationshipIndex(spaces)' <<< "$registry"
+              grep -Fq 'const relationshipRegistry = tdRelationshipIndex(data)' <<< "$topology"
+              grep -Fq '../src/components/model/object-registry.js' <<< "$testfile"
+            fi
+            [[ "$(gh api "repos/$repo/git/ref/heads/main" --jq .object.sha)" == "$main" ]] || exit 1
+            [[ "$(gh api "repos/$repo/git/ref/heads/$branch" --jq .object.sha)" == "$expected" ]] || exit 1
+            gh api -X DELETE "repos/$repo/git/refs/heads/$branch"
+            if gh api "repos/$repo/git/ref/heads/$branch" >/dev/null 2>&1; then echo "Deletion not verified"; exit 1; fi
+            echo "Verified deletion: $branch" >> "$GITHUB_STEP_SUMMARY"
+          done
