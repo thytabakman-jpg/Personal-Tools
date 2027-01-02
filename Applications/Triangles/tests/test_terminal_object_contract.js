@@ -41,7 +41,7 @@ for(const name of identities){
   assert.equal(typeof contract[key],'string',name+' '+key);
   assert.ok(contract[key].length>12,name+' '+key+' is informative');
  }
- const header=name.toUpperCase()+' |';
+ const header=(['Pleasant','Unpleasant','Neutral'].includes(name)?'VALENCE':name.toUpperCase())+' |';
  assert.ok(source.includes('// '+header),name+' case header');
 }
 assert.equal((source.match(/Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant\\./g)||[]).length,25);
