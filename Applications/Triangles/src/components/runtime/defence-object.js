@@ -1,6 +1,6 @@
 /* Defence: authored terminal artwork. Uses the shared camera and scene state. */
 function paintDefenceObject(state){
- const {art,c,r,detail,t,f,v,spatialLoop,spatial,beamPath,shell,box,agent}=state;
+ const {art,c,r,detail,t,f,v,spatialLoop,spatial,beamPath,shell,box,agent,lab}=state;
 
    // Six independently clocked organism–threat relations retain their
    // existing response frames, now placed on a spatial ring with a real body.
@@ -16,6 +16,6 @@ function paintDefenceObject(state){
     // Threat is a separate angular solid, not a second organism.
     box(threat,[.072,.072,.072],.60);
     if(f.name==='Guarding'){const reach=.12+.04*f.guard;const path=Array.from({length:9},(_,i)=>{const a=-1.19+i*2.38/8;return local(x+reach*Math.cos(a),y+reach*Math.sin(a));});beamPath(path,.35+.55*f.guard,1.4);}
-    if(detail>.65&&r>=70){const q=art.project(local(.05,-.17));text(f.name,q.x,q.y,Math.max(8,Math.min(11,r*.085)),c,600);}
+    if(detail>.65&&r>=70)lab(local(.05,-.17),f.name,c,true);
    });
 }

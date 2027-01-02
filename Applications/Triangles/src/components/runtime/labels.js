@@ -71,13 +71,13 @@ function applySceneLabelPortalClearance(a){
         }
     }
 }
-function layoutSceneLabels(k,items,clipBounds={clipTop:0,clipBottom:H}){
+function layoutSceneLabels(k,items,clipBounds={clipTop:0,clipBottom:H},anchorCentre=null){
     const visible=items.filter(a=>a.visible);
     const initiallyVisible=new Set(visible);
     const nodes=visible.filter(a=>a.kind==='node');
     // Arithmetic mean of visible vertex anchors; no visible nodes gives (0,0).
     const anchorCount=Math.max(1,nodes.length);
-    const centre={
+    const centre=anchorCentre||{
         x:nodes.reduce((sum,a)=>sum+a.ax,0)/anchorCount,
         y:nodes.reduce((sum,a)=>sum+a.ay,0)/anchorCount
     };
@@ -127,8 +127,17 @@ function layoutSceneLabels(k,items,clipBounds={clipTop:0,clipBottom:H}){
 function renderSceneLabel(a,leaderOnly=false){
     if(leaderOnly||a.visible===false||a.opacity<.015)return;
     ctx.save();ctx.globalAlpha*=a.opacity??1;ctx.translate(a.x,a.y);ctx.rotate(a.angle||0);
-    text(a.label,0,0,a.fs,a.kind==='node'?'#eef5ff':'#d9e7f7',a.weight);ctx.restore();
+    text(a.label,0,0,a.fs,a.color||(a.kind==='node'?'#eef5ff':'#d9e7f7'),a.weight);ctx.restore();
 }
 
 
 
+// Terminal objects use the same radial positioning, width measurement,
+// viewport constraints and upright Canvas painter as the triangle.
+// Coordinates are already projected through the canonical terminal camera.
+function renderProjectedObjectLabel(label,anchor,centre,fs,color,weight=600){
+    const item={kind:'node',label,fs,weight,ax:anchor.x,ay:anchor.y,color,visible:true};
+    const placed=layoutSceneLabels('terminal',[item],undefined,centre)[0];
+    renderSceneLabel(placed);
+    return placed;
+}

@@ -6,10 +6,10 @@ function terminalCompositionHelpers(art,c,r,detail){
   farToNear:spatialFarToNear,path:beamPath,shell}=art;
  const unit=motionUnit;
  const spatialPath=(points,opacity=.75,w=1,close=false)=>beamPath(points,opacity,w,c,close);
- const lab=(a,s,col=c)=>{
+ const lab=(a,s,col=c,world=false)=>{
   if(detail>.65&&r>=42){
-   const q=art.overlay(a);
-   text(s,q.x,q.y,Math.min(W<500?11:14,Math.max(8,r*.14)),col,600);
+   const q=world?art.project(a):art.overlay(a);
+   renderProjectedObjectLabel(s,q,art.overlay([0,0]),Math.min(W<500?11:14,Math.max(8,r*.14)),col);
   }
  };
  const seek=(pts,u,col=c,size=.09,opacity=1)=>{
