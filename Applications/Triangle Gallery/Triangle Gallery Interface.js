@@ -69,6 +69,7 @@ function rotateKey(r,key){
  return true;
 }
 const sourceName=r=>r.kind==='glyph'?'terminal-objects.js':r.kind==='gyro'||r.kind==='tetra'?'semantic-geometry.js':r.kind==='pad'||r.kind==='axis'?'pad.js':'geometry.js';
+// Record camera state belongs to each card; no shared camera singleton.
 const defaults = () => ({
   yaw: 0, pitch: 0, roll: 0, zoom: 1, panX: 0, panY: 0,
   speed: 1, time: 0, paused: false
@@ -164,6 +165,7 @@ function draw(r,t){
 }
 function drawCard(r){draw(r,r.time)}
 function drawInspector(){if(!selected||!dialog.open)return;draw({...selected,canvas:inspectCanvas},selected.time)}
+// One scheduler advances all records; each viewport retains its native identity.
 let last=0,previous=null;window.galleryStats={frames:0,errors:[]};
 function tick(now){
  if(now-last>=32){
