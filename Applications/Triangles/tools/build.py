@@ -72,8 +72,17 @@ def build(component=False):
         '<script id="triangleVisualData" type="application/json">'+visuals+'</script>')
     shell=shell.replace("{{TRIANGLE_CSS}}",css)
     shell=shell.replace("<script>{{TRIANGLE_JS}}</script>",shared+"<script>"+script+"</script>")
-    if "</script" in script.lower() or "</script" in visuals.lower():
-        raise ValueError("Unsafe script or unresolved placeholder")
+    # Report the exact canonical input so a rejected HTML script boundary is
+    # repaired at its owner rather than guessed from the assembled bundle.
+    for path in manifest["js"]:
+        if "</script" in read(path).lower():
+            raise ValueError(f"Unsafe closing-script sequence in JS source: {path}")
+    if component:
+        for path in ("component-isolated-view.js", "component-native-bridge.js"):
+            if "</script" in read(path).lower():
+                raise ValueError(f"Unsafe closing-script sequence in JS source: {path}")
+    if "</script" in visuals.lower():
+        raise ValueError("Unsafe closing-script sequence in data/visuals.json")
     if any(("{{"+marker+"}}") in shell for marker in ("TRIANGLE_CSS","TRIANGLE_JS",*FRAGMENTS)):
         raise ValueError("Unresolved Triangle template placeholder")
     for forbidden in ("publisher-mcp","edit-content","Limits-of-Justification"):
