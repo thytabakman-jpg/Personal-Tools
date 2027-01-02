@@ -27,22 +27,9 @@ function installTriangleIsolatedView(spec) {
   // Camera offsets belong to this instance; the same native ring projection
   // applies them, including the disc, orbit, label and bead geometry.
   isGyroRings=radius=>canonicalRings(radius).map(r=>({...r,tilt:r.tilt+orbitPitch,yaw:r.yaw+yaw}));
-  // === Timeline and shared phase bindings (components/runtime/animation.js) ===
-  // Every isolated iframe owns its runtime globals; no gallery card shares this state.
-  // Seek reconstructs these runtime phases from absolute time. Keep them in
-  // step with advanceScenePhases in runtime/animation.js when changing motion.
-  function applyTime(){
-    const t=time;
-    padPhase=t*AFFECT_DEMO_SPEED;
-    isGyroPhase=t*SEMANTIC_PHASE_RATE;
-    isGyroPrecession=t*.30;
-    parentSpinAngle=motionAdvanceAngle(0,t,rotationSpeed);
-    parentRockPhase=t*(.25+tumbleSpeed*.10)%(2*Math.PI);
-    parentTumbleAngle=(20+8*motionRock())*Math.PI/180;
-    childPhase=motionAdvanceAngle(0,t,childRotation);
-    feelingsGyroSpinAngle=motionAdvanceAngle(0,t,-rotationSpeed*.80);
-    feelingsGyroPrecessionAngle=t*.30%(2*Math.PI);
-  }
+  // === Timeline: the shared engine owns all phase rules ===
+  // Each isolated iframe owns its runtime globals and playback position.
+  function applyTime(){motionSeekTimeline(time);}
   // The canonical frame loop still paints each frame; replace only its local
   // phase source so pause, seek and frame stepping cover every motion phase.
   advanceScenePhases=(dt)=>{

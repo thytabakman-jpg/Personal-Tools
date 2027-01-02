@@ -44,8 +44,8 @@ let hit = [], edgeHit = [], hover = null, hoverRelation = null;
 let drag = null, prev = 0, W = 0, H = 0;
 
 // Motion route: input.js changes controls; animation.js advances phases;
-// geometry.js, pad.js and is-object.js consume them. The isolated Gallery
-// timeline maps its own playback time in ../../component-isolated-view.js.
+// geometry.js, pad.js and is-object.js consume them. The Gallery and map
+// use the same phase engine with their own playback controls.
 // === Affect and semantic motion state ===
 // The shared frame loop advances these phases; no independent timers live here.
 let feelingsMode="pad", padPhase=0, affectDemoPaused=false, feelingsGyroSpinAngle=0, feelingsGyroPrecessionAngle=0;
@@ -94,6 +94,31 @@ function motionGate(x){return Math.sin(Math.PI*motionUnit(x))**2;}
 function motionMix(a,b,u){return a.map((v,i)=>v+(b[i]-v)*u);}
 function motionFadeCycle(q,enter,hold,exit){return motionSmooth(q/enter)*(1-motionSmooth((q-hold)/(exit-hold)));}
 const SEMANTIC_PHASE_RATE=.31;
+// One phase engine serves the native scene, map and isolated Gallery.
+// Hosts choose which clocks advance; the rates and angle maths remain here.
+function motionAdvancePhases(elapsedSeconds,rotationSeconds,options){
+    if(options.affect) padPhase += elapsedSeconds * AFFECT_DEMO_SPEED;
+    if(options.semantic) isGyroPhase += rotationSeconds * SEMANTIC_PHASE_RATE;
+    if(options.spatial){
+        feelingsGyroSpinAngle = motionAdvanceAngle(feelingsGyroSpinAngle,rotationSeconds,-rotationSpeed*.80);
+        if(options.precession) feelingsGyroPrecessionAngle = (feelingsGyroPrecessionAngle+rotationSeconds*.30)%(2*Math.PI);
+        parentSpinAngle = motionAdvanceAngle(parentSpinAngle,rotationSeconds,rotationSpeed);
+        if(options.rock) parentRockPhase = (parentRockPhase+rotationSeconds*(.25+tumbleSpeed*.10))%(2*Math.PI);
+        parentTumbleAngle = (20+8*motionRock())*Math.PI/180;
+        isGyroPrecession += rotationSeconds*.30;
+    }
+    if(options.child) childPhase = motionAdvanceAngle(childPhase,rotationSeconds,childRotation);
+}
+// Gallery seek reconstructs from zero at current settings; it does not replay
+// a history of speed changes or transitions. Native playback remains incremental.
+function motionSeekTimeline(seconds){
+    resetMotionPhases(true);
+    motionAdvancePhases(seconds,seconds,{affect:true,semantic:true,spatial:true,precession:true,rock:true,child:true});
+}
+function motionSeekDemonstration(seconds){
+    padPhase=0;isGyroPhase=0;
+    motionAdvancePhases(seconds,seconds,{affect:true,semantic:true});
+}
 function motionSeconds(){return reduced?0:isGyroPhase/SEMANTIC_PHASE_RATE;}
 function motionRock(offset=0){return reduced||tumbleSpeed===0?0:Math.sin(parentRockPhase+offset);}
 function motionAdvanceAngle(angle,seconds,degreesPerSecond){return (angle+seconds*degreesPerSecond*Math.PI/180)%(2*Math.PI);}

@@ -10,16 +10,16 @@ The editable runtime is assembled in the exact order specified by [../../manifes
 | --- | --- |
 | [bootstrap.js](bootstrap.js) | Runtime startup and binding setup |
 | [colour.js](colour.js) | Runtime colour presentation |
-| [state.js](state.js) | Shared navigation and camera state |
+| [state.js](state.js) | Shared navigation, camera state and motion phase engine |
 | [object-hit.js](object-hit.js) | Object hit testing |
 | [geometry.js](geometry.js) | Main Canvas camera, projection, drawing primitives and scene composition |
 | [relationship-rendering.js](relationship-rendering.js) | Relationship glyph path sampling and painting |
 | [focus-rendering.js](focus-rendering.js) | Canvas focus outlines for keyboard selection and parent return |
 | [object-definitions.js](object-definitions.js) | Canonical object contracts and terminal and Ought detail artwork dispatch |
-| [object-geometry.js](object-geometry.js) | Shared 3D object geometry, semantic models, motion parameters and painter |
-| [object-rendering.js](object-rendering.js) | Terminal composition, motion context and fallback; artwork lives in named object files |
+| [object-geometry.js](object-geometry.js) | Shared 3D object geometry, semantic models and painter |
+| [object-rendering.js](object-rendering.js) | Terminal composition, per-object pacing, motion context and fallback; artwork lives in named object files |
 | [labels.js](labels.js) | Runtime label presentation |
-| [pad.js](pad.js) | On-screen navigation pad |
+| [pad.js](pad.js) | Feelings PAD frame, artwork and axis rendering |
 | [semantic-geometry.js](semantic-geometry.js) | Semantic stage geometry |
 | [animation.js](animation.js) | Animation timing and frame behaviour |
 | [navigation.js](navigation.js) | Containment routes, selection and return context |
@@ -62,7 +62,7 @@ When grouping artwork or rendering files, preserve the order of the correspondin
 - **Incorrect camera, depth, occlusion or zoom:** begin at `geometry.js`. Its camera/projection is canonical for native terminals.
 - **Wrong selection, arrow navigation or Back:** inspect `navigation.js`, then `state.js`, `input.js` and `pad.js`.
 - **Incorrect motion:** inspect `animation.js` and the specific terminal motion model; preserve reduced-motion semantics.
-- **Rotation or object animation:** [state.js](state.js) holds phases and motion maths; [animation.js](animation.js) advances the native frame; [geometry.js](geometry.js) applies the parent rotation. For Is use [is-object.js](is-object.js), for Feelings use [pad.js](pad.js), and for terminal artwork follow [object-rendering.js](object-rendering.js) to its named painter. For Gallery playback and seeking, also trace [component-isolated-view.js](../../component-isolated-view.js) and the [Gallery interface](../../../../Triangle%20Gallery/Triangle%20Gallery%20Interface.js). These routes share phases but have distinct playback contexts.
+- **Rotation or object animation:** [state.js](state.js) owns the shared phase engine and motion maths; [animation.js](animation.js) drives the native frame; [geometry.js](geometry.js) applies the parent rotation. For Is use [is-object.js](is-object.js), for Feelings use [pad.js](pad.js), and for terminal artwork follow [object-rendering.js](object-rendering.js) to its named painter. For Gallery playback and seeking, also trace [component-isolated-view.js](../../component-isolated-view.js) and the [Gallery interface](../../../../Triangle%20Gallery/Triangle%20Gallery%20Interface.js). Gallery seek reconstructs a pose at the current settings, while native playback advances incrementally; the map also uses the shared phase engine. Object-specific internal pacing remains in object-rendering.js.
 - **OBS differs from the site:** inspect `presentation-display.js` and the existing presentation consumer. Do not duplicate the scene renderer.
 
 ## Boundaries and verification
