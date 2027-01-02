@@ -21,7 +21,7 @@
         "PLAN-KB-AUTOMATIC-RETRIEVAL": "207040ae93229b277b23fa9175daf159b73934c8",
         "PLAN-KB-HOST-SNAPSHOT-CONSUMPTION": "32d27f39b21a92e8c5cf5e8a45eab3fdea171132"
       },
-      "document_blob": "ba1c5e756455953f5175f33b57a573dee97191e0",
+      "document_blob": "4b6fee06e2a0f697edcf6e6cd627294cf051e619",
       "source_files": {
         ".github/workflows/Public Batch v1.yml": "6945a120ab6a825d598bceacf3546d856b848e4a",
         ".github/workflows/audit-library-dependencies.yml": "290459d071e4aa4ec06eca307e90cf96389f672d",
@@ -40,7 +40,7 @@
         ".github/workflows/verify-library-live.yml": "e6fc6b5a83af133f3fbb0beb92553eacc687322d",
         ".github/workflows/verify-library-sources.yml": "89f3cca03683acb42cbae9c1510c8c1e61e461ab",
         ".github/workflows/verify-triangle-object-contracts.yml": "620d34de2cfddfabff34fd1c51c563bffd7af035",
-        "Reasoning/Documentation/Tool Specifications/Architect Specification.md": "35699a4691a0268bd110a2a4e35c861111cacbcc",
+        "Reasoning/Documentation/Tool Specifications/Architect Specification.md": "202a983c018c20e782e703b114a74c7bdd111c04",
         "Reasoning/Documentation/Tool Specifications/Consolidate Specification.md": "ac105a8e2855bc59a9b55b6ff3467af3cf601703",
         "Reasoning/Documentation/Tool Specifications/Currentness Specification.md": "48831ea3bcd813294261de2e00d69ee882a3ef03",
         "Reasoning/Documentation/Tool Specifications/Goal Specification.md": "2d83f9fd0fb2daa22673cc189ab311facc549490",
@@ -51,7 +51,7 @@
         "Reasoning/Documentation/Tool Specifications/Name Specification.md": "92b1da1d60b03e83d448171e78e93d08846fa539",
         "Reasoning/Documentation/Tool Specifications/Observe Specification.md": "11cc6b0e1460c841784382a8cc787d5402d07bf1",
         "Reasoning/Documentation/Tool Specifications/PD Specification.md": "e8e38d8adf17ad9b39a3b676bece9bf899d2de03",
-        "Reasoning/Documentation/Tool Specifications/Pedagogy Specification.md": "b8962d209306c6818e521a80bc3771236b1531ff",
+        "Reasoning/Documentation/Tool Specifications/Pedagogy Specification.md": "2906276b0333b9d5274748df2ba75c872f3d0fed",
         "Reasoning/Documentation/Tool Specifications/Plan Specification.md": "90094a19907d1697ebc993f9e953258af570c771",
         "Reasoning/Documentation/Tool Specifications/Project Manager Specification.md": "9576d550418e869e4e15e0ccb2f6196d21826082",
         "Reasoning/Documentation/Tool Specifications/Prose Specification.md": "0c31afda9d4ef074d34c0cbca86a9cd3276d109e",
@@ -74,7 +74,7 @@
         "Reasoning/Tools/Resource Monitor Native Core v1.py": "d06885d80fa81a5a77b3a99b4ee1528fccfb9298",
         "Reasoning/Tools/Resource Monitor Policy v1.py": "be66964e4c6627df29d5dd510c50bdcd7ba924fd",
         "Reasoning/Tools/Resource Monitor Review v1.py": "7468ac57a9dd74853cd88094b922a6ca306d4400",
-        "Reasoning/Tools/architect.py": "9676c1412e7dd17ae142766f6c5d7a915a37a79c",
+        "Reasoning/Tools/architect.py": "16635ae07438b3eb8d98b0df07074ff82b7d37df",
         "Reasoning/Tools/consolidate.py": "778bc54b8119989827a8d7d4d753c5f7fa175e1f",
         "Reasoning/Tools/currentness.py": "84699ea10b3cdef90a19eebfe1189f3df7985b4f",
         "Reasoning/Tools/goal.py": "f2db0a1ace490687d4dc29491479cc5f20d891b1",
@@ -85,7 +85,7 @@
         "Reasoning/Tools/name.py": "21af479ff5d1350f688c224e8360acefdbb8f3aa",
         "Reasoning/Tools/observe.py": "8597335ad80849dd4c2afebf37ef3e7d27bba02e",
         "Reasoning/Tools/pd.py": "262b42537e70ea613e19622aba6e137cea590265",
-        "Reasoning/Tools/pedagogy.py": "e22f01c73707a652c70dbb80a09f656f83eae0bf",
+        "Reasoning/Tools/pedagogy.py": "9bfa4488a8b7ba3e49418287968b4752a1671381",
         "Reasoning/Tools/plan.py": "588ce229b6d5e2d160eafdd786fff3d09b616a16",
         "Reasoning/Tools/project_manager.py": "05b73d26c83c99950b7fffcf547d523313ebad79",
         "Reasoning/Tools/prose.py": "b1c24fa7df8f6dd18c4c5212e7672b1bac7b1f24",
@@ -222,6 +222,14 @@
         "key": "Tools/show_me_the_math.py",
         "kind": "source_files",
         "source_commit": "74f7efc1711069e005357b3bf96f488924321193"
+      },
+      "0bf9d9c2e8627fb001252af35830ed739e49303b": {
+        "after": "16635ae07438b3eb8d98b0df07074ff82b7d37df",
+        "before": "9676c1412e7dd17ae142766f6c5d7a915a37a79c",
+        "disposition": "CHANGED",
+        "key": "Reasoning/Tools/architect.py",
+        "kind": "source_files",
+        "source_commit": "3f09041c0de82c816726a55cadda4f8af99bea51"
       },
       "0c25c0529ad55e3cda58cb72267461152a7e02f0": {
         "after": "93b97816f46de1bf4642c65562e3f14f202ee00b",
@@ -743,6 +751,14 @@
         "kind": "source_files",
         "source_commit": "a606c5adbcbe79c95bbd45ae0b4205e2fbf4c30e"
       },
+      "30c319869931a5f4e5a0859b7fba8b10d5b12dc6": {
+        "after": "9bfa4488a8b7ba3e49418287968b4752a1671381",
+        "before": "e22f01c73707a652c70dbb80a09f656f83eae0bf",
+        "disposition": "CHANGED",
+        "key": "Reasoning/Tools/pedagogy.py",
+        "kind": "source_files",
+        "source_commit": "3f09041c0de82c816726a55cadda4f8af99bea51"
+      },
       "317e77fb9051c78e61f230bedde6c3f82905a712": {
         "after": "6e61b6d3fabf603d32ad8dfd22061c0842d0458d",
         "before": "c97b3e694b37ab3b80303371193f4c1e75f9631a",
@@ -1215,6 +1231,14 @@
         "kind": "source_files",
         "source_commit": "74f7efc1711069e005357b3bf96f488924321193"
       },
+      "5e07e5951d4c6910c9ef6fc84aa34b43b37c2f5c": {
+        "after": "202a983c018c20e782e703b114a74c7bdd111c04",
+        "before": "35699a4691a0268bd110a2a4e35c861111cacbcc",
+        "disposition": "CHANGED",
+        "key": "Reasoning/Documentation/Tool Specifications/Architect Specification.md",
+        "kind": "source_files",
+        "source_commit": "3f09041c0de82c816726a55cadda4f8af99bea51"
+      },
       "5e6ebfc29a7d2ce733de09a272198ac4590e47dc": {
         "after": "e22f01c73707a652c70dbb80a09f656f83eae0bf",
         "before": "56d8582e0f58410291f284fed577249c023ff4e2",
@@ -1230,6 +1254,14 @@
         "key": "ICC/icc.py",
         "kind": "source_files",
         "source_commit": "d6aaa2ab1a1173b89090211e2537b66e0e886fab"
+      },
+      "5f3f01813687872f14b6af1c2f94a99c04a8456e": {
+        "after": "4b6fee06e2a0f697edcf6e6cd627294cf051e619",
+        "before": "ba1c5e756455953f5175f33b57a573dee97191e0",
+        "disposition": "CHANGED",
+        "key": "Reasoning/Documentation/Capability Knowledge Base.md",
+        "kind": "document",
+        "source_commit": "3f09041c0de82c816726a55cadda4f8af99bea51"
       },
       "5f6fbd44e500ed09f43b8b64c969122c40819442": {
         "after": "262b42537e70ea613e19622aba6e137cea590265",
@@ -1926,6 +1958,14 @@
         "key": "Documentation/Tool Specifications/Raise the Ceiling Specification.md",
         "kind": "source_files",
         "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
+      },
+      "99b856c32996055e7ce26d5e13f9a5626e671513": {
+        "after": "2906276b0333b9d5274748df2ba75c872f3d0fed",
+        "before": "b8962d209306c6818e521a80bc3771236b1531ff",
+        "disposition": "CHANGED",
+        "key": "Reasoning/Documentation/Tool Specifications/Pedagogy Specification.md",
+        "kind": "source_files",
+        "source_commit": "3f09041c0de82c816726a55cadda4f8af99bea51"
       },
       "9a82abb38ddf4a89ed208aa0e46bb8a3d0c6690e": {
         "after": "cdae655a1c3d1292f417f8adb84dbe3b6872f596",
@@ -3194,15 +3234,15 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "2d128ca1367c25b04f2a5fa1ff9b5007b2fae21e",
+    "source_commit": "3f09041c0de82c816726a55cadda4f8af99bea51",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "9a8fb08e41b74767b4951c92841b8753c6f796e026100bbf6c4f7d187bf3e9e8",
-      "run_id": "53266030830",
-      "source_commit": "9b49e02d31686348126f8832a45464f95831f4c9",
+      "fingerprint": "c6c939404fa0b00c48bac88c79302a46ba83fed275f5cc1459326b837c70426a",
+      "run_id": "53310456829",
+      "source_commit": "3f09041c0de82c816726a55cadda4f8af99bea51",
       "status": "PASS"
     },
     "project-exporter": {
@@ -3221,9 +3261,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "cd3666cb948b634a54a0a8bffcce9ee186849614d1deb8d744d0ca557a37eacd",
-      "run_id": "53277989083",
-      "source_commit": "2d128ca1367c25b04f2a5fa1ff9b5007b2fae21e",
+      "fingerprint": "308a9d84b91422e376cfe40dfd761e3693f2819b16e353cbc7b5e90e3515ac78",
+      "run_id": "53310456829",
+      "source_commit": "3f09041c0de82c816726a55cadda4f8af99bea51",
       "status": "PASS"
     }
   },
