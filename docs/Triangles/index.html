@@ -2161,7 +2161,7 @@ body[data-presentation-display="true"] #dimensionPanel .ought-object-svg { backg
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-standalone-source" content="08f0a350984ef3255a319de4a433ba1784ba6078"/>
+<meta name="triangle-standalone-source" content="42a6f3650cf1b2ecd37247b612baf27df7a55301"/>
 </head>
 <body><script>if(new URLSearchParams(location.search).get("obs")==="1")document.body.dataset.obsOutput="true";</script>
   <!-- Set the initial workspace before rendering; OBS retains the Triangle surface. -->
@@ -5614,19 +5614,14 @@ function sceneRelationshipIndex(relationships){
 // the coloured core and the relationship highlight. Compute it once per edge
 // so these three painters cannot disagree about the reserved glyph space.
 // Scene geometry preparation: compute projections, but do not paint or register hits.
-// The compositor consumes one consistent set of projected vertices and apex.
+// The compositor consumes one consistent set of projected vertices.
 function prepareSceneGeometry(space,camera,scale,anchor,override){
  const points=override||coords(space,camera).map(point=>transform(point,scale,anchor));
  const centre={
   x:points.reduce((sum,point)=>sum+point.x,0)/Math.max(1,points.length),
   y:points.reduce((sum,point)=>sum+point.y,0)/Math.max(1,points.length)
  };
- const apex=transform(project([0,-1.33,0],camera),scale,anchor);
- if(points[0]?.centreShift){
-  apex.x+=points[0].centreShift.x*scale;
-  apex.y+=points[0].centreShift.y*scale;
- }
- return {points,centre,apex};
+ return {points,centre};
 }
 // Lookup ownership is independent of the Canvas painter. Keep the undirected
 // first-authored-record semantics from sceneRelationshipIndex().
@@ -5667,7 +5662,7 @@ function drawScene(k, camera, opts = {}) {
         coreAlpha = 1,
         departAlpha = 0
     } = opts;
-    const {points:pts,centre,apex}=prepareSceneGeometry(k,camera,scale,at,override);
+    const {points:pts,centre}=prepareSceneGeometry(k,camera,scale,at,override);
     ctx.save();
     ctx.globalAlpha *= alpha;
     const localEdgeHits = [], labelItems = [];
@@ -5675,31 +5670,6 @@ function drawScene(k, camera, opts = {}) {
     const edgeClearances=sceneEdgeClearances(pts,relationshipsByNode,k,camera.zoom,scale,detail,coreAlpha);
     // The geometry clip is balanced below before label layout and hit targets.
     ctx.save();clipVisualGeometry();
-    // The same three coloured edges are present in the miniature portal and in the expanded scene.
-    if (!camera.xray && detail > 0) {
-        ctx.save();
-        ctx.globalAlpha *= detail;
-        const faces = pts.map((p, i) => [apex, p, pts[(i + 1) % pts.length]]).sort((a, b) => b.reduce((s, p) => s + p.z, 0) - a.reduce((s, p) => s + p.z, 0));
-        for (const f of faces) {
-            polygon(f);
-            ctx.fillStyle = f[1].color + '08';
-            ctx.fill();
-            ctx.strokeStyle = '#91afc95c';
-            ctx.lineWidth = 1;
-            // The face's base is also a relationship edge: respect its glyph
-            // clearance rather than redrawing a continuous line over the art.
-            // Each face is constructed from an adjacent authored edge.
-            // Resolve its clearance using the same edge order as triangleCore().
-            const edgeIndex=pts.indexOf(f[1]);
-            ctx.beginPath();ctx.moveTo(f[0].x,f[0].y);ctx.lineTo(f[1].x,f[1].y);
-            ctx.moveTo(f[0].x,f[0].y);ctx.lineTo(f[2].x,f[2].y);
-            for(const [from,to] of relationshipEdgeSegments(f[1],f[2],edgeClearances[edgeIndex]||0)){
-                ctx.moveTo(from.x,from.y);ctx.lineTo(to.x,to.y);
-            }
-            ctx.stroke();
-        }
-        ctx.restore();
-    }
     // Preserve parent connections beneath transparent, rotating child outlines.
     if(coreAlpha>0){ctx.save();ctx.globalAlpha*=coreAlpha;triangleCore(pts, displayConceptColour(k), { glow, width: coreWidth, surface: parentSurface,edgeClearances });ctx.restore();}
     if (detail > 0) {
