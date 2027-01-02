@@ -22,9 +22,11 @@ vm.runInContext(source+`
 const t=sandbox.__terminalTest;
 // One dispatcher owns the scene state. Each artwork family reads the exact
 // same object; a redundant state adapter previously risked recursive calls.
-assert.doesNotMatch(source,/function terminalSceneState\\s*\\(/);
+assert.equal(source.includes('function terminalSceneState('),false);
 for(const family of ['paintTerminalConcepts','paintTerminalExperience','paintTerminalActions']){
- assert.match(source,new RegExp('function '+family+'\\\\(state\\\\)\\\\{[\\\\s\\\\S]*?\\\\}=state;'));
+ const body=source.slice(source.indexOf('function '+family+'(state){'));
+ assert.ok(body.startsWith('function '+family+'(state){'));
+ assert.ok(body.slice(0,500).includes('}=state;'));
 }
 const identities=Array.from(t.names);
 assert.equal(identities.length,27);
