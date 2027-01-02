@@ -6,7 +6,7 @@
  * Search within the escaped HTML source for:
  *   <style / </style : card layout, controls and responsive presentation.
  *   <body / </body   : review-card structure and accessibility labels.
- *   <script / </script: local controls, card drawing and playback.
+ *   Script section: local controls, card drawing and playback.
  * The embedded string is JSON-escaped; edits must preserve its decoded HTML
  * exactly unless the Gallery behaviour itself is intentionally changing.
  * This file does not own native geometry or Gallery transport.
