@@ -30,28 +30,28 @@ class ObjectDefinitionOwnershipTests(unittest.TestCase):
 
     def test_one_terminal_contract_owner(self):
         for name in ("REVIEWED_TERMINAL_IDENTITIES", "TERMINAL_OBJECT_CONTRACTS"):
-            self.assertEqual(len(re.findall(r"\\bconst\\s+" + name + r"\\s*=", self.definitions)), 1)
-            self.assertNotRegex(self.terminal, r"\\bconst\\s+" + name + r"\\s*=")
-            self.assertNotRegex(self.semantic, r"\\bconst\\s+" + name + r"\\s*=")
+            self.assertEqual(len(re.findall(r"\bconst\s+" + name + r"\s*=", self.definitions)), 1)
+            self.assertNotRegex(self.terminal, r"\bconst\s+" + name + r"\s*=")
+            self.assertNotRegex(self.semantic, r"\bconst\s+" + name + r"\s*=")
 
     def test_reviewed_terminal_inventory_matches_contracts(self):
         inventory = re.search(
-            r"const REVIEWED_TERMINAL_IDENTITIES=Object.freeze\\(\\[([\\s\\S]*?)\\]\\);",
+            r"const REVIEWED_TERMINAL_IDENTITIES=Object.freeze\(\[([\s\S]*?)\]\);",
             self.definitions)
         contracts = re.search(
-            r"const TERMINAL_OBJECT_CONTRACTS=Object.freeze\\(\\{([\\s\\S]*?)\\}\\);",
+            r"const TERMINAL_OBJECT_CONTRACTS=Object.freeze\(\{([\s\S]*?)\}\);",
             self.definitions)
         self.assertIsNotNone(inventory)
         self.assertIsNotNone(contracts)
         identities = re.findall(r"'([^']+)'", inventory.group(1))
-        keys = re.findall(r"^\\s*'([^']+)'\\s*:", contracts.group(1), re.MULTILINE)
+        keys = re.findall(r"^\s*'([^']+)'\s*:", contracts.group(1), re.MULTILINE)
         self.assertEqual(len(identities), len(set(identities)))
         self.assertEqual(set(identities), set(keys))
         self.assertEqual(len(identities), 27)
 
     def test_semantic_contracts_are_not_excluded_by_clickability(self):
         for name in ("Is", "Ought", "Feelings", "Thoughts", "Intentional", "Reactive"):
-            self.assertRegex(self.definitions, r"(?m)^\\s*" + name + r":Object\\.freeze\\(")
+            self.assertRegex(self.definitions, r"(?m)^\s*" + name + r":Object\.freeze\(")
         self.assertIn("SEMANTIC_3D_OBJECT_CONTRACTS", self.definitions)
         self.assertIn("OBJECT_3D_DEFINITIONS", self.definitions)
         self.assertIn("function object3DDefinition(identity)", self.definitions)
