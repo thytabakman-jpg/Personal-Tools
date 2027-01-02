@@ -401,7 +401,7 @@ nav button {
 </div>
 </dialog>
 <!-- === Footer === -->
-<footer>Source-derived gallery. Review choices stay in this browser and can be exported. Geometric categories and conceptual roles are independent; native transition playback is not yet a Gallery object category. <span id="buildIdentity">Native Triangle renderer: 69e83674513b3c42aea6fbae6144f49765043297</span></footer>
+<footer>Source-derived gallery. Review choices stay in this browser and can be exported. Geometric categories and conceptual roles are independent; native transition playback is not yet a Gallery object category. <span id="buildIdentity">Native Triangle renderer: 41fe6a16d6680d093bcb0066e669a4735ad8f205</span></footer>
 <script>
 // Gallery UI source: catalogue and review controls live here. Rendering is
 // mounted through component-gallery-adapter.js; build_native_gallery_preview.py
@@ -413,7 +413,7 @@ const terminalIdentities=["Be","Do","Reason","Actuality","Possibility","Necessit
 const galleryRelationshipLabels={"Discrepancy":true,"Unfulfilled desire":true,"Tension":true,"Affective agency":true,"Activated agency":true,"Affective activation":true,"Readjustment":true,"Automatic responding":true,"Modulation":true,"Normative agency":true,"Justification":true,"Grounding":true,"Contingency":true,"Constraint":true,"Necessary truth":true,"Goal formation":true,"Self-concordance":true,"Preference":true,"Ambivalence":true,"Negative contrast":true,"Positive contrast":true,"Mastery":true,"Influence":true,"Interpersonal agency":true,"Autonomic regulation":true,"Interoception":true,"Conscious activation":true,"Strategizing":true,"Implementation":true,"Volition":true,"Consistent practice":true,"Habit formation":true,"Triggering":true,"Opportunity recognition":true,"Competition":true,"Threat detection":true};
 const thoughtsVisual={"relationLabels":{"Discrepancy":"Normative relation","Unfulfilled desire":"Attainment","Tension":"Alignment"}};
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sourceRevision":"69e83674513b3c42aea6fbae6144f49765043297"};
+const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sourceRevision":"41fe6a16d6680d093bcb0066e669a4735ad8f205"};
 /* Triangle component viewer transport, independent of the production stage.
  * The renderer page uses the canonical standalone Triangles runtime in
  * Applications/Triangles/src/components/, assembled by src/manifest.json.
@@ -521,10 +521,13 @@ const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sou
  * No dependency on Study Guide HTML or private repository credentials.
  * Canonical geometry: src/components/runtime/geometry.js (cameraVector, project); src/components/runtime/terminal-objects.js (reviewedTerminalGlyph).
  * Navigation: Applications/Triangles/README.md and Documentation/Terminal Object Audit.md.
- * This adapter forwards camera and timeline state; it is not a second glyph renderer.\n * API: nativeId maps identities; mount owns transport; render reuses by host;\n * dispose releases the host. UI controls and native painter geometry live elsewhere.
+ * This adapter forwards camera and timeline state; it is not a second glyph renderer.
+ * API: nativeId maps identities; mount owns transport; render reuses by host;
+ * dispose releases the host. UI controls and native painter geometry live elsewhere.
  */
 (function(root){
   'use strict';
+  // Host identity is the lifecycle key: one isolated transport per DOM viewport.
   const views=new WeakMap();
 
   // === Identity mapping ===
@@ -568,7 +571,8 @@ const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sou
     return {id,sourceUrl:options.sourceUrl,sourceRevision:options.sourceRevision,controller,render,dispose(){controller.dispose();}};
   }
   // === Render lifecycle and disposal ===
-  // Remount only when identity or qualified source changes; otherwise forward state.\n  // The WeakMap prevents one inspector from stealing another card's controller.
+  // Remount only when identity or qualified source changes; otherwise forward state.
+  // The WeakMap prevents one inspector from stealing another card's controller.
   function render(record,time,options){
     const host=record.canvas,id=nativeId(record);
     if (!(host instanceof HTMLElement)) throw TypeError('Gallery record requires a viewport element');
@@ -657,6 +661,21 @@ const inspectorStateControls = [
  ['rollControl','roll'], ['panXControl','panX'], ['panYControl','panY'],
  ['inspectSpeed','speed']
 ];
+// Keep the mapping and state synchronization in one place. Renderer state
+// belongs to each record; the inspector only edits the selected record.
+function syncInspectorControls(record){
+ for(const [id,key] of inspectorStateControls)$(id).value=String(record[key]);
+}
+function bindInspectorControls(){
+ for(const [id,key] of inspectorStateControls){
+  $(id).oninput=()=>{
+   if(!selected)return;
+   selected[key]=Number($(id).value);
+   drawInspector();
+   drawCard(selected);
+  };
+ }
+}
 const wrapAngle=a=>Math.atan2(Math.sin(a),Math.cos(a));
 function orbit(r,dx,dy){r.yaw=wrapAngle(r.yaw+dx);r.pitch=wrapAngle(r.pitch+dy)}
 function rotateKey(r,key){
@@ -737,7 +756,7 @@ function syncInspector(){
  if(!selected)return;const r=selected;
  $('inspectTitle').textContent=r.name;$('inspectSubtitle').textContent=kindNames[r.kind];
  $('inspectPause').textContent=r.paused?'Play':'Pause';
- for(const [id,k] of inspectorStateControls)$(id).value=String(r[k]);
+ syncInspectorControls(r);
  $('inspectStatus').value=r.status;$('inspectNotes').value=r.notes;
  $('sourceInfo').textContent='Source: Personal-Tools / Applications/Triangles/src/components/runtime/'+sourceName(r)+' · identity: '+r.id+' · '+r.cats.join(' / ')+' · roles: '+(r.roles||[]).join(', ');
  refreshTime();
@@ -755,7 +774,7 @@ function stepFrame(n){if(!selected)return;selected.paused=true;selected.time=Mat
 $('framePrev').onclick=()=>stepFrame(-1);$('frameNext').onclick=()=>stepFrame(1);
 $('resetView').onclick=()=>{if(!selected)return;for(const k of ['yaw','pitch','roll','zoom','panX','panY'])selected[k]=defaults()[k];syncInspector();drawInspector();drawCard(selected)};
 $('fullScreen').onclick=()=>{if(document.fullscreenElement){document.exitFullscreen?.()}else if(inspectCanvas.requestFullscreen){inspectCanvas.requestFullscreen().catch(()=>{})}};
-for(const [id,k] of inspectorStateControls)$(id).oninput=()=>{if(selected){selected[k]=Number($(id).value);drawInspector();drawCard(selected)}};
+bindInspectorControls();
 $('timeControl').oninput=()=>{if(selected){selected.time=Number($('timeControl').value);selected.paused=true;syncCard(selected);$('inspectPause').textContent='Play';refreshTime();drawInspector();drawCard(selected)}};
 $('inspectStatus').onchange=()=>{if(selected)reviewStatus(selected,$('inspectStatus').value)};
 $('inspectNotes').oninput=()=>{if(!selected)return;selected.notes=$('inspectNotes').value;review[selected.id]={status:selected.status,notes:selected.notes};syncCard(selected);persist()};
