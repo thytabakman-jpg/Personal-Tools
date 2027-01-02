@@ -2161,7 +2161,7 @@ body[data-presentation-display="true"] #dimensionPanel .ought-object-svg { backg
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-standalone-source" content="6d81d2eb1e19c6b80244cc948a6ae1c7c746e7ee"/>
+<meta name="triangle-standalone-source" content="85617b71539093bc567f4a9ad9b829971937a54b"/>
 </head>
 <body><script>if(new URLSearchParams(location.search).get("obs")==="1")document.body.dataset.obsOutput="true";</script>
   <!-- Set the initial workspace before rendering; OBS retains the Triangle surface. -->
@@ -4064,8 +4064,8 @@ function pathTo(k) {
  * Outputs: validated detail-object lookup and parent/child relationships.
  * Invariants: Graph spaces own anchors; detail content owns descendants;
  * parent validation is iterative rather than depth-limited.
- * Terminal identity dispatch lives in runtime/terminal-objects.js:
- * REVIEWED_TERMINAL_IDENTITIES and reviewedTerminalGlyph().
+ * Terminal identities and artwork dispatch live in runtime/object-definitions.js;
+ * reviewedTerminalGlyph() composes paint state in runtime/object-rendering.js.
  * Navigation: Applications/Triangles/Documentation/Terminal Object Audit.md.
  */
 function tdObjectIndex(records,anchors){
@@ -5648,17 +5648,17 @@ function renderDetailCompanion(d,viewName){
  * - Build, tests and publication: Applications/Triangles/README.md.
  *
  * TERMINAL REVIEW CONTRACT
- * - All 27 canonical identities use reviewedTerminalGlyph in terminal-objects.js; terminalGlyph
+ * - All 27 canonical identities use reviewedTerminalGlyph in object-rendering.js; terminalGlyph
  *   retains only a generic fallback for identities outside that registry.
  * - terminalCoordinateContract owns XYZ projection, camera-space depth and
- *   intentional screen-aligned overlays. terminal-objects.js owns terminal
- *   faces, loops and route painting; do not reintroduce projectors.
+ *   intentional screen-aligned overlays. object-geometry.js owns terminal
+ *   faces and loops; object-rendering.js composes route painting; do not reintroduce projectors.
  * - The canonical cases use authored XYZ geometry with screen-aligned labels.
  *   Possibility and Choice render XYZ indirectly through drawModalAlternatives.
  *   A projected line alone does not establish volumetric form: evaluate
  *   silhouette, occlusion, lighting and conceptual legibility in motion.
  * - Terminal semantic models: modalAlternativesModel and necessityContextsModel
- *   in terminal-objects.js;
+ *   in object-geometry.js;
  *   visual changes must retain alternative/commitment/invariant distinctions.
  * - Paint order and Gallery camera forwarding are integration contracts;
  *   changing the glyph projector alone cannot establish Gallery parity.
@@ -5678,7 +5678,7 @@ function renderDetailCompanion(d,viewName){
  *    Relationship semantics, animation, depth presentation and clearances.
  * 6. registerSceneLabelHits -> sceneRelationshipIndex -> drawScene
  *    Label-hit registration, relationship lookup and scene composition.
- * For terminal models and fallback, open terminal-objects.js; artwork is in named object files
+ * For shared object models use object-geometry.js; fallback is in object-rendering.js
  * and follow its local AI navigation map.
  *
  * COORDINATE CONTRACT
@@ -6044,7 +6044,7 @@ function drawLeafDive(k,interactive=true){
  if(interactive){hit=[];edgeHit=[];}
  if(raw>=1&&motion)leafTransition=null;
 }
-// Terminal composition and fallback are defined in terminal-objects.js.
+// Terminal composition and fallback are defined in object-rendering.js.
 // === Return emphasis ===
 // Emphasize the restored child only once the parent has settled.
 function drawReturnContext(){
@@ -6542,7 +6542,7 @@ function drawCurrent(interactive=true){
  * or current paint path. Scene composition and camera are not object definitions.
  * The 27 terminal and Ought detail dispatchers select the individual artwork.
  * Scene composition and the existing renderers retain their visual behaviour.
- * Loaded before terminal-objects.js and semantic-geometry.js in manifest.json.
+ * Loaded before object-rendering.js and semantic-geometry.js in manifest.json.
  */
 const REVIEWED_TERMINAL_IDENTITIES=Object.freeze([
   'Be', 'Do', 'Reason', 'Actuality', 'Possibility', 'Necessity',
@@ -6695,9 +6695,10 @@ function paintOughtDetail(key,detailState){
 }
 
 /* Reusable 3D object geometry helpers. Loaded after object-definitions.js and
- * before terminal-objects.js. No Canvas, scene, camera or Gallery ownership.
- * Route sampling uses the existing terminalProgress clamp supplied by the
- * terminal renderer at call time; no object artwork is defined here.
+ * before object-rendering.js. The shared painter consumes a Canvas and camera;
+ * it does not own the scene, camera or Gallery.
+ * Route sampling and shared semantic models use world-space coordinates;
+ * no individual object artwork is defined here.
  */
 const TERMINAL_GEOMETRY=Object.freeze({loopSegments:24,strokeScale:.027,arrowMaxLength:.16,faceMaxOpacity:.12});
 function spatialMix(a,b,u){
@@ -6857,6 +6858,126 @@ function objectSpatialPainter(at,r,hostCamera,paint,c){
  };
  return {project:spatial,overlay:coordinates.overlay,farToNear:spatialFarToNear,
   line:spatialLine,node:spatialNode,face:spatialFace,loop:spatialLoop,path,shell,arrow,box,ellipsoid};
+}
+
+// Shared object models and motion parameters.
+const TERMINAL_MOTION_SCALE=Object.freeze({
+ Be:1.9,Do:1.35,Reason:1.4,Actuality:2,Possibility:2,Necessity:1.9,
+ Desire:1.2,Goal:1.15,Value:1.7,
+ Pleasant:1.9,Unpleasant:1.9,Neutral:1.9,
+ Self:1.3,Situation:1.65,Others:1.3,
+ Neural:1.4,Bodily:1.05,Felt:1.85,
+ Choice:1.5,Planning:1.35,Execution:1.35,
+ Context:1.9,Repetition:1.7,Automaticity:1.5,
+ Orienting:1.5,Approach:1.5,Defence:1.5
+});
+// Six illustrative biological responses, not additional graph concepts.
+// The shared orbit moves the local reference frames; each response has its
+// own bounded clock and organism/stimulus geometry in that frame.
+const DEFENCE_RESPONSES=Object.freeze([
+ ['Fight',5.8,.04],['Flight',4.9,.22],['Freeze',7.1,.41],
+ ['Submission',6.7,.58],['Avoidance',6.1,.73],['Guarding',7.6,.89]
+]);
+function defenceMotionFrame(t,index,still=false){
+ const [name,period,offset]=DEFENCE_RESPONSES[index];
+ const cycle=still?.50:motionCycle(t/period+offset);
+ const approach=motionSmooth(cycle/.28)*(1-motionSmooth((cycle-.66)/.34));
+ const response=motionSmooth((cycle-.18)/.22)*(1-motionSmooth((cycle-.70)/.30));
+ const escape=motionSmooth((cycle-.27)/.13)*(1-motionSmooth((cycle-.64)/.36));
+ const angle=(still?0:t*.075)+index*2*Math.PI/DEFENCE_RESPONSES.length-Math.PI/2;
+ const radius=.58+(still?0:.014*Math.sin(t*.31));
+ const origin=[radius*Math.cos(angle),radius*Math.sin(angle)];
+ // Local +x points towards the diamond threat. No local cue or agent teleports.
+ let x=-.073,y=0,rx=.079,ry=.082,cue=.205-.060*approach,guard=0,rigidity=0;
+ switch(name){
+  case 'Fight':
+   x+=.050*response;rx+=.008+.017*response;ry+=.008+.024*response;
+   cue+=.070*response;break;
+  case 'Flight':
+   x-=.137*escape;rx+=.012+.014*escape;ry-=.010+.016*escape;break;
+  case 'Freeze':
+   rigidity=1;break;
+  case 'Submission':
+   x-=.020*response;y+=.045*response;rx-=.006+.008*response;ry-=.020+.025*response;break;
+  case 'Avoidance':
+   x+=.039*response;y-=.151*response;rx-=.012;ry+=.012;break;
+  case 'Guarding':
+   guard=response;break;
+ }
+ return {name,cycle,origin,angle,agent:[x,y],rx,ry,cue,guard,rigidity,response};
+}
+// AI CONTRACT: terminal painter, NOT a concept classifier.
+// Input k is an exact canonical identity; at is a screen-space anchor, r is
+// its pixel radius, detail gates text, paint is the target Canvas context,
+// hostCamera owns 3D orientation. Return true only when this function painted
+// the identity; false delegates to terminalGlyph's legacy fallback.
+// Semantic grouping for edit routing (not a replacement for canonical names):
+// - Modal: Actuality / Possibility / Necessity / Choice.
+// - Motivation and action: Desire / Goal / Value / Planning / Execution / Do.
+// - Experience and regulation: Neural / Bodily / Felt / Pleasant / Unpleasant /
+//   Neutral / Orienting / Approach / Defence / Automaticity.
+// - Context and agency: Be / Reason / Self / Situation / Others / Context /
+//   Repetition. Do not assume these groups imply identical visual semantics.
+// Visual constraints: glyphs use one concept colour, support small radii,
+// reduced motion and the same host camera as the standalone and Gallery.
+// Shared progress normalization for pure terminal semantic models.
+// Keeps model evaluation independent of Canvas, camera and frame clocks.
+// === 2. Pure semantic models (Canvas-independent) ===
+function terminalProgress(progress) {
+ return Math.max(0,Math.min(1,progress));
+}
+// Semantic model for the two modal branch glyphs. This returns world-space
+// geometry and a commitment state, with no Canvas, camera or animation access.
+// Contract: both concepts expose the same alternatives; Choice differs only
+// by selectedIndex. Callers provide progress in [0,1] when animating Choice.
+function modalAlternativesModel(identity,progress=0){
+ if(identity!=='Possibility'&&identity!=='Choice')return null;
+ const origin=[-.82,0,0],fork=[-.28,0,0];
+ const endpoints=[[.69,-.44,-.48],[.84,0,.05],[.69,.44,.48]];
+ const selectedIndex=identity==='Choice'?1:null;
+ const endpoint=selectedIndex===null?null:endpoints[selectedIndex];
+ const clamped=terminalProgress(progress);
+ const marker=endpoint===null?null:fork.map((v,axis)=>v+(endpoint[axis]-v)*clamped);
+ return {origin,fork,endpoints,selectedIndex,marker};
+}
+// Necessity encodes one identical invariant in several distinct contexts.
+// Context placement is world-space; local vertices are relative to each centre.
+// This model is independent of Canvas, camera, animation and screen scale.
+function necessityContextsModel(){
+ const centres=[[-.57,0,-.46],[0,0,.34],[.57,0,-.26]];
+ const invariant=[[0,-.115,0],[0,.07,-.105],[0,.07,.105]];
+ return centres.map(centre=>({
+  centre,
+  vertices:invariant.map(offset=>offset.map((value,axis)=>centre[axis]+value)),
+  loopRadius:.25,
+  loopPlane:'yz'
+ }));
+}
+// Planning and Execution share one ordered route. The former displays
+// anticipated steps; the latter traverses that exact route by arc length.
+// This model has no Canvas or animation dependencies.
+function actionRouteModel(){
+ const points=[[-.83,.24],[-.42,-.13],[-.04,.14],[.36,-.32],[.80,-.16]];
+ // One authored route owns both its 2D semantic plan and its 3D rendering.
+ // Arc-length progress must use the actual XYZ path, not a flattened XY path:
+ // otherwise the cursor visibly accelerates through depth-bearing segments.
+ const depths=[.12,-.20,.22,-.16,.10];
+ const spatialPoints=points.map(([x,y],index)=>[x,y,depths[index]]);
+ const distances=terminalArcDistances(spatialPoints);
+ return {points,spatialPoints,distances};
+}
+// Orienting changes the location of attention; Approach changes the agent's
+// location. Both share a fixed agent/stimulus frame, without Canvas coupling.
+function orientApproachModel(identity,progress=0){
+ if(identity!=='Orienting'&&identity!=='Approach')return null;
+ const agentStart=[-.40,0],stimulus=[.67,0],focusStart=[-.22,0];
+ const u=terminalProgress(progress);
+ const lerp=(a,b,f)=>a.map((value,i)=>value+(b[i]-value)*f);
+ return {
+  agentStart,stimulus,focusStart,
+  attention:identity==='Orienting'?lerp(focusStart,stimulus,u):null,
+  agentPosition:identity==='Approach'?lerp(agentStart,stimulus,.72*u):agentStart
+ };
 }
 
 /* Neural reference object: biological multipolar neuron.
@@ -7395,159 +7516,8 @@ function paintNeutralObject(state){
  labelValenceFrame(state,frame);
 }
 
-/* Terminal rendering and shared scene composition.
- * Individual artwork lives in named *-object.js files; the valence variants
- * share an axis frame. The manifest loads artwork before this
- * renderer. Identity dispatch lives in object-definitions.js. Camera and spatial drawing remain in geometry.js and
- * object-geometry.js; Gallery and standalone reuse the same runtime.
- */
-// === Motion profiles and defence choreography ===
-// All 27 canonical terminal identities are reviewed by this module.
-// One renderer serves miniature and expanded leaves; unknown identities retain
-// the legacy terminalGlyph() fallback for compatibility.
-// Semantic pacing is per glyph, not tied to camera speed or radius.
-// Stationary meanings breathe; directed actions have a readable onset, travel and hold.
-const TERMINAL_MOTION_SCALE=Object.freeze({
- Be:1.9,Do:1.35,Reason:1.4,Actuality:2,Possibility:2,Necessity:1.9,
- Desire:1.2,Goal:1.15,Value:1.7,
- Pleasant:1.9,Unpleasant:1.9,Neutral:1.9,
- Self:1.3,Situation:1.65,Others:1.3,
- Neural:1.4,Bodily:1.05,Felt:1.85,
- Choice:1.5,Planning:1.35,Execution:1.35,
- Context:1.9,Repetition:1.7,Automaticity:1.5,
- Orienting:1.5,Approach:1.5,Defence:1.5
-});
-// Six illustrative biological responses, not additional graph concepts.
-// The shared orbit moves the local reference frames; each response has its
-// own bounded clock and organism/stimulus geometry in that frame.
-const DEFENCE_RESPONSES=Object.freeze([
- ['Fight',5.8,.04],['Flight',4.9,.22],['Freeze',7.1,.41],
- ['Submission',6.7,.58],['Avoidance',6.1,.73],['Guarding',7.6,.89]
-]);
-function defenceMotionFrame(t,index,still=false){
- const [name,period,offset]=DEFENCE_RESPONSES[index];
- const cycle=still?.50:motionCycle(t/period+offset);
- const approach=motionSmooth(cycle/.28)*(1-motionSmooth((cycle-.66)/.34));
- const response=motionSmooth((cycle-.18)/.22)*(1-motionSmooth((cycle-.70)/.30));
- const escape=motionSmooth((cycle-.27)/.13)*(1-motionSmooth((cycle-.64)/.36));
- const angle=(still?0:t*.075)+index*2*Math.PI/DEFENCE_RESPONSES.length-Math.PI/2;
- const radius=.58+(still?0:.014*Math.sin(t*.31));
- const origin=[radius*Math.cos(angle),radius*Math.sin(angle)];
- // Local +x points towards the diamond threat. No local cue or agent teleports.
- let x=-.073,y=0,rx=.079,ry=.082,cue=.205-.060*approach,guard=0,rigidity=0;
- switch(name){
-  case 'Fight':
-   x+=.050*response;rx+=.008+.017*response;ry+=.008+.024*response;
-   cue+=.070*response;break;
-  case 'Flight':
-   x-=.137*escape;rx+=.012+.014*escape;ry-=.010+.016*escape;break;
-  case 'Freeze':
-   rigidity=1;break;
-  case 'Submission':
-   x-=.020*response;y+=.045*response;rx-=.006+.008*response;ry-=.020+.025*response;break;
-  case 'Avoidance':
-   x+=.039*response;y-=.151*response;rx-=.012;ry+=.012;break;
-  case 'Guarding':
-   guard=response;break;
- }
- return {name,cycle,origin,angle,agent:[x,y],rx,ry,cue,guard,rigidity,response};
-}
-// AI CONTRACT: terminal painter, NOT a concept classifier.
-// Input k is an exact canonical identity; at is a screen-space anchor, r is
-// its pixel radius, detail gates text, paint is the target Canvas context,
-// hostCamera owns 3D orientation. Return true only when this function painted
-// the identity; false delegates to terminalGlyph's legacy fallback.
-// Semantic grouping for edit routing (not a replacement for canonical names):
-// - Modal: Actuality / Possibility / Necessity / Choice.
-// - Motivation and action: Desire / Goal / Value / Planning / Execution / Do.
-// - Experience and regulation: Neural / Bodily / Felt / Pleasant / Unpleasant /
-//   Neutral / Orienting / Approach / Defence / Automaticity.
-// - Context and agency: Be / Reason / Self / Situation / Others / Context /
-//   Repetition. Do not assume these groups imply identical visual semantics.
-// Visual constraints: glyphs use one concept colour, support small radii,
-// reduced motion and the same host camera as the standalone and Gallery.
-// Shared progress normalization for pure terminal semantic models.
-// Keeps model evaluation independent of Canvas, camera and frame clocks.
-// === 2. Pure semantic models (Canvas-independent) ===
-function terminalProgress(progress) {
- return Math.max(0,Math.min(1,progress));
-}
-// Semantic model for the two modal branch glyphs. This returns world-space
-// geometry and a commitment state, with no Canvas, camera or animation access.
-// Contract: both concepts expose the same alternatives; Choice differs only
-// by selectedIndex. Callers provide progress in [0,1] when animating Choice.
-function modalAlternativesModel(identity,progress=0){
- if(identity!=='Possibility'&&identity!=='Choice')return null;
- const origin=[-.82,0,0],fork=[-.28,0,0];
- const endpoints=[[.69,-.44,-.48],[.84,0,.05],[.69,.44,.48]];
- const selectedIndex=identity==='Choice'?1:null;
- const endpoint=selectedIndex===null?null:endpoints[selectedIndex];
- const clamped=terminalProgress(progress);
- const marker=endpoint===null?null:fork.map((v,axis)=>v+(endpoint[axis]-v)*clamped);
- return {origin,fork,endpoints,selectedIndex,marker};
-}
-// Necessity encodes one identical invariant in several distinct contexts.
-// Context placement is world-space; local vertices are relative to each centre.
-// This model is independent of Canvas, camera, animation and screen scale.
-function necessityContextsModel(){
- const centres=[[-.57,0,-.46],[0,0,.34],[.57,0,-.26]];
- const invariant=[[0,-.115,0],[0,.07,-.105],[0,.07,.105]];
- return centres.map(centre=>({
-  centre,
-  vertices:invariant.map(offset=>offset.map((value,axis)=>centre[axis]+value)),
-  loopRadius:.25,
-  loopPlane:'yz'
- }));
-}
-// Planning and Execution share one ordered route. The former displays
-// anticipated steps; the latter traverses that exact route by arc length.
-// This model has no Canvas or animation dependencies.
-function actionRouteModel(){
- const points=[[-.83,.24],[-.42,-.13],[-.04,.14],[.36,-.32],[.80,-.16]];
- // One authored route owns both its 2D semantic plan and its 3D rendering.
- // Arc-length progress must use the actual XYZ path, not a flattened XY path:
- // otherwise the cursor visibly accelerates through depth-bearing segments.
- const depths=[.12,-.20,.22,-.16,.10];
- const spatialPoints=points.map(([x,y],index)=>[x,y,depths[index]]);
- const distances=terminalArcDistances(spatialPoints);
- return {points,spatialPoints,distances};
-}
-// Orienting changes the location of attention; Approach changes the agent's
-// location. Both share a fixed agent/stimulus frame, without Canvas coupling.
-function orientApproachModel(identity,progress=0){
- if(identity!=='Orienting'&&identity!=='Approach')return null;
- const agentStart=[-.40,0],stimulus=[.67,0],focusStart=[-.22,0];
- const u=terminalProgress(progress);
- const lerp=(a,b,f)=>a.map((value,i)=>value+(b[i]-value)*f);
- return {
-  agentStart,stimulus,focusStart,
-  attention:identity==='Orienting'?lerp(focusStart,stimulus,u):null,
-  agentPosition:identity==='Approach'?lerp(agentStart,stimulus,.72*u):agentStart
- };
-}
-// Canonical reviewed-terminal dispatch; keep this list aligned with the graph identities.
-// The array is intentionally separate from the painter so AI tools can audit
-// coverage without entering the Canvas drawing implementation.
-// === 3. Reviewed terminal identity inventory ===
-// Pure world-space route sampling. Shared by Planning and Execution; no Canvas,
-// camera, screen anchor or terminal state is read here. Keep it independently
-// testable and avoid rebuilding these closures for every terminal paint.
-// Shared world-space interpolation and route helpers: object-geometry.js.
-// Shared spatial artwork primitives for canonical leaves and Ought details.
-// Real XYZ tube faces, shaded junctions and surfaces. Screen space is reserved
-// for text; no automatic XY relief, duplicate camera or generic shape fallback.
-// === 4. Shared world-space XYZ painting primitives ===
-// Shared XYZ painter is owned by object-geometry.js.
-// Shared scene-composition operations. These consume the existing painter;
-// they do not own camera projection, semantic models or Canvas lifecycle.
-// === Reviewed identity contract index (code navigation, not artwork data) ===
-// Every identity is owned by exactly one family painter below. The index is
-// intentionally descriptive: geometry and visuals remain in their own cases.
-// Each case has the same ordered review vocabulary: intent, parameters,
-// XYZ geometry, motion, rendering, labels, invariant.
-// A contract describes an object; it does not select a renderer or override
-// any case's parameters, coordinates, animation, labels or colours.
-// === 5. Identity-specific artwork composition ===
+/* Shared object composition and terminal rendering. Individual artwork and
+ * identity dispatch live in their named files and object-definitions.js. */
 function terminalCompositionHelpers(art,c,r,detail){
  const {line:spatialLine,node:spatialNode,loop:spatialLoop,
   farToNear:spatialFarToNear,path:beamPath,shell}=art;
