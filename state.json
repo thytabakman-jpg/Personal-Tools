@@ -68,6 +68,7 @@
         "Reasoning/Documentation/Tool Specifications/Verify Specification.md": "6df9745f5cc115e132c83e32f6212c5938bd184c",
         "Reasoning/ICC/ICC Specification.md": "f7a4c6b1b498f0d64292b3511b8a1e18a1f30e2c",
         "Reasoning/ICC/icc.py": "a3e63a20ae5cbfd3184a5075d3d4ce78c189606b",
+        "Reasoning/Tools/AGENTS.md": "67be2132e11ae16cceaf7ac3db279919cabc3865",
         "Reasoning/Tools/README.md": "964c5a4f1d8c3caaa72a928f82485dd512386b88",
         "Reasoning/Tools/Resource Monitor Native Core v1.py": "d06885d80fa81a5a77b3a99b4ee1528fccfb9298",
         "Reasoning/Tools/Resource Monitor Policy v1.py": "be66964e4c6627df29d5dd510c50bdcd7ba924fd",
@@ -860,6 +861,14 @@
         "key": ".github/workflows/Public Batch v1.yml",
         "kind": "source_files",
         "source_commit": "44823ed917b6c15fefda4826bba0b33893ebf576"
+      },
+      "3919460f37f559c3ef0a0ff2f1dd8e5a32e7514f": {
+        "after": "67be2132e11ae16cceaf7ac3db279919cabc3865",
+        "before": null,
+        "disposition": "ADDED",
+        "key": "Reasoning/Tools/AGENTS.md",
+        "kind": "source_files",
+        "source_commit": "7dcec65c5cdf25fd00937fc6befe9fc97292ef01"
       },
       "395afe29b444b68ea68938c761dd33b7fd7f1fa2": {
         "after": "7be7293bae6409b20ac2c6b32fd88764a8ebada6",
@@ -3160,7 +3169,7 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "caed1cb7a69d99a126305597755e21a2b256a8a4",
+    "source_commit": "7dcec65c5cdf25fd00937fc6befe9fc97292ef01",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
@@ -3187,9 +3196,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "cef94295b78c66031a83df1dbae8b323cdc0d6a141cc2a307622653186ccda54",
-      "run_id": "53271713187",
-      "source_commit": "caed1cb7a69d99a126305597755e21a2b256a8a4",
+      "fingerprint": "207e61da3e4727cce82a42e29add8b2efbdcf293771efa1329a7d787b97e6869",
+      "run_id": "53271716368",
+      "source_commit": "7dcec65c5cdf25fd00937fc6befe9fc97292ef01",
       "status": "PASS"
     }
   },
