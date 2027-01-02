@@ -12,3 +12,10 @@
 From a checkout, run native imports and `python -m unittest discover -s Tests -q` from this directory. The portable distribution retains this directory's relative paths and module names; no root-level compatibility copy is needed. See [portable refresh](Documentation/Integration/README%20GitHub%20Integration.md).
 
 Repository automation is owned by [Infrastructure](../Infrastructure/README.md).
+
+
+## Local source navigation
+
+- [Native tools](Tools/README.md): executables and supported-input discovery.
+- [Shared core](Core/README.md): common implementation services and consumers.
+- [Tool specifications](Documentation/Tool%20Specifications/README.md): governing per-tool definitions.
