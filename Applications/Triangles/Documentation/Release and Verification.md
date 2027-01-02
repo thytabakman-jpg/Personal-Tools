@@ -43,6 +43,14 @@ python Applications/Triangles/tools/build.py --verify --output triangle-local-bu
 
 **Stage 2 is passed only when every existing education and CSS file listed by the current `src/manifest.json`, plus every HTML fragment actually assembled from `src/markup/` by `tools/build.py` has been inspected and assigned evidence-backed scores of at least 93/100 for internal organisation, AI navigation, pedagogy and architecture.** Determine the actual markup fragment list from the canonical builder rather than assuming HTML fragments appear in the CSS/JS manifest. Record each filename, four scores, source revision and any repair PR. An ownership comment, successful build or one repaired file does not automatically earn an A. Repair meaningful defects in their existing owners, preserve decoded authored content where the repair is structural, and confirm the qualifying build after the last Stage 2 change. Update the relevant current README/agent navigation when ownership changes. No new test suite is required by this stage definition.
 
+### Stage 2: one inventory, grouped repairs, one final gate
+
+The Stage 2 target is **33 files**: 20 manifest-listed `components/education/*.js` files, four manifest-listed `components/styles/*.css` files, and nine builder-listed `src/markup/*.html` fragments. The bundle prefix CSS is an assembly boundary, not a styles-directory file. Do not silently expand this stage to unrelated model, runtime or map JavaScript; those belong to later stages.
+
+Use one source-revision-specific audit table with columns **file, organisation, AI navigation, pedagogy, architecture, evidence, repair PR, result**. Mark uninspected entries **pending**, never assign passing scores from a prior estimate. Inspect the 33 files in three ownership batches (education, markup, styles); group shared problems into cohesive PRs rather than opening a PR for every file. Inspect first, then fix structural and pedagogical defects, and rescore the affected batch. A passing file does not need a cosmetic edit. Apply the same 93/100 threshold to all four axes, using concrete evidence such as discoverable owners, bounded sections, clear concepts, accessible controls, preserved data contracts and absence of duplicate responsibility. A subjective numeric grade alone is not evidence.
+
+After all 33 rows have evidence-backed passing scores, qualify the final merged revision with the existing build and publication route. If a file cannot reach the threshold without a risky redesign, keep the stage open and record the specific failing axis and blocker; do not relax the threshold or fabricate a pass.
+
 **Do not conflate the stages:** Stage 2 can proceed while live read-back is unavailable. Close each stage only against its own complete evidence, not against the number of merged PRs or workflow runs.
 
 ## Verification and Completion
