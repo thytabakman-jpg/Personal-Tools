@@ -27,7 +27,7 @@
  * This file maps named concepts into spatial stages (e.g. affect axes,
  * Is/Ought and Thoughts). It does not author the reviewed terminal glyphs.
  * If a terminal appears flat, inspect reviewedTerminalGlyph() and
- * terminalSpatialPainter() in terminal-objects.js before changing these
+ * objectSpatialPainter() in object-geometry.js before changing these
  * semantic layouts; geometry.js owns the camera. If a stage axis appears wrong,
  * inspect semanticSpec/semanticProject and the matching hit-test conversion.
  * Pedagogical invariant: axis direction and concept identity survive camera
@@ -482,11 +482,11 @@ function oughtPeerWorld(angle,tilt){
  });
 }
 function oughtPeerPoints(at,r,angle,tilt,camera){
- const art=terminalSpatialPainter(at,r,camera,ctx,color('Ought'));
+ const art=objectSpatialPainter(at,r,camera,ctx,color('Ought'));
  return oughtPeerWorld(angle,tilt).map(art.project);
 }
 function drawOughtPeers(at,r,angle,colours,detail,tilt,camera,drawVertices=true){
- const art=terminalSpatialPainter(at,r,camera,ctx,color('Ought'));
+ const art=objectSpatialPainter(at,r,camera,ctx,color('Ought'));
  const world=oughtPeerWorld(angle,tilt),pts=world.map((v,i)=>({...art.project(v),color:colours[i]}));
  const ring=Array.from({length:24},(_,i)=>{const t=i*2*Math.PI/24;
   return motionRotateVector([.78*Math.cos(t),.78*Math.sin(t),0],[1,0,0],tilt);});
@@ -600,7 +600,7 @@ function drawThoughtsOught(frame,{detail=1,interactive=false,exclude=null,portal
 // These are illustrative relationships, not new logical proof claims.
 function oughtTerminalModel(key,at,r,camera){
  const d=detailRecord(key);if(!d||r<=0)return;
- const c=d.colour||color('Ought'),art=terminalSpatialPainter(at,r,camera,ctx,c);
+ const c=d.colour||color('Ought'),art=objectSpatialPainter(at,r,camera,ctx,c);
  const phase=reduced?.62:motionCycle(motionSeconds()*.23),nodes=[];
  const node=(p,size=.12,opacity=1,col=c)=>{nodes.push(art.project(p));art.node(p,size,opacity,col);};
  const chamber=(p,size=.29,opacity=.31)=>{art.shell(p,size,opacity);nodes.push(art.project([p[0]-size,p[1],p[2]]),art.project([p[0]+size,p[1],p[2]]));};
