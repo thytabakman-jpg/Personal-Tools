@@ -15,7 +15,38 @@ import subprocess
 import sys
 import tempfile
 
-DOCS = pathlib.Path(__file__).resolve().parents[2] / "docs"
+REPO = pathlib.Path(__file__).resolve().parents[2]
+MANIFEST = pathlib.Path(__file__).with_name("source-ownership.json")
+
+def source_locations():
+    """Resolve existing canonical paths from the source ownership contract."""
+    contract = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    if contract.get("schema_version") != 1:
+        raise SystemExit("Unsupported Drawing Library ownership schema")
+    families = {item["id"]: item for item in contract["families"]}
+    if len(families) != len(contract["families"]):
+        raise SystemExit("Duplicate ownership family")
+    def resolve(key):
+        relative = pathlib.PurePosixPath(families[key]["source_path"])
+        if relative.is_absolute() or ".." in relative.parts:
+            raise SystemExit(f"Unsafe source path for {key}")
+        path = (REPO / relative).resolve()
+        if not path.is_relative_to(REPO) or not path.exists():
+            raise SystemExit(f"Invalid canonical source for {key}: {path}")
+        return path
+    docs = resolve("library-runtime")
+    for key in ("catalogues-and-mappings", "library-scripts", "templates"):
+        if resolve(key) != docs:
+            raise SystemExit(f"Unsupported source move: {key}")
+    if resolve("artwork-drawings") != docs / "Drawings":
+        raise SystemExit("Artwork source relocation requires staging support")
+    if resolve("artwork-feedback") != docs / "Feedback":
+        raise SystemExit("Feedback source relocation requires staging support")
+    if resolve("builder") != pathlib.Path(__file__).resolve():
+        raise SystemExit("Builder ownership mismatch")
+    return docs, resolve("workshop"), resolve("triangle-gallery")
+
+DOCS, WORKSHOP_SOURCE, GALLERY_APP = source_locations()
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -42,7 +73,7 @@ def main():
     shutil.copytree(DOCS, output, ignore=ignore)
     # Publish the Workshop from its one canonical application source.
     # Keep both legacy URLs; Sync Library regenerates Workshops/ from this staged original.
-    workshop_source = DOCS.parent / "Applications" / "Exposure Therapy Workshop" / "Exposure Therapy Workshop v1.2.html"
+    workshop_source = WORKSHOP_SOURCE
     if not workshop_source.is_file():
         raise SystemExit(f"Missing canonical Workshop source: {workshop_source}")
     workshop_public = output / "Exposure Therapy Workshop v1.2.html"
@@ -63,7 +94,7 @@ def main():
     for path in skipped:
         if not (output / path).is_file() or (output / path).read_bytes() != (DOCS / path).read_bytes():
             raise SystemExit(f"Generated URL differs from original tracked copy: {path}")
-    gallery_app = DOCS.parent / "Applications" / "Triangle Gallery"
+    gallery_app = GALLERY_APP
     gallery_css = gallery_app / "Triangle Gallery Presentation.css"
     if not gallery_css.is_file():
         raise SystemExit(f"Missing canonical Gallery stylesheet: {gallery_css}")

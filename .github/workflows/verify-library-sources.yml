@@ -77,7 +77,7 @@ jobs:
           ast.parse(app.read_text(encoding='utf-8'))
           ast.parse(wrapper.read_text(encoding='utf-8'))
           assert 'Applications' in wrapper.read_text(encoding='utf-8') and 'Drawing Library' in wrapper.read_text(encoding='utf-8')
-          assert 'DOCS = pathlib.Path(__file__).resolve().parents[2] / "docs"' in app.read_text(encoding='utf-8')
+          assert 'source_locations()' in app.read_text(encoding='utf-8') and 'source-ownership.json' in app.read_text(encoding='utf-8')
           print('PASS: canonical Library builder and stable wrapper are structurally consistent')
           PY
           python3 "docs/Build Library Site.py" --output _library-stage
