@@ -58,7 +58,7 @@ Inspect each identity in [the canonical glyph registry](src/components/runtime/t
 
 The `src/` directory is the canonical editable application source. [build.py](tools/build.py) resolves it by path, and the manifest lists its component inputs. Trace these references and downstream consumers before moving files.
 
-The [Gallery application](../Triangle%20Gallery/README.md) owns its interface and consumes the shared renderer. [docs/Triangles/](../../docs/Triangles/) holds qualified generated Pages artifacts. ICC-System retains separate private Study Guide compatibility inputs and deployment. Before changing paths, trace those consumers, the build scripts, manifests and workflows; preserve their existing contracts.
+The [Gallery catalogue](../Triangle%20Gallery/Triangle%20Gallery%20Catalogue.js) owns visible card sequence and category membership; the native Gallery preview builder embeds it into the [Gallery interface](../Triangle%20Gallery/Triangle%20Gallery%20Interface.js). Changes to either require native release qualification. The [Gallery application](../Triangle%20Gallery/README.md) owns its interface and consumes the shared renderer. [docs/Triangles/](../../docs/Triangles/) holds qualified generated Pages artifacts. ICC-System retains separate private Study Guide compatibility inputs and deployment. Before changing paths, trace those consumers, the build scripts, manifests and workflows; preserve their existing contracts.
 
 Hand Gesture Control is a separate project; use its [project entry point](https://chatgpt.com/library?file_id=libfile_319727c26a908191af4f56577bb5aeb9&account_id=personal) for its current plan and OBS integration. Triangle keyboard and OBS presentation code remain in this application.
 
