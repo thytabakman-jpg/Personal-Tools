@@ -2161,7 +2161,7 @@ body[data-presentation-display="true"] #dimensionPanel .ought-object-svg { backg
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-standalone-source" content="85617b71539093bc567f4a9ad9b829971937a54b"/>
+<meta name="triangle-standalone-source" content="8b317934cffec8b6d3af3f4e8dbbcb11f4e209fe"/>
 </head>
 <body><script>if(new URLSearchParams(location.search).get("obs")==="1")document.body.dataset.obsOutput="true";</script>
   <!-- Set the initial workspace before rendering; OBS retains the Triangle surface. -->
@@ -7011,14 +7011,15 @@ function paintNeuralObject(state){
     for(let j=1;j<branch.length;j++)
      spatialLine(branch[j-1],branch[j],.86-j*.09,Math.max(.7,2.4-j*.46-(i>3?.2:0)));
    });
-   art.ellipsoid(soma,[.20,.17,.15],undefined,.84);
-   spatialNode(soma,.16,.78);
-   spatialNode([-.39,.02,.055],.064,.88); // nucleus, offset within soma
+   // Stronger soma silhouette and clearly secondary nucleus aid recognition.
+   art.ellipsoid(soma,[.22,.19,.17],undefined,.96);
+   spatialNode(soma,.17,.85);
+   spatialNode([-.39,.02,.055],.05,.72); // nucleus, offset within soma
    const hillock=[[-.19,-.025,.012],[-.11,-.04,.035]];
    spatialPath([soma,...hillock],.95,2.6);
    const axon=[hillock[1],[.07,-.07,.07],[.25,-.055,.11],
     [.43,-.075,.09],[.60,-.055,.14],[.74,-.07,.18]];
-   spatialPath(axon,.89,1.35);
+   spatialPath(axon,.95,1.9);
    // Separate sheath internodes, with visible unmyelinated Ranvier gaps.
    // Small paired contours imply thickness without false ring connections.
    const axonDistances=terminalArcDistances(axon);
@@ -7038,7 +7039,7 @@ function paintNeuralObject(state){
     // Sample each crossed polyline vertex so the sheath follows the axon
     // instead of cutting diagonally across its bends.
     const sheath=[p,...axon.filter(v=>v[0]>start&&v[0]<end),q];
-    spatialPath(sheath,.95,4.1);
+    spatialPath(sheath,.95,4.4);
     spatialNode(p,.028,.45);spatialNode(q,.028,.45);
    }
    const terminal=[
@@ -7052,7 +7053,7 @@ function paintNeuralObject(state){
    terminal.forEach(branch=>spatialNode(branch.at(-1),.038,.92));
    // The action potential follows the axon, never the dendrites backwards.
    const pulse=unit((phase-.24)/.65);
-   if(pulse>0&&pulse<1)spatialNode(actionSpatialPoint(axon,axonDistances,pulse),.047,.92,c);
+   if(pulse>0&&pulse<1)spatialNode(actionSpatialPoint(axon,axonDistances,pulse),.075,1,c);
    lab([-.39,.78],'Soma · dendrites');
    lab([.53,.78],'Myelinated axon');
 }
@@ -7088,7 +7089,8 @@ function paintApproachObject(state){
    const p=[model.agentPosition[0],0,-.30+.63*.72*u];
    shell(b,.16,.47);spatialNode(b,.09);spatialLine(a,b,.35,1.25);
    spatialLoop(b,.23,'yz',.24);
-   agent(a,.13,.22);agent(p,.18,Math.max(.30,o));arrow(p,spatialMix(p,b,.65),.78*o,1.2);
+   // The faded origin and stronger moving agent distinguish locomotion from orienting.
+   agent(a,.12,.14);agent(p,.21,Math.max(.75,o));arrow(p,spatialMix(p,b,.65),.92*o,1.5);
    lab([0,.80],'Distance closes');
 }
 
@@ -7101,7 +7103,8 @@ function paintOrientingObject(state){
    const attention=spatialMix([model.focusStart[0],0,-.19],b,u);
    agent(a,.18);shell(b,.16,.46);spatialNode(b,.09);
    spatialLoop(a,.24,'yz',.22);
-   arrow(a,attention,.70*o,1.2);shell(attention,.15,.62*o);
+   // The agent stays fixed; a prominent attention vector turns to the stimulus.
+   arrow(a,attention,.95*o,1.7);shell(attention,.17,.72*o);
    lab([0,.80],'Attention shifts');
 }
 
@@ -7170,19 +7173,19 @@ function paintExecutionObject(state){
  const {t,cyc,unit,smooth,spatialLine,spatialNode,spatialLoop,spatialFarToNear,lab,actionSpatialRoutePaint}=state;
 
    const {distances:dist,spatialPoints:points}=actionRouteModel();
-   const q=reduced?.78:cyc(t*.15),u=smooth(q/.78),fade=reduced?1:1-smooth((q-.82)/.18);
+   const q=reduced?.43:cyc(t*.15),u=smooth(q/.78),fade=reduced?1:1-smooth((q-.82)/.18);
    actionSpatialRoutePaint(points,.28);
    // Completed sections form a continuous 3D trail, unlike Planning's
    // uncommitted dashes. Progress uses the same model arc-length fractions.
    for(let i=0;i<points.length-1;i++){
     const part=unit((u-dist[i])/(dist[i+1]-dist[i]));
-    if(part>0)spatialLine(points[i],spatialMix(points[i],points[i+1],part),.93*fade,2);
+    if(part>0)spatialLine(points[i],spatialMix(points[i],points[i+1],part),.98*fade,2.7);
    }
    spatialFarToNear(points,p=>p).forEach(point=>{
     spatialLoop(point,.10,'yz',.15);
     spatialNode(point,.057,.55);
    });
-   spatialNode(actionSpatialPoint(points,dist,u),.085,fade);
+   spatialNode(actionSpatialPoint(points,dist,u),.12,fade);
    lab([0,.65],'Action in progress');
    
 }
@@ -7192,7 +7195,7 @@ function paintPlanningObject(state){
  const {t,cyc,unit,gate,spatialNode,spatialLoop,spatialFarToNear,lab,actionSpatialRoutePaint}=state;
 
     const {distances,spatialPoints:points}=actionRouteModel();
-    const phase=reduced?.82:cyc(t*.15),progress=unit(phase/.82);
+    const phase=reduced?.50:cyc(t*.15),progress=unit(phase/.82);
     // Dashed 3D segments indicate an anticipated route, not completed action.
     actionSpatialRoutePaint(points,.68,true);
     spatialFarToNear(points,p=>p).forEach(point=>{
@@ -7200,7 +7203,8 @@ function paintPlanningObject(state){
      spatialNode(point,.065,.8);
     });
     const cursor=actionSpatialPoint(points,distances,progress);
-    spatialNode(cursor,.052,.82*gate(phase));
+    // A small prospective cursor is secondary to the uncommitted dashed plan.
+    spatialNode(cursor,.038,.48*gate(phase));
     lab([0,.65],'Anticipated steps');
     
 }
@@ -7555,15 +7559,15 @@ function terminalCompositionHelpers(art,c,r,detail){
   spatialNode(fork,selectedMode?.052:.055);
   spatialFarToNear(endpoints.map((endpoint,index)=>({endpoint,index})),item=>item.endpoint).forEach(({endpoint,index})=>{
    const selected=selectedMode&&index===selectedIndex;
-   const opacity=selectedMode?(selected?.98:.34):.70;
-   spatialLine(fork,endpoint,opacity,selected?2.1:selectedMode?1:1.2);
-   spatialLoop(endpoint,selected?.12:selectedMode?.085:.105,'yz',selectedMode?opacity*.75:.52);
+   const opacity=selectedMode?(selected?1:.22):.70;
+   spatialLine(fork,endpoint,opacity,selected?3:selectedMode?.85:1.2);
+   spatialLoop(endpoint,selected?.15:selectedMode?.075:.105,'yz',selectedMode?opacity*.75:.52);
    // Possibility and Choice share genuinely spatial alternatives, including
    // edge-on views; commitment is expressed by emphasis, not new geometry.
    spatialLoop(endpoint,selected?.095:.075,'xz',opacity*.23);
    spatialNode(endpoint,selectedMode?.05:.052,selectedMode?opacity:.92);
   });
-  if(marker)spatialNode(marker,.055,phase<.57?.94:.25);
+  if(marker)spatialNode(marker,.085,.98);
  };
 
  return {spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives};
