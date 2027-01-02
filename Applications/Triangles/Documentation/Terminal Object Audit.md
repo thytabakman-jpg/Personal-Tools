@@ -49,6 +49,23 @@ camera or Canvas and cannot substitute for visual, Gallery, OBS or live Pages
 qualification. The three artwork families share one explicit
 `terminalSceneState()` vocabulary contract; individual artwork remains unique.
 
+## Mathematical route contract
+
+`terminalArcDistances(points)` accepts a finite, consistently dimensioned
+2D or XYZ polyline with at least two points and no repeated consecutive
+waypoints. It rejects malformed, zero-length and non-finite paths before
+normalisation. The returned cumulative distances start at zero, increase
+strictly and finish at one.
+
+`actionSpatialPoint(points, distances, progress)` samples those normalised
+distances, clamps finite progress outside [0, 1] to the endpoints and rejects
+non-finite progress or malformed distance arrays. The same route is used by
+Planning and Execution. Keep this maths independent of camera and Canvas.
+
+The zero-dependency terminal contract test covers invalid geometry, strict
+distance ordering, endpoint clamping and finite intermediate samples. This
+tests mathematical integrity, not visual or live publication quality.
+
 ## Uniform code outline for all 27 reviewed objects
 
 The source of truth remains `terminal-objects.js`. Each reviewed case now carries
