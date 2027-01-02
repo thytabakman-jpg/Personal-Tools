@@ -297,7 +297,9 @@ nav button {
 
 }
 
-.viewport,.inspector-view{position:relative;aspect-ratio:4/3;overflow:hidden}.inspector-view{height:min(46vh,540px)}
+/* Native component hosts use these bounds in both card and inspector. */
+.viewport,.inspector-view{position:relative;aspect-ratio:4/3;overflow:hidden}
+.inspector-view{height:min(46vh,540px)}
 </style>
 <!-- === Gallery document sections: styles, filters, inspector, renderer, frame loop === -->
 <!-- === Header & Toolbar === -->
@@ -398,7 +400,7 @@ nav button {
 </div>
 </dialog>
 <!-- === Footer === -->
-<footer>Source-derived gallery. Review choices stay in this browser and can be exported. Native transition playback remains pending. <span id="buildIdentity">Native Triangle renderer: bfddaad07d09678bd65b023e05fa7db9808c5514</span></footer>
+<footer>Source-derived gallery. Review choices stay in this browser and can be exported. Native transition playback remains pending. <span id="buildIdentity">Native Triangle renderer: 68bd7a83c645da2ed13885d1620a2d4d6b7a179a</span></footer>
 <script>
 // Gallery UI source: catalogue and review controls live here. Rendering is
 // installed by Triangles/tools/build_native_gallery_preview.py; edit native
@@ -413,7 +415,7 @@ const TERMINAL_MOTION_SCALE={"Be":true,"Do":true,"Reason":true,"Actuality":true,
 const RELATION_GLYPH_PATHS={"Discrepancy":true,"Unfulfilled desire":true,"Tension":true,"Affective agency":true,"Activated agency":true,"Affective activation":true,"Readjustment":true,"Automatic responding":true,"Modulation":true,"Normative agency":true,"Justification":true,"Grounding":true,"Contingency":true,"Constraint":true,"Necessary truth":true,"Goal formation":true,"Self-concordance":true,"Preference":true,"Ambivalence":true,"Negative contrast":true,"Positive contrast":true,"Mastery":true,"Influence":true,"Interpersonal agency":true,"Autonomic regulation":true,"Interoception":true,"Conscious activation":true,"Strategizing":true,"Implementation":true,"Volition":true,"Consistent practice":true,"Habit formation":true,"Triggering":true,"Opportunity recognition":true,"Competition":true,"Threat detection":true};
 const thoughtsVisual={"relationLabels":{"Discrepancy":"Normative relation","Unfulfilled desire":"Attainment","Tension":"Alignment"}};
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sourceRevision":"bfddaad07d09678bd65b023e05fa7db9808c5514"};
+const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sourceRevision":"68bd7a83c645da2ed13885d1620a2d4d6b7a179a"};
 /* Triangle component viewer transport, independent of the production stage.
  * The renderer page uses the canonical standalone Triangles runtime in
  * Applications/Triangles/src/components/, assembled by src/manifest.json.
