@@ -14,16 +14,18 @@
 // semantic-geometry.js selects the scene; the isolated view supplies seek time.
 // === Orbital pose and projection ===
 function isGyroRings(radius){
- const s=isGyroPhase,p=isGyroPrecession;
+ // The Is orbit and disc follow the canonical parent triangle rotation clock.
+ // Precession remains a separate bounded orientation wobble.
+ const s=parentSpinAngle,p=isGyroPrecession;
  // Possibility is the single outer orbit. Actuality is a filled inner disc
  // in the same plane, with its own local spin. Necessity belongs at the centre.
  const visual=triangleVisualDefinitions['Thoughts.Is'];
  const tilt=visual.tilt+.10*Math.sin(p*.82),yaw=.16*Math.sin(s*.95),roll=.13*Math.sin(p*.73+.2);
  return [
   {n:'Possibility',kind:'orbit',radius:radius*visual.orbitRadius,color:thoughtsVisual.is.Possibility,tilt,yaw,roll,
-   labelU:-Math.PI/2-.34+.18*Math.sin(s*.34+.2),beadU:s*1.65+.55},
+   labelU:-Math.PI/2-.34+.18*Math.sin(s*.34+.2),beadU:s+.55},
   {n:'Actuality',kind:'disc',radius:radius*visual.discRadius,color:thoughtsVisual.is.Actuality,tilt,yaw,roll,
-   labelU:-Math.PI/2+.40+.15*Math.sin(s*.37+1.3),spin:s*1.55+.14*Math.sin(p*.31)}
+   labelU:-Math.PI/2+.40+.15*Math.sin(s*.37+1.3),spin:s+.14*Math.sin(p*.31)}
  ];
 }
 function isGyroProject(ring,u,centre){
