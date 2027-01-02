@@ -3,7 +3,7 @@
  * or current paint path. Scene composition and camera are not object definitions.
  * The 27 terminal and Ought detail dispatchers select the individual artwork.
  * Scene composition and the existing renderers retain their visual behaviour.
- * Loaded before terminal-objects.js and semantic-geometry.js in manifest.json.
+ * Loaded before object-rendering.js and semantic-geometry.js in manifest.json.
  */
 const REVIEWED_TERMINAL_IDENTITIES=Object.freeze([
   'Be', 'Do', 'Reason', 'Actuality', 'Possibility', 'Necessity',

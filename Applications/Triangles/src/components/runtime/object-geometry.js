@@ -1,7 +1,8 @@
 /* Reusable 3D object geometry helpers. Loaded after object-definitions.js and
- * before terminal-objects.js. No Canvas, scene, camera or Gallery ownership.
- * Route sampling uses the existing terminalProgress clamp supplied by the
- * terminal renderer at call time; no object artwork is defined here.
+ * before object-rendering.js. The shared painter consumes a Canvas and camera;
+ * it does not own the scene, camera or Gallery.
+ * Route sampling and shared semantic models use world-space coordinates;
+ * no individual object artwork is defined here.
  */
 const TERMINAL_GEOMETRY=Object.freeze({loopSegments:24,strokeScale:.027,arrowMaxLength:.16,faceMaxOpacity:.12});
 function spatialMix(a,b,u){
@@ -161,4 +162,124 @@ function objectSpatialPainter(at,r,hostCamera,paint,c){
  };
  return {project:spatial,overlay:coordinates.overlay,farToNear:spatialFarToNear,
   line:spatialLine,node:spatialNode,face:spatialFace,loop:spatialLoop,path,shell,arrow,box,ellipsoid};
+}
+
+// Shared object models and motion parameters.
+const TERMINAL_MOTION_SCALE=Object.freeze({
+ Be:1.9,Do:1.35,Reason:1.4,Actuality:2,Possibility:2,Necessity:1.9,
+ Desire:1.2,Goal:1.15,Value:1.7,
+ Pleasant:1.9,Unpleasant:1.9,Neutral:1.9,
+ Self:1.3,Situation:1.65,Others:1.3,
+ Neural:1.4,Bodily:1.05,Felt:1.85,
+ Choice:1.5,Planning:1.35,Execution:1.35,
+ Context:1.9,Repetition:1.7,Automaticity:1.5,
+ Orienting:1.5,Approach:1.5,Defence:1.5
+});
+// Six illustrative biological responses, not additional graph concepts.
+// The shared orbit moves the local reference frames; each response has its
+// own bounded clock and organism/stimulus geometry in that frame.
+const DEFENCE_RESPONSES=Object.freeze([
+ ['Fight',5.8,.04],['Flight',4.9,.22],['Freeze',7.1,.41],
+ ['Submission',6.7,.58],['Avoidance',6.1,.73],['Guarding',7.6,.89]
+]);
+function defenceMotionFrame(t,index,still=false){
+ const [name,period,offset]=DEFENCE_RESPONSES[index];
+ const cycle=still?.50:motionCycle(t/period+offset);
+ const approach=motionSmooth(cycle/.28)*(1-motionSmooth((cycle-.66)/.34));
+ const response=motionSmooth((cycle-.18)/.22)*(1-motionSmooth((cycle-.70)/.30));
+ const escape=motionSmooth((cycle-.27)/.13)*(1-motionSmooth((cycle-.64)/.36));
+ const angle=(still?0:t*.075)+index*2*Math.PI/DEFENCE_RESPONSES.length-Math.PI/2;
+ const radius=.58+(still?0:.014*Math.sin(t*.31));
+ const origin=[radius*Math.cos(angle),radius*Math.sin(angle)];
+ // Local +x points towards the diamond threat. No local cue or agent teleports.
+ let x=-.073,y=0,rx=.079,ry=.082,cue=.205-.060*approach,guard=0,rigidity=0;
+ switch(name){
+  case 'Fight':
+   x+=.050*response;rx+=.008+.017*response;ry+=.008+.024*response;
+   cue+=.070*response;break;
+  case 'Flight':
+   x-=.137*escape;rx+=.012+.014*escape;ry-=.010+.016*escape;break;
+  case 'Freeze':
+   rigidity=1;break;
+  case 'Submission':
+   x-=.020*response;y+=.045*response;rx-=.006+.008*response;ry-=.020+.025*response;break;
+  case 'Avoidance':
+   x+=.039*response;y-=.151*response;rx-=.012;ry+=.012;break;
+  case 'Guarding':
+   guard=response;break;
+ }
+ return {name,cycle,origin,angle,agent:[x,y],rx,ry,cue,guard,rigidity,response};
+}
+// AI CONTRACT: terminal painter, NOT a concept classifier.
+// Input k is an exact canonical identity; at is a screen-space anchor, r is
+// its pixel radius, detail gates text, paint is the target Canvas context,
+// hostCamera owns 3D orientation. Return true only when this function painted
+// the identity; false delegates to terminalGlyph's legacy fallback.
+// Semantic grouping for edit routing (not a replacement for canonical names):
+// - Modal: Actuality / Possibility / Necessity / Choice.
+// - Motivation and action: Desire / Goal / Value / Planning / Execution / Do.
+// - Experience and regulation: Neural / Bodily / Felt / Pleasant / Unpleasant /
+//   Neutral / Orienting / Approach / Defence / Automaticity.
+// - Context and agency: Be / Reason / Self / Situation / Others / Context /
+//   Repetition. Do not assume these groups imply identical visual semantics.
+// Visual constraints: glyphs use one concept colour, support small radii,
+// reduced motion and the same host camera as the standalone and Gallery.
+// Shared progress normalization for pure terminal semantic models.
+// Keeps model evaluation independent of Canvas, camera and frame clocks.
+// === 2. Pure semantic models (Canvas-independent) ===
+function terminalProgress(progress) {
+ return Math.max(0,Math.min(1,progress));
+}
+// Semantic model for the two modal branch glyphs. This returns world-space
+// geometry and a commitment state, with no Canvas, camera or animation access.
+// Contract: both concepts expose the same alternatives; Choice differs only
+// by selectedIndex. Callers provide progress in [0,1] when animating Choice.
+function modalAlternativesModel(identity,progress=0){
+ if(identity!=='Possibility'&&identity!=='Choice')return null;
+ const origin=[-.82,0,0],fork=[-.28,0,0];
+ const endpoints=[[.69,-.44,-.48],[.84,0,.05],[.69,.44,.48]];
+ const selectedIndex=identity==='Choice'?1:null;
+ const endpoint=selectedIndex===null?null:endpoints[selectedIndex];
+ const clamped=terminalProgress(progress);
+ const marker=endpoint===null?null:fork.map((v,axis)=>v+(endpoint[axis]-v)*clamped);
+ return {origin,fork,endpoints,selectedIndex,marker};
+}
+// Necessity encodes one identical invariant in several distinct contexts.
+// Context placement is world-space; local vertices are relative to each centre.
+// This model is independent of Canvas, camera, animation and screen scale.
+function necessityContextsModel(){
+ const centres=[[-.57,0,-.46],[0,0,.34],[.57,0,-.26]];
+ const invariant=[[0,-.115,0],[0,.07,-.105],[0,.07,.105]];
+ return centres.map(centre=>({
+  centre,
+  vertices:invariant.map(offset=>offset.map((value,axis)=>centre[axis]+value)),
+  loopRadius:.25,
+  loopPlane:'yz'
+ }));
+}
+// Planning and Execution share one ordered route. The former displays
+// anticipated steps; the latter traverses that exact route by arc length.
+// This model has no Canvas or animation dependencies.
+function actionRouteModel(){
+ const points=[[-.83,.24],[-.42,-.13],[-.04,.14],[.36,-.32],[.80,-.16]];
+ // One authored route owns both its 2D semantic plan and its 3D rendering.
+ // Arc-length progress must use the actual XYZ path, not a flattened XY path:
+ // otherwise the cursor visibly accelerates through depth-bearing segments.
+ const depths=[.12,-.20,.22,-.16,.10];
+ const spatialPoints=points.map(([x,y],index)=>[x,y,depths[index]]);
+ const distances=terminalArcDistances(spatialPoints);
+ return {points,spatialPoints,distances};
+}
+// Orienting changes the location of attention; Approach changes the agent's
+// location. Both share a fixed agent/stimulus frame, without Canvas coupling.
+function orientApproachModel(identity,progress=0){
+ if(identity!=='Orienting'&&identity!=='Approach')return null;
+ const agentStart=[-.40,0],stimulus=[.67,0],focusStart=[-.22,0];
+ const u=terminalProgress(progress);
+ const lerp=(a,b,f)=>a.map((value,i)=>value+(b[i]-value)*f);
+ return {
+  agentStart,stimulus,focusStart,
+  attention:identity==='Orienting'?lerp(focusStart,stimulus,u):null,
+  agentPosition:identity==='Approach'?lerp(agentStart,stimulus,.72*u):agentStart
+ };
 }

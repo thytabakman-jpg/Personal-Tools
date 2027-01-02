@@ -13,7 +13,7 @@ class NeuralObjectOwnershipTests(unittest.TestCase):
     def setUpClass(cls):
         cls.art = (RUNTIME / "neural-object.js").read_text(encoding="utf-8")
         cls.definitions = (RUNTIME / "object-definitions.js").read_text(encoding="utf-8")
-        cls.terminal = (RUNTIME / "terminal-objects.js").read_text(encoding="utf-8")
+        cls.terminal = (RUNTIME / "object-rendering.js").read_text(encoding="utf-8")
         cls.manifest = json.loads((SRC / "manifest.json").read_text(encoding="utf-8"))["js"]
 
     def test_neural_art_has_one_owner(self):
@@ -27,7 +27,7 @@ class NeuralObjectOwnershipTests(unittest.TestCase):
         art = "components/runtime/neural-object.js"
         self.assertEqual(self.manifest.count(art), 1)
         self.assertLess(self.manifest.index("components/runtime/object-geometry.js"), self.manifest.index(art))
-        self.assertLess(self.manifest.index(art), self.manifest.index("components/runtime/terminal-objects.js"))
+        self.assertLess(self.manifest.index(art), self.manifest.index("components/runtime/object-rendering.js"))
 
     def test_biological_geometry_and_pulse_contract(self):
         for token in ("const soma=", "const dendrites=", "art.ellipsoid(",
