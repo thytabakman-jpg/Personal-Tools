@@ -5,9 +5,10 @@ function paintApproachObject(state){
    const q=reduced?.77:cyc(t*.16),u=smooth((q-.09)/.68),o=reduced?1:fadeCycle(q,.09,.77,.94);
    const model=orientApproachModel(k,u),a=[model.agentStart[0],0,-.30],b=[model.stimulus[0],0,.33];
    const p=[model.agentPosition[0],0,-.30+.63*.72*u];
-   shell(b,.16,.47);spatialNode(b,.09);spatialLine(a,b,.35,1.25);
-   spatialLoop(b,.23,'yz',.24);
+   spatialNode(b,.095,.85);spatialLoop(b,.13,'yz',.24);
+   spatialLine(a,b,.20,1);
    // The faded origin and stronger moving agent distinguish locomotion from orienting.
-   agent(a,.12,.14);agent(p,.21,Math.max(.75,o));arrow(p,spatialMix(p,b,.65),.92*o,1.5);
+   spatialNode(a,.06,.2);spatialNode(p,.15,Math.max(.75,o));
+   arrow(p,spatialMix(p,b,.65),.85*o,1.3);
    lab([0,.80],'Distance closes');
 }
