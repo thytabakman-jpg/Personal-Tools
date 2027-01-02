@@ -37,15 +37,15 @@ function terminalCompositionHelpers(art,c,r,detail){
   spatialNode(fork,selectedMode?.052:.055);
   spatialFarToNear(endpoints.map((endpoint,index)=>({endpoint,index})),item=>item.endpoint).forEach(({endpoint,index})=>{
    const selected=selectedMode&&index===selectedIndex;
-   const opacity=selectedMode?(selected?.98:.34):.70;
-   spatialLine(fork,endpoint,opacity,selected?2.1:selectedMode?1:1.2);
-   spatialLoop(endpoint,selected?.12:selectedMode?.085:.105,'yz',selectedMode?opacity*.75:.52);
+   const opacity=selectedMode?(selected?1:.22):.70;
+   spatialLine(fork,endpoint,opacity,selected?3:selectedMode?.85:1.2);
+   spatialLoop(endpoint,selected?.15:selectedMode?.075:.105,'yz',selectedMode?opacity*.75:.52);
    // Possibility and Choice share genuinely spatial alternatives, including
    // edge-on views; commitment is expressed by emphasis, not new geometry.
    spatialLoop(endpoint,selected?.095:.075,'xz',opacity*.23);
    spatialNode(endpoint,selectedMode?.05:.052,selectedMode?opacity:.92);
   });
-  if(marker)spatialNode(marker,.055,phase<.57?.94:.25);
+  if(marker)spatialNode(marker,.085,.98);
  };
 
  return {spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives};
