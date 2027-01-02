@@ -29,11 +29,7 @@ const t=sandbox.__terminalTest;
 // One dispatcher owns the scene state. Each artwork family reads the exact
 // same object; a redundant state adapter previously risked recursive calls.
 assert.equal(source.includes('function terminalSceneState('),false);
-for(const family of ['paintTerminalConcepts','paintTerminalExperience','paintTerminalActions']){
- const body=definitions.slice(definitions.indexOf('function '+family+'(state){'));
- assert.ok(body.startsWith('function '+family+'(state){'));
- assert.ok(body.slice(0,500).includes('}=state;'));
-}
+assert.ok(definitions.includes('function paintTerminalObject(state){'));
 // Neural sheath endpoints use the actual X-coordinate on the authored
 // polyline, and intermediate bends remain in the sheath path.
 assert.ok(artwork['neural-object.js'].includes('const axonAtX=x=>'));
@@ -42,7 +38,7 @@ assert.ok(!artwork['neural-object.js'].includes('terminalProgress((x-.07)/(.74-.
 // Inspect every identity's source owner and enforce a one-to-one
 // reviewed dispatch. Every terminal identity has its own case.
 const reviewedCaseCounts=new Map();
-const reviewedSource=definitions.slice(definitions.indexOf('function paintTerminalConcepts(state){'),definitions.indexOf('function paintOughtDetail('));
+const reviewedSource=definitions.slice(definitions.indexOf('function paintTerminalObject(state){'),definitions.indexOf('function paintOughtDetail('));
 for(const match of reviewedSource.matchAll(/case '([^']+)':/g)){
  reviewedCaseCounts.set(match[1],(reviewedCaseCounts.get(match[1])||0)+1);
 }
