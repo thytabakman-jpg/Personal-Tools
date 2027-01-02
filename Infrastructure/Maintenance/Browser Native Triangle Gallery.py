@@ -58,6 +58,24 @@ with sync_playwright() as p:
     # The same identity in every frame is a release-blocking Gallery defect.
     identities = [parse_qs(urlsplit(frames.nth(i).get_attribute("src")).query).get("componentId", []) for i in range(3)]
     assert len({tuple(identity) for identity in identities}) == 3, f"Gallery reused one component identity: {identities}"
+    # A valid componentId is not enough: different objects must paint
+    # distinct native pixels. Compare stable, paused first-frame outputs.
+    signatures = []
+    for i in (0, 2):
+        frame = frames.nth(i).element_handle().content_frame()
+        signatures.append(frame.evaluate("""() => {
+          const c=document.querySelector('#space');
+          const pixels=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+          let h=2166136261;
+          for(let k=0;k<pixels.length;k+=4) {
+            h=Math.imul(h ^ pixels[k],16777619);
+            h=Math.imul(h ^ pixels[k+1],16777619);
+            h=Math.imul(h ^ pixels[k+2],16777619);
+            h=Math.imul(h ^ pixels[k+3],16777619);
+          }
+          return h >>> 0;
+        }"""))
+    assert len(set(signatures)) == 2, f"Psychology and Is painted identical pixels: {signatures}"
     page.evaluate("window.gallerySetFilter('Terminal Objects','Necessity','')")
     card = page.locator(".card:not([hidden])").filter(has_text="Necessity").first
     card.get_by_role("button",name="Inspect").click()
