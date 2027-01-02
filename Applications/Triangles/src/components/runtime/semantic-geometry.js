@@ -922,6 +922,17 @@ function paintSemanticPoints(k,spec,frame,centre,pts,labels,localEdgeHits,{detai
   }
 }
 
+// Labels share the same projected semantic points as the hit geometry.
+function paintSemanticLabels(k,labels,detail){
+ if(detail>.2){
+  ctx.save();ctx.globalAlpha*=ease(clamp((detail-.2)/.5,0,1));
+  for(const a of layoutSceneLabels(k==='Feelings'?'PAD':'semantic',labels)){
+   renderSceneLabel(a);a.p.label={x:a.x,y:a.y,tw:a.tw,hh:a.hh,fs:a.fs};
+  }
+  ctx.restore();
+ }
+}
+
 // === Semantic scene drawing and hit registration ===
 function semanticDraw(k, frame, {
  detail = 1,
@@ -956,13 +967,7 @@ function semanticDraw(k, frame, {
  }
  if(spec.axes)paintSemanticAxes(k,spec,frame,centre,pts,labels,localEdgeHits,{detail,interactive,exclude,axisProjection,drawAxisLines,zoomFactor,focusGeometry,axisCaptionAlpha,axisSourceLabelAlpha,excludeAxes});
  else paintSemanticPoints(k,spec,frame,centre,pts,labels,localEdgeHits,{detail,interactive,exclude,zoomFactor});
- if(detail>.2){
-  ctx.save();ctx.globalAlpha*=ease(clamp((detail-.2)/.5,0,1));
-  for(const a of layoutSceneLabels(k==='Feelings'?'PAD':'semantic',labels)){
-   renderSceneLabel(a);a.p.label={x:a.x,y:a.y,tw:a.tw,hh:a.hh,fs:a.fs};
-  }
-  ctx.restore();
- }
+ paintSemanticLabels(k,labels,detail);
  ctx.restore();if(interactive){hit=pts;edgeHit=localEdgeHits;}return pts;
 }
 // === Semantic scene dispatch and zoom ===
