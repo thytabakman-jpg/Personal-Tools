@@ -86,6 +86,6 @@ function object3DRecord(identity){
   family:REVIEWED_TERMINAL_IDENTITIES.includes(identity)?'terminal':'semantic',
   reviewed:Boolean(contract),
   contract,
-  renderOwner:REVIEWED_TERMINAL_IDENTITIES.includes(identity)?'terminal-objects.js':identity==='root'?'geometry.js':'semantic-geometry.js'
+  renderOwner:REVIEWED_TERMINAL_IDENTITIES.includes(identity)?(['Pleasant','Unpleasant','Neutral'].includes(identity)?'valence-object.js':identity.toLowerCase()+'-object.js'):identity==='root'?'geometry.js':'semantic-geometry.js'
  });
 }
