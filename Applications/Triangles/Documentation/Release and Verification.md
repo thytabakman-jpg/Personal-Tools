@@ -37,6 +37,14 @@ python Applications/Triangles/tools/build.py --verify --output triangle-local-bu
 4. After a qualified build, update exactly the four generated files, confirm the actual Pages deployment and read back live content. Distinguish **source committed**, **release qualified**, **Pages deployed** and **live verified**.
 5. Report **not published** only after concrete available execution paths have been checked. State the exact unavailable capability and next executable action. Do not stop at an optional visual-review or approval gate.
 
+### Stage acceptance: evidence, not activity
+
+**Stage 1 is passed only when all four facts are verified for the same source revision:** (1) the main-branch Triangles qualification run succeeded; (2) the canonical generated `docs/Triangles/release.json` names that revision and lists the four qualified outputs; (3) the Pages deployment for those outputs succeeded; and (4) an independent HTTP read-back of the public release receipt and the Triangles, component and Gallery routes succeeds. Compare the live receipt revision with the generated receipt. A skipped live-assets workflow, an uploaded artifact, or a queued Pages run is not evidence of live read-back. If the connected environment cannot access the live host, record **Stage 1 not passed: live read-back unavailable**; do not repeatedly re-run an already successful build solely to substitute for the missing check.
+
+**Stage 2 is passed only when every existing education, markup and CSS file listed by the current `src/manifest.json` has been inspected and assigned evidence-backed scores of at least 93/100 for internal organisation, AI navigation, pedagogy and architecture.** Record each filename, four scores, source revision and any repair PR. An ownership comment, successful build or one repaired file does not automatically earn an A. Repair meaningful defects in their existing owners, preserve decoded authored content where the repair is structural, and confirm the qualifying build after the last Stage 2 change. Update the relevant current README/agent navigation when ownership changes. No new test suite is required by this stage definition.
+
+**Do not conflate the stages:** Stage 2 can proceed while live read-back is unavailable. Close each stage only against its own complete evidence, not against the number of merged PRs or workflow runs.
+
 ## Verification and Completion
 
 ### Standalone release acceptance test
