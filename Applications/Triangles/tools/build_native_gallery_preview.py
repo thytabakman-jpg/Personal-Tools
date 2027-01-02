@@ -74,6 +74,15 @@ def build(template):
     """Embed authored assets, metadata and release identity into the page."""
     interface = read_gallery_asset("Triangle Gallery Interface.js", r"</script")
     catalogue = read_gallery_asset("Triangle Gallery Catalogue.js", r"</script")
+    review = read_gallery_asset("Triangle Gallery Review.js", r"</script")
+    review_parts = {
+        "/*__GALLERY_REVIEW_OPTIONS__*/": review.split("/* Review options */\n", 1)[1].split("/* Review persistence */\n", 1)[0].strip(),
+        "/*__GALLERY_REVIEW_PERSISTENCE__*/": review.split("/* Review persistence */\n", 1)[1].split("/* Review controls */\n", 1)[0].strip(),
+        "/*__GALLERY_REVIEW_CONTROLS__*/": review.split("/* Review controls */\n", 1)[1].split("/* Review export */\n", 1)[0].strip(),
+        "/*__GALLERY_REVIEW_EXPORT__*/": review.split("/* Review export */\n", 1)[1].strip(),
+    }
+    for marker, source in review_parts.items():
+        interface = replace_once(interface, marker, source)
     interface = replace_once(interface, "/*__GALLERY_CATALOGUE__*/", catalogue)
     base_styles = read_gallery_asset("Triangle Gallery Base.css", r"</style")
     metadata, revision = build_metadata()
