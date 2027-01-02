@@ -168,6 +168,19 @@ window.runIsolated=async()=>{
  const [g,a,e,y]=await Promise.all(views.map(snapshot));
  check([g,a,e,y].every(s=>s.visible>100&&s.isolated),'Four simultaneous isolated native canvases');
  check(g.terminals.includes('Necessity')&&a.pad.includes('Valence')&&e.lines.includes('Necessary truth'),'Isolated glyph, PAD axis and relationship native painters invoked');
+ // Regression guard: distinct Gallery identities must not silently paint the
+ // same default triangle scene even when every iframe reports ready and visible.
+ const neural=mount('glyph:Neural',REVISION,'isolated');
+ const actuality=mount('glyph:Actuality',REVISION,'isolated');
+ await until(()=>[neural,actuality].every(v=>ready.has(v.frame.contentWindow)),'distinct native terminal identities ready');
+ await sleep(350);
+ const [neuralPaint,actualityPaint]=await Promise.all([snapshot(neural),snapshot(actuality)]);
+ check(neuralPaint.terminals.includes('Neural')&&actualityPaint.terminals.includes('Actuality'),
+  'Neuron and Actuality invoke their own canonical painters');
+ check(new Set([g.hash,neuralPaint.hash,actualityPaint.hash]).size===3,
+  'Necessity, Neuron and Actuality paint distinct pixel images at identical camera and time');
+ neural.controller.dispose();neural.element.remove();
+ actuality.controller.dispose();actuality.element.remove();
  glyph.controller.seek(2);glyph.controller.setState({yaw:.4,pitch:.3,roll:.45,zoom:1.4,panX:20,panY:-10});
  await sleep(180);const changed=await snapshot(glyph),other=await snapshot(axis);
  check(changed.isolated.time===2&&changed.isolated.roll===.45&&changed.isolated.orbitPitch===.3&&changed.yaw===.4&&changed.zoom===1.4&&changed.panX===20&&changed.panY===-10&&changed.hash!==g.hash,'Isolated yaw, pitch, roll, zoom and pan modify pixels');
