@@ -12,6 +12,8 @@ This directory contains the editable, manifest-assembled components of the stand
 | [map/](map/) | Map camera, occupancy, map view and transitions | Main terminal-object camera |
 | [styles/](styles/) | CSS presentation | Canvas-drawn geometry |
 
+For runtime file-by-file ownership, common failure routes and the 13 manifest-listed inputs, use the [runtime README](runtime/README.md). This map is scoped to the runtime and does not replace the application release procedure.
+
 The bundle prefix/suffix files at this level are assembly boundaries. Keep them at the root unless the build contract is deliberately changed and verified.
 
 ## Find and repair
