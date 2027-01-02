@@ -49,7 +49,6 @@ const DEFENCE_RESPONSES=Object.freeze([
  ['Fight',5.8,.04],['Flight',4.9,.22],['Freeze',7.1,.41],
  ['Submission',6.7,.58],['Avoidance',6.1,.73],['Guarding',7.6,.89]
 ]);
-// === 1. Defence response choreography ===
 function defenceMotionFrame(t,index,still=false){
  const [name,period,offset]=DEFENCE_RESPONSES[index];
  const cycle=still?.50:motionCycle(t/period+offset);
@@ -92,7 +91,6 @@ function defenceMotionFrame(t,index,still=false){
 //   Repetition. Do not assume these groups imply identical visual semantics.
 // Visual constraints: glyphs use one concept colour, support small radii,
 // reduced motion and the same host camera as the standalone and Gallery.
-// === Pure semantic models and progress ===
 // Shared progress normalization for pure terminal semantic models.
 // Keeps model evaluation independent of Canvas, camera and frame clocks.
 // === 2. Pure semantic models (Canvas-independent) ===
@@ -155,7 +153,6 @@ function orientApproachModel(identity,progress=0){
 // Canonical reviewed-terminal dispatch; keep this list aligned with the graph identities.
 // The array is intentionally separate from the painter so AI tools can audit
 // coverage without entering the Canvas drawing implementation.
-// === Reviewed terminal identity registry ===
 // === 3. Reviewed terminal identity inventory ===
 const REVIEWED_TERMINAL_IDENTITIES=Object.freeze([
   'Be', 'Do', 'Reason', 'Actuality', 'Possibility', 'Necessity',
@@ -208,7 +205,6 @@ function actionSpatialPoint(points,distances,u){
 // Shared spatial artwork primitives for canonical leaves and Ought details.
 // Real XYZ tube faces, shaded junctions and surfaces. Screen space is reserved
 // for text; no automatic XY relief, duplicate camera or generic shape fallback.
-// === Shared spatial painter and 3D primitives ===
 // === 4. Shared world-space XYZ painting primitives ===
 function terminalSpatialPainter(at,r,hostCamera,paint,c){
  const pi=Math.PI,coordinates=terminalCoordinateContract(hostCamera,at,r);
@@ -397,16 +393,13 @@ function terminalMotionContext(k){
 // new functions. Preserve each object's geometry, paint order and styling.
 // Verify finite XYZ, still poses, camera rotation, miniature/expanded views,
 // standalone, Gallery and OBS output.
-// Single explicit scene-state contract for the three artwork families.
-// Keep all 27 identities on the same vocabulary; no visual values live here.
-function terminalSceneState(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
- return {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives};
-}
+// The dispatcher creates one scene-state vocabulary and passes it directly
+// to each family. Do not rebuild or copy it: this keeps the native camera,
+// painting context and identity-specific coordinates in one ownership path.
 // Core concepts and modal identities.
 // Returns true when the identity is owned by this family.
 function paintTerminalConcepts(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=terminalSceneState(state);
+ const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
  switch(k){
 
   // BE | XYZ: two state anchors and discrepancy.
@@ -572,7 +565,7 @@ function paintTerminalConcepts(state){
 // Experience, embodiment and social identities.
 // Returns true when the identity is owned by this family.
 function paintTerminalExperience(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=terminalSceneState(state);
+ const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
  switch(k){
   // VALENCE | shared geometry, distinct positive/negative/neutral semantics.
   // Invariant: all three identities remain independently dispatchable.
@@ -744,7 +737,7 @@ function paintTerminalExperience(state){
 // Action, repetition, orientation and defence.
 // Returns true when the identity is owned by this family.
 function paintTerminalActions(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=terminalSceneState(state);
+ const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
  switch(k){
   // PLANNING | XYZ: anticipated route.
   // Invariant: XYZ arc-length sampling; retain unique motion, render and labels.
@@ -883,7 +876,6 @@ function paintTerminalActions(state){
  return true;
 }
 
-// === Canonical reviewed terminal glyph artwork ===
 // This dispatcher composes identity-specific scenes from the semantic models
 // and shared painter. Keep a case here only when its meaning needs a distinct
 // composition; avoid separate per-identity rendering engines.
@@ -910,7 +902,6 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
 // The 27 canonical identities are handled above. This generic fallback
 // is only for unreviewed identities; removed legacy per-identity branches were
 // unreachable because reviewedTerminalGlyph returns first for all 27.
-// === Unreviewed-identity compatibility fallback ===
 // === 7. Compatibility fallback ===
 function terminalGlyph(k,at,r,detail=0,hostCamera=view()){
  if(reviewedTerminalGlyph(k,at,r,detail,ctx,hostCamera))return;
