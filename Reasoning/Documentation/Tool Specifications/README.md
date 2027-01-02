@@ -11,7 +11,7 @@ This directory owns tool-specific normative definitions. Implementations live in
 | How are objects compared? | [Multi-Object Specification](Multi-Object%20Specification.md) |
 | How is a goal evaluated? | [Goal Specification](Goal%20Specification.md) |
 | How is integrity evaluated? | [Integrity Specification](Integrity%20Specification.md) |
-| How are mathematical claims assessed? | [Show Me the Math Specification](Show%20Me%20the%20Math%20Specification.md) |
+| How are mathematical claims assessed? | [Show Me the Math Specification](Show%20Me%20The%20Math%20Specification.md) |
 
 Other specifications in this folder remain authoritative for their named tools. Confirm the exact filename in the current directory before following a route.
 
