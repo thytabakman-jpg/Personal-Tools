@@ -1,7 +1,7 @@
 /* AI navigation: isolated view lifecycle
  * installTriangleIsolatedView(spec) is the single instance owner.
  * Inputs/state -> applyTime -> paintEdge/paintAxis/paintStage -> paint
- * -> setState and external playback controls.
+ * -> setState and external playback controls.\n * setState accepts camera/rate; seek and step own time; state is diagnostic.\n * Runtime globals are scoped to the isolated iframe, not shared Gallery records.
  * Geometry and reviewed artwork are delegated to native runtime painters.
  * Keep instance camera offsets local; do not create a second glyph renderer.
  */
@@ -109,6 +109,7 @@ function installTriangleIsolatedView(spec) {
   }
   drawCurrent=paint;
   // === External state and playback controls (component bridge) ===
+  // Camera state is supplied by the adapter; time is supplied independently via seek.\n  // Keep these validation boundaries distinct from canonical painter dispatch.
   function setState(value){
     if (!value || typeof value !== 'object') throw TypeError('Isolated camera state must be an object');
     if(Number.isFinite(value.pitch))orbitPitch=clamp(value.pitch,-Math.PI,Math.PI);
