@@ -1,3 +1,17 @@
+/* AI navigation: reviewed terminal-object lifecycle
+ * TERMINAL_MOTION_SCALE / defenceMotionFrame: semantic pacing.
+ * Pure semantic models: modalAlternativesModel, necessityContextsModel,
+ * actionRouteModel, orientApproachModel.
+ * REVIEWED_TERMINAL_IDENTITIES: canonical audit/dispatch inventory.
+ * terminalSpatialPainter: shared world-space XYZ primitives, projected using
+ * the host camera. terminalCompositionHelpers: shared scene composition.
+ * reviewedTerminalGlyph: identity-specific authored motion and painting.
+ * terminalGlyph: compatibility fallback for identities not reviewed here.
+ *
+ * Identity edit checklist: meaning -> world-space model -> motion -> geometry
+ * -> label -> small/expanded rendering. Reuse the existing camera and registry.
+ * Do not duplicate this painter in the Gallery adapter or isolated view.
+ */
 /*
  * terminal-objects.js | Canonical terminal artwork and spatial primitives.
  * Loaded after geometry.js in src/manifest.json; shares the native
