@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "repository": "thytabakman-jpg/Personal-Tools",
+  "scope": "Drawing Library source and GitHub Pages publication",
+  "status": "current-state; migration not completed",
+  "rules": [
+    "Canonical source is edited only at source_path.",
+    "Published paths are output contracts, not independent editing authorities.",
+    "Move a source only after tracing all consumers and preserving public URL bytes, catalogue identities and browser storage.",
+    "Do not treat a merged commit as proof of live publication."
+  ],
+  "families": [
+    {
+      "id": "artwork-drawings",
+      "source_path": "docs/Drawings/",
+      "source_role": "canonical SVG originals",
+      "published_paths": [
+        "Drawings/",
+        "Artwork/"
+      ],
+      "target_source_path": "Applications/Drawing Library/artwork/Drawings/",
+      "migration_status": "pending"
+    },
+    {
+      "id": "artwork-feedback",
+      "source_path": "docs/Feedback/",
+      "source_role": "canonical Feedback SVG originals",
+      "published_paths": [
+        "Feedback/",
+        "Artwork/"
+      ],
+      "target_source_path": "Applications/Drawing Library/artwork/Feedback/",
+      "migration_status": "pending"
+    },
+    {
+      "id": "library-runtime",
+      "source_path": "docs/",
+      "source_files": [
+        "index.html",
+        "Library App v1.js",
+        "Library Styles v1.css",
+        "Library Identity Registry v1.js"
+      ],
+      "source_role": "canonical Library page and runtime",
+      "published_paths": [
+        "index.html",
+        "Library App v1.js",
+        "Library Styles v1.css",
+        "Library Identity Registry v1.js",
+        "App/"
+      ],
+      "target_source_path": "Applications/Drawing Library/src/",
+      "migration_status": "pending"
+    },
+    {
+      "id": "catalogues-and-mappings",
+      "source_path": "docs/",
+      "source_patterns": [
+        "*Catalogue v1.js",
+        "Question Card Map v1.json"
+      ],
+      "source_role": "canonical catalogue and mapping originals",
+      "published_paths": [
+        "Catalogues/",
+        "Mappings/"
+      ],
+      "target_source_path": "Applications/Drawing Library/catalogues/",
+      "migration_status": "pending"
+    },
+    {
+      "id": "library-scripts",
+      "source_path": "docs/",
+      "source_patterns": [
+        "*.py"
+      ],
+      "exceptions": [
+        "Build Library Site.py (compatibility wrapper)"
+      ],
+      "source_role": "canonical source preparation and validation scripts, except builder wrapper",
+      "published_paths": [
+        "Scripts/"
+      ],
+      "target_source_path": "Applications/Drawing Library/tools/",
+      "migration_status": "pending"
+    },
+    {
+      "id": "templates",
+      "source_path": "docs/",
+      "source_directories": [
+        "Composition Templates/",
+        "Feedback Templates/"
+      ],
+      "source_role": "canonical templates",
+      "published_paths": [
+        "Templates/"
+      ],
+      "target_source_path": "Applications/Drawing Library/templates/",
+      "migration_status": "pending"
+    },
+    {
+      "id": "builder",
+      "source_path": "Applications/Drawing Library/Build Library Site.py",
+      "source_role": "canonical isolated Pages builder",
+      "compatibility_entrypoint": "docs/Build Library Site.py",
+      "migration_status": "already-separated"
+    },
+    {
+      "id": "workshop",
+      "source_path": "Applications/Exposure Therapy Workshop/Exposure Therapy Workshop v1.2.html",
+      "source_role": "canonical Workshop application",
+      "published_paths": [
+        "Exposure Therapy Workshop v1.2.html",
+        "Workshops/"
+      ],
+      "migration_status": "already-separated"
+    },
+    {
+      "id": "triangles",
+      "source_path": "Applications/Triangles/",
+      "source_role": "canonical standalone 3D application",
+      "published_paths": [
+        "Triangles/"
+      ],
+      "migration_status": "already-separated"
+    },
+    {
+      "id": "triangle-gallery",
+      "source_path": "Applications/Triangle Gallery/",
+      "source_role": "canonical Gallery builder and presentation",
+      "published_paths": [
+        "Triangle Gallery.html",
+        "Triangle Gallery Presentation.css"
+      ],
+      "migration_status": "already-separated"
+    }
+  ],
+  "publication": {
+    "workflow": ".github/workflows/publish-drawing-library.yml",
+    "builder": "Applications/Drawing Library/Build Library Site.py",
+    "staging": "isolated _library-stage directory",
+    "public_base": "https://thytabakman-jpg.github.io/Personal-Tools/"
+  },
+  "migration_exit_criteria": [
+    "All imports, scripts, hooks, workflows, catalogue references and external consumers traced.",
+    "Builder reads canonical application-owned files and reproduces existing public paths.",
+    "Existing source preparation and staging verification pass.",
+    "No competing editable copies remain.",
+    "Pages deployment and affected live URLs verified before calling migration complete."
+  ]
+}
