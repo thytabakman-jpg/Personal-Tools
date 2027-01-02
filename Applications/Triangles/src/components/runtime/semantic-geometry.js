@@ -127,9 +127,8 @@ function oughtRootLayout(frame){
  const out={Four:{x:at.x+r*f.centerX,y:at.y+r*f.rock*rock,r:r*f.radius}};
  const x=at.x+r*t.centerX,R=t.spacing*r/Math.sqrt(3),y=at.y+r*t.rock*rock;
  // Initial/reset pose: Be below Do and Reason. All three orbit as one rigid
- // equilateral family. Twice the shared parent angle is wrap-safe and gives
- // 16 degrees/second (22.5 seconds per revolution) at the factory speed.
- const orbit=reduced?0:2*parentSpinAngle;
+ // equilateral family at the same angular speed as the parent triangle.
+ const orbit=reduced?0:parentSpinAngle;
  const offsets={Do:[-t.spacing*r/2,-R/2,0],Reason:[t.spacing*r/2,-R/2,0],Be:[0,R,0]};
  for(const [g,v] of Object.entries(offsets)){
   const [dx,dy]=motionRotateVector(v,[0,0,1],orbit);
