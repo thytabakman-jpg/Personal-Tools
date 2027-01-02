@@ -7,6 +7,7 @@ on:
       - 'Applications/Triangles/tools/**'
       - 'Applications/Triangles/tests/**'
       - 'Applications/Triangle Gallery/Triangle Gallery.template'
+      - 'Applications/Triangle Gallery/Triangle Gallery Base.css'
       - '.github/workflows/build-triangles-on-change.yml'
   workflow_dispatch:
 permissions:
@@ -54,7 +55,7 @@ jobs:
           for ($attempt = 1; $attempt -le 3; $attempt++) {
             git fetch origin main
             if ($LASTEXITCODE -ne 0) { throw 'Cannot fetch current main for safe publication' }
-            $sourceChanges = git diff --name-only HEAD origin/main -- Applications/Triangles/src Applications/Triangles/tools Applications/Triangles/tests 'Applications/Triangle Gallery/Triangle Gallery.template'
+            $sourceChanges = git diff --name-only HEAD origin/main -- Applications/Triangles/src Applications/Triangles/tools Applications/Triangles/tests 'Applications/Triangle Gallery/Triangle Gallery.template' 'Applications/Triangle Gallery/Triangle Gallery Base.css'
             if ($LASTEXITCODE -ne 0) { throw 'Cannot compare qualified source with current main' }
             if ($sourceChanges) {
               Write-Host 'A newer Triangles source revision is on main; leave publication to its own qualification run.'
