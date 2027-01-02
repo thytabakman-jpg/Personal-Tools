@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from release_source import S, source_revision
 
-TEMPLATE_BLOB = "ac4457117b7ed3da1fb5dde9b1249f6d36f57d13"
+TEMPLATE_BLOB = "550a9c57a966482a2aaeff93a645b9a784795c92"
 
 
 def replace_once(text, old, new):
