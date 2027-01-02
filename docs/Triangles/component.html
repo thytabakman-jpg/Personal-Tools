@@ -2162,7 +2162,7 @@ html,body,main,.workspace,#triangleVisual,#stage{width:100%;height:100%;min-heig
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-component-source" content="5dd5beb517546b63c7a81571e6001383b3dbf540"/>
+<meta name="triangle-component-source" content="f42371ab4fea4475fac3152fa446d5935914332e"/>
 </head>
 <body>
   <!-- Set the initial workspace before rendering; OBS retains the Triangle surface. -->
@@ -6867,6 +6867,42 @@ function terminalSpatialPainter(at,r,hostCamera,paint,c){
 }
 // Shared scene-composition operations. These consume the existing painter;
 // they do not own camera projection, semantic models or Canvas lifecycle.
+// === Reviewed identity contract index (code navigation, not artwork data) ===
+// Every identity is owned by exactly one family painter below. The index is
+// intentionally descriptive: geometry and visuals remain in their own cases.
+// Each case has the same ordered review vocabulary: intent, parameters,
+// XYZ geometry, motion, rendering, labels, invariant.
+const TERMINAL_OBJECT_CONTRACTS=Object.freeze({
+ 'Be':Object.freeze({intent:"current state versus ideal state",geometry:"two depth-separated state anchors",invariant:"discrepancy connection"}),
+ 'Do':Object.freeze({intent:"obligation versus performed action",geometry:"subject, gate, directed route",invariant:"gate between subject and action"}),
+ 'Reason':Object.freeze({intent:"reasoning versus obligation",geometry:"premises, junction and outcome",invariant:"distinct supporting links"}),
+ 'Actuality':Object.freeze({intent:"realised state versus possibility",geometry:"one volumetric realised marker",invariant:"single actual state"}),
+ 'Possibility':Object.freeze({intent:"accessible alternatives without commitment",geometry:"shared fork and three depth-separated endpoints",invariant:"no selected branch"}),
+ 'Necessity':Object.freeze({intent:"invariant across accessible contexts",geometry:"three contexts and repeated local invariant",invariant:"same invariant in every context"}),
+ 'Desire':Object.freeze({intent:"attraction without commitment",geometry:"agent, attractive target and field",invariant:"uncommitted attraction"}),
+ 'Goal':Object.freeze({intent:"directed target versus desire",geometry:"agent, target and directed route",invariant:"identifiable target"}),
+ 'Value':Object.freeze({intent:"stable evaluative orientation",geometry:"faceted depth-bearing crystal and compass",invariant:"finite face normals"}),
+ 'Pleasant':Object.freeze({intent:"positive valence",geometry:"shared valence axis and positive direction",invariant:"positive identity remains distinct"}),
+ 'Unpleasant':Object.freeze({intent:"negative valence",geometry:"shared valence axis and negative direction",invariant:"negative identity remains distinct"}),
+ 'Neutral':Object.freeze({intent:"neutral valence",geometry:"shared valence axis and neutral position",invariant:"neutral identity remains distinct"}),
+ 'Self':Object.freeze({intent:"self-reference versus surroundings",geometry:"focal centre and peripheral anchors",invariant:"focal self identifiable"}),
+ 'Situation':Object.freeze({intent:"environment versus agent",geometry:"agent, environment and barrier",invariant:"distinct environmental structure"}),
+ 'Others':Object.freeze({intent:"other agents versus self",geometry:"multiple separated agents",invariant:"plural agents remain distinct"}),
+ 'Neural':Object.freeze({intent:"neural signalling versus felt or bodily experience",geometry:"dendrites, soma, axon, myelin and terminals",invariant:"connected neuron and distance-based pulse"}),
+ 'Bodily':Object.freeze({intent:"physiological activation",geometry:"body envelope and internal channels",invariant:"channels remain within body"}),
+ 'Felt':Object.freeze({intent:"subjective feeling versus physiological process",geometry:"spatial intensity-wave field",invariant:"subjective experience distinct"}),
+ 'Choice':Object.freeze({intent:"commitment versus possibility",geometry:"same fork and endpoints as Possibility",invariant:"one branch selected"}),
+ 'Planning':Object.freeze({intent:"anticipated action route",geometry:"ordered depth-bearing route waypoints",invariant:"shared XYZ route model"}),
+ 'Execution':Object.freeze({intent:"enacted action versus planning",geometry:"shared route and moving agent",invariant:"continuous XYZ traversal"}),
+ 'Context':Object.freeze({intent:"contextual influence versus focal response",geometry:"cue, response and nested enclosure",invariant:"focal object remains present"}),
+ 'Repetition':Object.freeze({intent:"recurrent episodes",geometry:"depth-separated repeated actions",invariant:"distinct episodes"}),
+ 'Automaticity':Object.freeze({intent:"cue-driven learned response",geometry:"cue and response route",invariant:"cue remains identifiable"}),
+ 'Orienting':Object.freeze({intent:"attention shift versus approach",geometry:"fixed agent, focus and stimulus",invariant:"agent does not relocate"}),
+ 'Approach':Object.freeze({intent:"movement toward stimulus",geometry:"agent and stimulus with travel route",invariant:"agent moves toward target"}),
+ 'Defence':Object.freeze({intent:"distinct responses to threat",geometry:"six organism-threat relations",invariant:"six distinct stable responses"}),
+});
+// A contract describes an object; it does not select a renderer or override
+// any case's parameters, coordinates, animation, labels or colours.
 // === 5. Identity-specific artwork composition ===
 function terminalCompositionHelpers(art,c,r,detail){
  const {line:spatialLine,node:spatialNode,loop:spatialLoop,
@@ -6944,6 +6980,7 @@ function paintTerminalConcepts(state){
 
   // BE | XYZ: two state anchors and discrepancy.
   // Invariant: separation survives camera rotation; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
   case 'Be':{
    // Current and ideal are distinct positions in one shared 3D frame.
    // The connecting distance is the discrepancy; camera rotation reveals
@@ -6964,6 +7001,7 @@ function paintTerminalConcepts(state){
 
   // DO | XYZ: subject, gate and action route.
   // Invariant: gate stays between subject and action; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
   case 'Do':{
    // Obligation is a gate between a subject and an action, not a flat arrow.
    const a=[-.73,.17,-.29],gateAt=[-.14,.03,.13],b=[.70,-.14,.38],route=[a,[-.4,.17,-.29],gateAt,b];
@@ -6974,6 +7012,7 @@ function paintTerminalConcepts(state){
 
   // REASON | XYZ: reasoning structure and links.
   // Invariant: reason stays distinct from obligation; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
   case 'Reason':{
    const a=[-.67,-.39,-.42],b=[-.67,.39,.42],j=[-.08,0,0],z=[.74,0,.12],
      ca=displayConceptColour('Actuality'),cb=displayConceptColour('Possibility'),q=reduced?.86:cyc(t*.15);
@@ -6984,6 +7023,7 @@ function paintTerminalConcepts(state){
 
   // ACTUALITY | XYZ: realised state marker.
   // Invariant: actual state differs from alternatives; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
   case 'Actuality': {
    // Actuality is one realised state, not a menu of alternatives.
    // The enclosing world-space meridians convey a bounded 3D state;
@@ -7004,6 +7044,7 @@ function paintTerminalConcepts(state){
 
   // POSSIBILITY | XYZ: modal branches.
   // Invariant: all alternatives remain available; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
   case 'Possibility': {
    // Unselected branch set: accessibility without commitment.
    drawModalAlternatives('Possibility');
@@ -7013,6 +7054,7 @@ function paintTerminalConcepts(state){
 
   // NECESSITY | XYZ: contextual invariant.
   // Invariant: the invariant holds in every context; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
   case 'Necessity': {
    // One invariant across distinct contexts, not one selected alternative.
    spatialFarToNear(necessityContextsModel(),context=>context.centre).forEach(({centre,vertices,loopRadius,loopPlane})=>{
@@ -7032,6 +7074,7 @@ function paintTerminalConcepts(state){
 
   // DESIRE | XYZ: attraction field.
   // Invariant: desire differs from a committed goal; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
   case 'Desire':{
    const a=[-.68,0,-.32],b=[.66,0,.32];agent(a,.17);spatialNode(b,.15);shell(b,.25,.34);
    // One strong attraction with two faint alternative impulses avoids
@@ -7046,6 +7089,7 @@ function paintTerminalConcepts(state){
 
   // GOAL | XYZ: target and directed path.
   // Invariant: target remains identifiable; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
   case 'Goal':{
    const a=[-.77,.12,-.36],b=[.44,-.04,.30],phase=reduced?.85:v,
     form=smooth(phase/.28),travel=smooth((phase-.30)/.42);
@@ -7057,6 +7101,7 @@ function paintTerminalConcepts(state){
 
   // VALUE | XYZ: faceted 3D geometry.
   // Invariant: finite normals and depth-ordered faces; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
   case 'Value':{
    // A stable value provides an orientation in a field of possible directions.
    // A faceted 3D compass crystal, not a set of planar rings.
@@ -7109,6 +7154,7 @@ function paintTerminalExperience(state){
  switch(k){
   // VALENCE | shared geometry, distinct positive/negative/neutral semantics.
   // Invariant: all three identities remain independently dispatchable.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
   case 'Pleasant': case 'Unpleasant': case 'Neutral':{
    const a=[-.75,0,-.38],m=[0,0,0],b=[.75,0,.38],
     lo=valencePolarityColour('unpleasant'),hi=valencePolarityColour('pleasant'),mid=valencePolarityColour('neutral');
@@ -7134,6 +7180,7 @@ function paintTerminalExperience(state){
 
   // SELF | XYZ: self-reference and surrounding frame.
   // Invariant: self remains identifiable; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
   case 'Self':{
    const o=[0,0,0],ends=[[.53,-.24,-.39],[-.50,-.28,.34],[0,.59,.24]];
    // A stable agent evaluates several possible directions; the self is
@@ -7147,6 +7194,7 @@ function paintTerminalExperience(state){
 
   // SITUATION | XYZ: environment and agent.
   // Invariant: environment differs from agent; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
   case 'Situation':{
    const a=[-.63,.05,-.27],b=[.59,.05,.29],barrier=[.02,0,.02];
    // A situation is a particular obstacle and available route, unlike
@@ -7160,6 +7208,7 @@ function paintTerminalExperience(state){
 
   // OTHERS | XYZ: multiple agents.
   // Invariant: agents remain distinct; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
   case 'Others':{
    const a=[-.49,0,-.36],b=[.49,0,.36],q=reduced?.54:cyc(t*.17);
    agent(a,.19);agent(b,.19);
@@ -7171,6 +7220,7 @@ function paintTerminalExperience(state){
 
   // NEURAL | XYZ: dendrites, soma, axon, myelin, terminals.
   // Invariant: connected anatomy and distance-based pulse; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
   case 'Neural':{
    // Biological multipolar neuron: dendritic arbor -> soma -> axon hillock
    // -> myelinated axon -> terminal arbor. All points live in the shared XYZ
@@ -7228,6 +7278,7 @@ function paintTerminalExperience(state){
 
   // BODILY | XYZ: body channels.
   // Invariant: channels remain inside authored body; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
   case 'Bodily':{
    // Bodily activation propagates through spatial physiological channels.
    const phase=reduced?.72:cyc(t*.22),amp=.10+.25*f;
@@ -7244,6 +7295,7 @@ function paintTerminalExperience(state){
 
   // FELT | XYZ: intensity waves.
   // Invariant: felt experience differs from bodily change; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
   case 'Felt':{
    // Felt intensity is one subjective experience, not another physiological path.
    const o=[0,0,0],intensity=.26+.69*f;
@@ -7262,6 +7314,7 @@ function paintTerminalExperience(state){
 
   // CHOICE | XYZ: modal branches and selection.
   // Invariant: one branch is committed; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
   case 'Choice': {
    // Same branch set; one committed option retains visible alternatives.
    drawModalAlternatives('Choice',reduced?1:cyc(t*.13));
@@ -7281,6 +7334,7 @@ function paintTerminalActions(state){
  switch(k){
   // PLANNING | XYZ: anticipated route.
   // Invariant: XYZ arc-length sampling; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
   case 'Planning': {
     const {distances,spatialPoints:points}=actionRouteModel();
     const phase=reduced?.82:cyc(t*.15),progress=unit(phase/.82);
@@ -7298,6 +7352,7 @@ function paintTerminalActions(state){
 
   // EXECUTION | XYZ: route and moving agent.
   // Invariant: continuous XYZ route traversal; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
   case 'Execution':{
    const {distances:dist,spatialPoints:points}=actionRouteModel();
    const q=reduced?.78:cyc(t*.15),u=smooth(q/.78),fade=reduced?1:1-smooth((q-.82)/.18);
@@ -7318,6 +7373,7 @@ function paintTerminalActions(state){
 
   // CONTEXT | XYZ: nested contextual structure.
   // Invariant: context does not replace focal object; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
   case 'Context':{
    const cue=[-.43,.02,.28],response=[.48,.02,-.25];
    // Context is the surrounding conditions that change a cue's meaning,
@@ -7332,6 +7388,7 @@ function paintTerminalActions(state){
 
   // REPETITION | XYZ: recurrent episodes.
   // Invariant: episodes remain distinct; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
   case 'Repetition':{
    // One action recurs in three successive depth-separated episodes.
    // Unlike Automaticity, no cue triggers a single response; each orbit
@@ -7358,6 +7415,7 @@ function paintTerminalActions(state){
 
   // AUTOMATICITY | XYZ: cue and response.
   // Invariant: cue remains identifiable; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
   case 'Automaticity':{
    // A cue precedes a rapid learned response. Unlike Repetition, this
    // illustrates one cue-triggered episode, not three recurring actions.
@@ -7372,6 +7430,7 @@ function paintTerminalActions(state){
 
   // ORIENTING | XYZ: attention and target.
   // Invariant: orienting differs from approach; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
   case 'Orienting':{
    const q=reduced?.62:cyc(t*.16),u=smooth(q/.62),o=reduced?1:fadeCycle(q,.12,.68,.94);
    const model=orientApproachModel(k,u),a=[model.agentStart[0],0,-.30],b=[model.stimulus[0],0,.33];
@@ -7383,6 +7442,7 @@ function paintTerminalActions(state){
 
   // APPROACH | XYZ: agent and target trajectory.
   // Invariant: movement stays target-directed; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
   case 'Approach':{
    const q=reduced?.77:cyc(t*.16),u=smooth((q-.09)/.68),o=reduced?1:fadeCycle(q,.09,.77,.94);
    const model=orientApproachModel(k,u),a=[model.agentStart[0],0,-.30],b=[model.stimulus[0],0,.33];
@@ -7394,6 +7454,7 @@ function paintTerminalActions(state){
 
   // DEFENCE | XYZ: six threat responses.
   // Invariant: all six remain distinct and still-mode stable; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
   case 'Defence':{
    // Six independently clocked organism–threat relations retain their
    // existing response frames, now placed on a spatial ring with a real body.
