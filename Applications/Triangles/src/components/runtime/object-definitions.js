@@ -86,6 +86,6 @@ function object3DRecord(identity){
   family:REVIEWED_TERMINAL_IDENTITIES.includes(identity)?'terminal':'semantic',
   reviewed:Boolean(contract),
   contract,
-  renderOwner:REVIEWED_TERMINAL_IDENTITIES.includes(identity)?(['Pleasant','Unpleasant','Neutral'].includes(identity)?'valence-object.js':identity.toLowerCase()+'-object.js'):identity==='root'?'geometry.js':'semantic-geometry.js'
+  renderOwner:REVIEWED_TERMINAL_IDENTITIES.includes(identity)?(['Pleasant','Unpleasant','Neutral'].includes(identity)?'valence-object.js':identity.toLowerCase()+'-object.js'):identity==='root'?'geometry.js':identity==='Is'?'is-object.js':identity==='Thoughts'?'thoughts-product-object.js':identity==='Ought'?'ought-object.js':['Feelings','Valence','Arousal','Dominance'].includes(identity)?'affect-object.js':'semantic-geometry.js'
  });
 }
