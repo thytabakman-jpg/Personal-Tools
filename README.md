@@ -21,6 +21,7 @@ Choose the task's canonical owner in the table below; the [operations guide](Rea
 |---|---|---|
 | Educational SVG, Feedback, People or catalogue | [Drawing Library task router](docs/README.md) | [Library release guide](Infrastructure/Visual%20Operations/CLAUDE%20Release.md) |
 | Native 3D geometry, motion, OBS or Triangle endpoints | [Standalone Triangles](Applications/Triangles/README.md) | [Triangles release procedure](Applications/Triangles/README.md#start-here-change--live-website) |
+| Gallery object order or category membership | [Gallery catalogue](Applications/Triangle%20Gallery/Triangle%20Gallery%20Catalogue.js) via [Gallery README](Applications/Triangle%20Gallery/README.md) | [Qualified Triangles release](Applications/Triangles/README.md) then [Pages publisher](.github/workflows/publish-drawing-library.yml) |
 | Gallery interface, rotation or object inspection | [Triangle Gallery](Applications/Triangle%20Gallery/README.md) | [Existing Pages publisher](.github/workflows/publish-drawing-library.yml) |
 | Combined Study Guide and learner-facing deployment | [Private Study Guide authority](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/README.md) | [Private deployment contract](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md) |
 | Public-safe Study Guide modules in this repository | [Reviewed source group](Applications/Study%20Guide/README.md) | [Study Guide verification contract](Applications/Study%20Guide/README.md); not a live deployment |
