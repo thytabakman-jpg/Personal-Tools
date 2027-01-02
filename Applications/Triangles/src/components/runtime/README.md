@@ -2,29 +2,52 @@
 
 The editable runtime is assembled in the exact order specified by [../../manifest.json](../../manifest.json). It uses shared browser lexical bindings, not independent ES modules. This folder owns the main Canvas presentation and interactions; [../model/](../model/) owns semantic identity, [../education/](../education/) owns teaching content, and [../map/](../map/) owns the map-specific camera.
 
-## Manifest-listed runtime inputs
+**For agents entering through this document:** Choose the task below, then trace the actual caller and [assembly order](../../manifest.json) before editing.
+
+## Shared runtime owners
 
 | File | Primary ownership |
 | --- | --- |
-| `bootstrap.js` | Runtime startup and binding setup |
-| `colour.js` | Runtime colour presentation |
-| `state.js` | Shared navigation and camera state |
-| `object-hit.js` | Object hit testing |
-| `geometry.js` | Main Canvas camera, projection, drawing primitives and scene composition |
-| `relationship-rendering.js` | Relationship glyph path sampling and painting |
-| `focus-rendering.js` | Canvas focus outlines for keyboard selection and parent return |
-| `object-definitions.js` | Canonical object contracts and terminal and Ought detail artwork dispatch |
-| `object-geometry.js` | Shared 3D object geometry, semantic models, motion parameters and painter |
-| `object-rendering.js` | Terminal composition, motion context and fallback; artwork lives in named object files |
-| `labels.js` | Runtime label presentation |
-| `pad.js` | On-screen navigation pad |
-| `semantic-geometry.js` | Semantic stage geometry |
-| `animation.js` | Animation timing and frame behaviour |
-| `navigation.js` | Containment routes, selection and return context |
-| `input.js` | Keyboard/pointer interaction routing |
-| `presentation-display.js` | Presentation and OBS output |
+| [bootstrap.js](bootstrap.js) | Runtime startup and binding setup |
+| [colour.js](colour.js) | Runtime colour presentation |
+| [state.js](state.js) | Shared navigation and camera state |
+| [object-hit.js](object-hit.js) | Object hit testing |
+| [geometry.js](geometry.js) | Main Canvas camera, projection, drawing primitives and scene composition |
+| [relationship-rendering.js](relationship-rendering.js) | Relationship glyph path sampling and painting |
+| [focus-rendering.js](focus-rendering.js) | Canvas focus outlines for keyboard selection and parent return |
+| [object-definitions.js](object-definitions.js) | Canonical object contracts and terminal and Ought detail artwork dispatch |
+| [object-geometry.js](object-geometry.js) | Shared 3D object geometry, semantic models, motion parameters and painter |
+| [object-rendering.js](object-rendering.js) | Terminal composition, motion context and fallback; artwork lives in named object files |
+| [labels.js](labels.js) | Runtime label presentation |
+| [pad.js](pad.js) | On-screen navigation pad |
+| [semantic-geometry.js](semantic-geometry.js) | Semantic stage geometry |
+| [animation.js](animation.js) | Animation timing and frame behaviour |
+| [navigation.js](navigation.js) | Containment routes, selection and return context |
+| [input.js](input.js) | Keyboard/pointer interaction routing |
+| [presentation-display.js](presentation-display.js) | Presentation and OBS output |
 
-This table highlights runtime responsibilities; the manifest lists every assembled input.
+This table covers shared runtime responsibilities. The artwork index below covers the remaining manifest-listed runtime inputs. The [manifest](../../manifest.json) is the authoritative complete ordering; entries from model, education and map are interleaved.
+
+## Artwork ownership index
+
+These links identify starting points, not standalone modules. Confirm the paint path and shared dependencies before editing.
+
+**Reviewed terminal identities:** [be-object.js](be-object.js) · [do-object.js](do-object.js) · [reason-object.js](reason-object.js) · [actuality-object.js](actuality-object.js) · [possibility-object.js](possibility-object.js) · [necessity-object.js](necessity-object.js) · [desire-object.js](desire-object.js) · [goal-object.js](goal-object.js) · [value-object.js](value-object.js) · [pleasant-object.js](pleasant-object.js) · [unpleasant-object.js](unpleasant-object.js) · [neutral-object.js](neutral-object.js) · [self-object.js](self-object.js) · [situation-object.js](situation-object.js) · [others-object.js](others-object.js) · [neural-object.js](neural-object.js) · [bodily-object.js](bodily-object.js) · [felt-object.js](felt-object.js) · [choice-object.js](choice-object.js) · [planning-object.js](planning-object.js) · [execution-object.js](execution-object.js) · [context-object.js](context-object.js) · [repetition-object.js](repetition-object.js) · [automaticity-object.js](automaticity-object.js) · [orienting-object.js](orienting-object.js) · [approach-object.js](approach-object.js) · [defence-object.js](defence-object.js).
+
+**Other authored artwork and helpers:** [is-object.js](is-object.js) · [thoughts-product-object.js](thoughts-product-object.js) · [affect-object.js](affect-object.js) · [ought-object.js](ought-object.js) · [valence-object.js](valence-object.js) · [ought-detail-geometry.js](ought-detail-geometry.js). Valence's terminal glyph uses its named terminal painter and the shared valence helper; Feelings and dimensional scenes also use affect artwork.
+
+**Ought detail artwork:** [ought-g-detail.js](ought-g-detail.js) · [ought-c-detail.js](ought-c-detail.js) · [ought-i-detail.js](ought-i-detail.js) · [ought-q-detail.js](ought-q-detail.js) · [ought-sdl-be-detail.js](ought-sdl-be-detail.js) · [ought-sdl-do-detail.js](ought-sdl-do-detail.js) · [ought-sdl-reason-detail.js](ought-sdl-reason-detail.js) · [ought-g3-be-detail.js](ought-g3-be-detail.js) · [ought-g3-do-detail.js](ought-g3-do-detail.js) · [ought-g3-reason-detail.js](ought-g3-reason-detail.js) · [ought-stit-be-detail.js](ought-stit-be-detail.js) · [ought-stit-do-detail.js](ought-stit-do-detail.js) · [ought-stit-reason-detail.js](ought-stit-reason-detail.js) · [ought-w-be-detail.js](ought-w-be-detail.js) · [ought-w-do-detail.js](ought-w-do-detail.js) · [ought-w-reason-detail.js](ought-w-reason-detail.js). [object-definitions.js](object-definitions.js) dispatches the detail identities; [ought-detail-geometry.js](ought-detail-geometry.js) provides shared detail geometry.
+
+The 27 reviewed terminal identities are a subset of the object inventory. Some graph and scene identities share artwork or use scene code; an inventory record alone does not establish a dedicated artwork file.
+
+## Assembly and boundaries
+
+The [manifest](../../manifest.json) determines the exact concatenation sequence, including cross-folder inputs. It places [geometry.js](geometry.js) before [object-definitions.js](object-definitions.js), [object-geometry.js](object-geometry.js), the terminal artwork files and [object-rendering.js](object-rendering.js); semantic artwork and Ought details precede [semantic-geometry.js](semantic-geometry.js). Later inputs include animation, navigation, education, focus, input, map and presentation. Consult the manifest for exact order rather than treating this overview as a dependency graph.
+
+- [object-definitions.js](object-definitions.js) indexes identities and contracts and dispatches terminal and Ought detail painters. It is not the scene renderer.
+- [object-geometry.js](object-geometry.js) provides reusable world-space geometry and painting helpers; the main camera remains in [geometry.js](geometry.js).
+- Named artwork files implement individual or shared artwork. [object-rendering.js](object-rendering.js) supplies terminal composition, motion context and fallback.
+- [semantic-geometry.js](semantic-geometry.js) classifies and arranges semantic scenes and routes drawing; [geometry.js](geometry.js) owns main camera projection and global scene composition. Some semantic projection is also implemented in semantic geometry, so trace the actual path before changing projection.
 
 ## Artwork and file moves
 
