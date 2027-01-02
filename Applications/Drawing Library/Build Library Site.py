@@ -84,6 +84,12 @@ def main():
         shutil.copyfile(RUNTIME_SOURCE / name, output / name)
     for name in ["Library Catalogue v1.js","People Catalogue v1.js","Feedback Catalogue v1.js","Blank Feedback Catalogue v1.js","Question Card Map v1.json"]:
         shutil.copyfile(CATALOGUE_SOURCE / name, output / name)
+    for relative in ("Composition Templates/Reuse Example v1.svg", "Feedback Templates/Stop Sign Template v1.svg"):
+        destination = output / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(TEMPLATE_SOURCE / relative, destination)
+        if destination.read_bytes() != (TEMPLATE_SOURCE / relative).read_bytes():
+            raise SystemExit(f"Template staging differs from canonical source: {relative}")
     # Publish the Workshop from its one canonical application source.
     # Keep both legacy URLs; Sync Library regenerates Workshops/ from this staged original.
     workshop_source = WORKSHOP_SOURCE
