@@ -5,7 +5,7 @@
   3D Object Gallery for My Drawing Library.
 
   Organisation:
-  - Styles, page structure, and inspector markup appear first.
+  - Base styles live in Triangle Gallery Base.css; page and inspector markup follow.
   - The script defines catalogue and state, cards and filters, inspector controls,
     then the animation loop. Native painting is supplied by the Triangles component.
   - build_native_gallery_preview.py replaces specific markup and script snippets.
@@ -395,7 +395,7 @@ nav button {
 </div>
 </dialog>
 <!-- === Footer === -->
-<footer>Source-derived gallery. Review choices stay in this browser and can be exported. Native transition playback remains pending. <span id="buildIdentity">Native Triangle renderer: 139cee6ebae7ff78f3019ec859b3adccd30cfded</span></footer>
+<footer>Source-derived gallery. Review choices stay in this browser and can be exported. Native transition playback remains pending. <span id="buildIdentity">Native Triangle renderer: 14fa7e2532aa3b7ce4dc7ddb15ebcd0102270f05</span></footer>
 <script>
 'use strict';
 // === Constants & Initial State ===
@@ -407,7 +407,7 @@ const TERMINAL_MOTION_SCALE={"Be":true,"Do":true,"Reason":true,"Actuality":true,
 const RELATION_GLYPH_PATHS={"Discrepancy":true,"Unfulfilled desire":true,"Tension":true,"Affective agency":true,"Activated agency":true,"Affective activation":true,"Readjustment":true,"Automatic responding":true,"Modulation":true,"Normative agency":true,"Justification":true,"Grounding":true,"Contingency":true,"Constraint":true,"Necessary truth":true,"Goal formation":true,"Self-concordance":true,"Preference":true,"Ambivalence":true,"Negative contrast":true,"Positive contrast":true,"Mastery":true,"Influence":true,"Interpersonal agency":true,"Autonomic regulation":true,"Interoception":true,"Conscious activation":true,"Strategizing":true,"Implementation":true,"Volition":true,"Consistent practice":true,"Habit formation":true,"Triggering":true,"Opportunity recognition":true,"Competition":true,"Threat detection":true};
 const thoughtsVisual={"relationLabels":{"Discrepancy":"Normative relation","Unfulfilled desire":"Attainment","Tension":"Alignment"}};
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sourceRevision":"139cee6ebae7ff78f3019ec859b3adccd30cfded"};
+const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sourceRevision":"14fa7e2532aa3b7ce4dc7ddb15ebcd0102270f05"};
 /* Triangle component viewer transport, independent of the production stage.
  * The renderer page uses the canonical standalone Triangles runtime in
  * Applications/Triangles/src/components/, assembled by src/manifest.json.
