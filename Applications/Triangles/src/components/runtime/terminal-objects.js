@@ -384,6 +384,15 @@ function terminalCompositionHelpers(art,c,r,detail){
 
  return {spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives};
 }
+// Shared animation clock and easing aliases for all reviewed terminal identities.
+// This is timing only; geometry and canonical identity selection stay separate.
+function terminalMotionContext(k){
+ const t=reduced?1.75:isGyroPhase*3*(TERMINAL_MOTION_SCALE[k]||1);
+ const cyc=motionCycle,osc=motionWave;
+ return {t,pi:Math.PI,cyc,osc,unit:motionUnit,gate:motionGate,
+  smooth:motionSmooth,fadeCycle:motionFadeCycle,f:osc(t*.7),v:cyc(t*.19)};
+}
+
 // === Canonical reviewed terminal glyph artwork ===
 // This dispatcher composes identity-specific scenes from the semantic models
 // and shared painter. Keep a case here only when its meaning needs a distinct
@@ -393,9 +402,8 @@ function terminalCompositionHelpers(art,c,r,detail){
 // and labels in that sequence as dependencies permit. Shared models stay above the dispatcher.
 function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  if(!REVIEWED_TERMINAL_IDENTITIES.includes(k))return false;
- const c=displayConceptColour(k),t=reduced?1.75:isGyroPhase*3*(TERMINAL_MOTION_SCALE[k]||1),pi=Math.PI;
- const cyc=motionCycle,osc=motionWave,unit=motionUnit,gate=motionGate,
-  smooth=motionSmooth,fadeCycle=motionFadeCycle,f=osc(t*.7),v=cyc(t*.19);
+ const {t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v}=terminalMotionContext(k);
+ const c=displayConceptColour(k);
  const art=terminalSpatialPainter(at,r,hostCamera,paint,c);
  const {line:spatialLine,node:spatialNode,loop:spatialLoop,face:spatialFace,
   project:spatial,farToNear:spatialFarToNear,path:beamPath,shell,arrow,box}=art;
