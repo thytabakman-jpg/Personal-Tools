@@ -8,7 +8,8 @@
 
 | Concern | Source |
 | --- | --- |
-| Reviewed terminal identity dispatch and glyph artwork | [object-rendering.js](../src/components/runtime/object-rendering.js) |
+| Terminal identity contracts and dispatch | [object-definitions.js](../src/components/runtime/object-definitions.js) |
+| Individual artwork and shared composition | Named `*-object.js` files and [object-rendering.js](../src/components/runtime/object-rendering.js) |
 | Camera and Canvas projection | [geometry.js](../src/components/runtime/geometry.js) |
 | Semantic layouts and special dimensional models | [semantic-geometry.js](../src/components/runtime/semantic-geometry.js) |
 | Animation clocks and transitions | [animation.js](../src/components/runtime/animation.js) |
@@ -22,7 +23,7 @@
 
 The application already has a native 3D camera and perspective projection in [geometry.js](../src/components/runtime/geometry.js): `cameraVector(v,camera)` and `project(v,camera)`. These are permanent runtime capabilities, not proposed features. Terminal artwork must consume the actual component camera and the existing Canvas pipeline. The Gallery already shares native rendering via `TriangleComponentTransport`. A new terminal geometry helper may organise shapes, but must not own an independent yaw/pitch, perspective equation, renderer or Gallery artwork source. Before implementing any 3D terminal object, trace the actual camera passed into the terminal painter and its host projection; if that path is missing, repair the integration rather than inventing a second camera.
 
-**Current geometry contract:** `terminalSpatialPainter()` uses the existing host camera through `terminalCoordinateContract()`. Every reviewed identity supplies its own XYZ structures, with camera-projected luminous strokes, depth-dependent translucent nodes, selective surfaces and spatial motion. `terminalCompositionHelpers()` owns the shared routes, markers, labels and agent compositions; it does not introduce another renderer. `oughtPeerWorld()` supplies four equal peer anchors for Ought groups; `oughtTerminalModel()` supplies concept-specific scenes for the sixteen research details. Neither owns a second camera or introduces a fifth concept.
+**Current geometry contract:** `objectSpatialPainter()` uses the existing host camera through `terminalCoordinateContract()`. Every reviewed identity supplies its own XYZ structures, with camera-projected luminous strokes, depth-dependent translucent nodes, selective surfaces and spatial motion. `terminalCompositionHelpers()` owns the shared routes, markers, labels and agent compositions; it does not introduce another renderer. `oughtPeerWorld()` supplies four equal peer anchors for Ought groups; `oughtTerminalModel()` supplies concept-specific scenes for the sixteen research details. Neither owns a second camera or introduces a fifth concept.
 
 ## Reviewed terminal inventory
 
@@ -36,7 +37,7 @@ The application already has a native 3D camera and perspective projection in [ge
 | Action process | Choice, Planning, Execution, Repetition, Automaticity | Show selecting, anticipating, acting, repeating and cue-driven automatic action |
 | Reactive | Orienting, Approach, Defence | Show attention, movement toward and distinct threat responses |
 
-The inventory describes **conceptual families**, not a current visual-quality score. Inspect [object-rendering.js](../src/components/runtime/object-rendering.js) for the current implementation before deciding an object is still flat.
+The inventory describes **conceptual families**, not a current visual-quality score. Inspect the named artwork files and [object-definitions.js](../src/components/runtime/object-definitions.js) for the current implementation before deciding an object is still flat.
 
 ## Executable terminal contract checks
 
@@ -46,23 +47,14 @@ identity names, motion-scale coverage, shared XYZ arc-length sampling,
 Planning/Execution route continuity, modal branch contracts, Necessity
 contexts and six stable Defence response frames. It runs without a browser,
 camera or Canvas and cannot substitute for visual, Gallery, OBS or live Pages
-qualification. The three artwork families read the single scene-state object constructed by
-`reviewedTerminalGlyph()` directly, without an intermediate state copier;
-individual artwork remains unique.
+qualification. Each artwork painter receives the single scene-state object constructed by
+`reviewedTerminalGlyph()`; individual artwork remains unique.
 
 ## Scene-state ownership and dispatch
 
-`reviewedTerminalGlyph()` is the sole scene-state assembly owner. It creates
-the native-camera painter, composition helpers and motion context once per
-render, then passes that same state directly to `paintTerminalConcepts()`,
-`paintTerminalExperience()` or `paintTerminalActions()`. Each family reads
-the shared vocabulary without copying it. A family returns `true` only
-when it paints the identity it owns. The generic `terminalGlyph()` fallback
-remains reserved for unreviewed identities.
+`reviewedTerminalGlyph()` creates the native-camera painter, composition helpers and motion context once per render. `paintTerminalObject()` in [object-definitions.js](../src/components/runtime/object-definitions.js) selects the named artwork painter and passes it the same state. The generic `terminalGlyph()` fallback is reserved for unreviewed identities.
 
-The regression test checks direct family-state consumption and the absence
-of the old state adapter. Do not add a second camera, a second gallery
-renderer or a second source of identity-specific artwork.
+Do not add a second camera, Gallery renderer or source of identity-specific artwork.
 
 ## Mathematical route contract
 
