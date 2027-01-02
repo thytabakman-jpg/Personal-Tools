@@ -2161,7 +2161,7 @@ body[data-presentation-display="true"] #dimensionPanel .ought-object-svg { backg
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-standalone-source" content="4a670b707d4d1c861cfc8bd1cd6919eb93dae92c"/>
+<meta name="triangle-standalone-source" content="086853d24d5522d41bb45ca6b4977ae76576bb7d"/>
 </head>
 <body><script>if(new URLSearchParams(location.search).get("obs")==="1")document.body.dataset.obsOutput="true";</script>
   <!-- Set the initial workspace before rendering; OBS retains the Triangle surface. -->
@@ -7119,20 +7119,62 @@ function paintTerminalExperience(state){
    lab([0,.80],'Reciprocal influence');break;}
 
   case 'Neural':{
-   const soma=[-.33,0,0],q=reduced?.80:cyc(t*.17);
-   // Radial dendrites receive signals across three axes, then a single axon
-   // conducts activity to terminal branches. The soma is a visible volume.
-   const branches=Array.from({length:6},(_,i)=>{const a=i*pi/3;return [
-    [-.83,.42*Math.cos(a),.42*Math.sin(a)],[-.61,.27*Math.cos(a),.27*Math.sin(a)],soma];});
-   branches.forEach((p,i)=>{beamPath(p,.78,1.4);spatialNode(p[0],.045);seek(p,unit((q-i*.035)/.40),c,.055,gate(unit((q-i*.035)/.40)));});
-   spatialNode(soma,.20+.035*f);shell(soma,.25,.35);
-   const ax=[soma,[-.10,0,0],[.17,.02,.09],[.39,-.02,.14],[.57,0,.20]];
-   // Axon remains a directional 3D conduit, distinct from radial dendrites.
-   spatialLoop(soma,.24,'yz',.18);
-   beamPath(ax,.94,2);seek(ax,unit((q-.36)/.40),c,.10,gate(unit((q-.36)/.40)));
-   for(const a of ax.slice(1,-1))spatialLoop(a,.10,'yz',.40);
-   for(let i=0;i<3;i++){const theta=i*2*pi/3,b=[.81,.30*Math.cos(theta),.20+.30*Math.sin(theta)];arrow(ax.at(-1),b,.72,1.2);spatialNode(b,.075);}
-   lab([-.32,.78],'Neuron');lab([.55,.78],'Signal');break;}
+   // Biological multipolar neuron: dendritic arbor -> soma -> axon hillock
+   // -> myelinated axon -> terminal arbor. All points live in the shared XYZ
+   // camera frame; branches are connected, not decorative radial spokes.
+   const soma=[-.37,0,0],phase=reduced?.76:cyc(t*.17);
+   const lerp=spatialMix;
+   const dendrites=[
+    [soma,[-.53,.16,.07],[-.70,.32,.15],[-.86,.43,.21]],
+    [[-.70,.32,.15],[-.77,.53,.07],[-.88,.61,.02]],
+    [[-.77,.53,.07],[-.84,.62,-.12]],
+    [soma,[-.57,-.13,.13],[-.73,-.28,.26],[-.87,-.35,.32]],
+    [[-.73,-.28,.26],[-.79,-.43,.17],[-.88,-.53,.13]],
+    [soma,[-.53,.03,-.15],[-.72,.12,-.31],[-.86,.22,-.38]],
+    [[-.72,.12,-.31],[-.79,-.08,-.40],[-.90,-.17,-.45]],
+    [soma,[-.55,-.20,-.11],[-.69,-.35,-.24],[-.81,-.48,-.33]],
+    [[-.69,-.35,-.24],[-.82,-.29,-.40]]
+   ];
+   // Taper from the soma towards fine terminal twigs. Junctions share exact
+   // coordinates, preventing floating or broken-looking branch segments.
+   dendrites.forEach((branch,i)=>{
+    for(let j=1;j<branch.length;j++)
+     spatialLine(branch[j-1],branch[j],.86-j*.09,Math.max(.7,2.4-j*.46-(i>3?.2:0)));
+   });
+   art.ellipsoid(soma,[.20,.17,.15],undefined,.84);
+   spatialNode(soma,.16,.78);
+   spatialNode([-.39,.02,.055],.064,.88); // nucleus, offset within soma
+   const hillock=[[-.19,-.025,.012],[-.11,-.04,.035]];
+   spatialPath([soma,...hillock],.95,2.6);
+   const axon=[hillock[1],[.07,-.07,.07],[.25,-.055,.11],
+    [.43,-.075,.09],[.60,-.055,.14],[.74,-.07,.18]];
+   spatialPath(axon,.89,1.35);
+   // Separate sheath internodes, with visible unmyelinated Ranvier gaps.
+   // Small paired contours imply thickness without false ring connections.
+   for(const [start,end] of [[.08,.22],[.28,.41],[.47,.59]]){
+    const at=u=>{
+     const seg=(u-.07)/(.74-.07)*(axon.length-1);
+     const i=Math.max(0,Math.min(axon.length-2,Math.floor(seg)));
+     return lerp(axon[i],axon[i+1],Math.max(0,Math.min(1,seg-i)));
+    };
+    const p=at(start),q=at(end),mid=lerp(p,q,.5);
+    spatialPath([p,mid,q],.95,4.1);
+    spatialNode(p,.028,.45);spatialNode(q,.028,.45);
+   }
+   const terminal=[
+    [axon.at(-1),[.83,.08,.23],[.92,.21,.28]],
+    [[.83,.08,.23],[.92,.05,.39]],
+    [axon.at(-1),[.84,-.20,.15],[.94,-.32,.20]],
+    [[.84,-.20,.15],[.93,-.18,.02]],
+    [axon.at(-1),[.84,-.04,.34],[.95,-.02,.47]]
+   ];
+   terminal.forEach(branch=>spatialPath(branch,.77,1.05));
+   terminal.forEach(branch=>spatialNode(branch.at(-1),.038,.92));
+   // The action potential follows the axon, never the dendrites backwards.
+   const pulse=unit((phase-.24)/.65);
+   if(pulse>0&&pulse<1)seek(axon,pulse,c,.047,.92);
+   lab([-.39,.78],'Soma · dendrites');
+   lab([.53,.78],'Myelinated axon');break;}
 
   case 'Bodily':{
    // Bodily activation propagates through spatial physiological channels.
