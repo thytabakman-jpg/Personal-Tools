@@ -96,9 +96,14 @@
 <button id="presentationDisplay" type="button" aria-pressed="false">Clean display for OBS</button>
 </div>
 <div class="settings-group">OBS readability (only in presentation mode)</div>
+<label class="setting">Shadow preset <select id="obsGlowPreset" aria-label="OBS shadow preset">
+<option value="subtle">Subtle</option><option value="balanced" selected>Balanced</option><option value="strong">Strong</option><option value="custom">Custom</option>
+</select></label>
 <label class="setting">Glow opacity <input id="obsGlowOpacity" type="range" min="0" max="100" value="94" step="1" aria-label="OBS glow opacity"/>
 </label>
 <label class="setting">Glow spread <input id="obsGlowSpread" type="range" min="8" max="90" value="34" step="1" aria-label="OBS glow spread"/>
+</label>
+<label class="setting">Shadow softness <input id="obsGlowSoftness" type="range" min="0" max="60" value="16" step="1" aria-label="OBS shadow softness"/>
 </label>
 <div class="settings-actions">
 </div>
