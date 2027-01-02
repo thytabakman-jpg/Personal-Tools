@@ -22,7 +22,8 @@ function paintNeuralObject(state){
     [soma,[-.55,-.20,-.11],[-.69,-.35,-.24],[-.81,-.48,-.33]],
     [[-.69,-.35,-.24],[-.82,-.29,-.40]]
    ];
-   // Every branch junction is shared with its parent: preserve a connected tree.\n   // Taper from the soma towards fine terminal twigs. Junctions share exact
+   // Every branch junction is shared with its parent: preserve a connected tree.
+   // Taper from the soma towards fine terminal twigs. Junctions share exact
    // coordinates, preventing floating or broken-looking branch segments.
    dendrites.forEach((branch,i)=>{
     for(let j=1;j<branch.length;j++)
@@ -38,7 +39,8 @@ function paintNeuralObject(state){
    spatialPath(axon,.89,1.35);
    // Separate sheath internodes, with visible unmyelinated Ranvier gaps.
    // Small paired contours imply thickness without false ring connections.
-   const axonDistances=terminalArcDistances(axon);\n   // The pulse is parameterised by physical polyline distance, never vertex index.
+   const axonDistances=terminalArcDistances(axon);
+   // The pulse is parameterised by physical polyline distance, never vertex index.
    // Sheath boundaries are authored as X positions on the axon. Locate
    // each boundary on its actual XYZ segment rather than treating X as
    // cumulative arc length (which drifts on a bent axon).

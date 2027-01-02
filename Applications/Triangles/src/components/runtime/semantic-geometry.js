@@ -10,7 +10,7 @@
  *
  * Editing invariant: preserve each concept's semantic meaning and the matching
  * pointer/hit-test conversion. Camera projection belongs to geometry.js;
- * reviewed terminal artwork belongs to terminal-objects.js.
+ * reviewed terminal artwork belongs to the named runtime object files.
  */
 /* AI architecture map: runtime/semantic-geometry.js
  * Purpose: Convert semantic identities into model-specific spatial layouts.
@@ -19,7 +19,7 @@
  * Contract: authored semantic identities are not projected screen coordinates;
  * shared coordinate conversions support both painting and interaction.
  * Boundary: runtime/geometry.js owns production cameraVector/project;
- * runtime/terminal-objects.js owns reviewedTerminalGlyph and the 27 glyph identities.
+ * runtime/terminal-objects.js dispatches the 27 glyph identities to artwork files.
  * Navigation: Applications/Triangles/Documentation/Terminal Object Audit.md.
  */
 /*
@@ -607,35 +607,18 @@ function oughtTerminalModel(key,at,r,camera){
  const link=(a,b,opacity=.73)=>art.arrow(a,b,opacity,1.5);
  const pulse=(a,b)=>node(spatialMix(a,b,phase),.065,.87);
  const a=[-.68,0,-.27],b=[.68,0,.27],o=[0,0,0];
+ const detailState={d,art,nodes,node,chamber,link,pulse,a,b,o,phase};
  switch(d.kind){
- case 'syntax': // Root-normative formula: atoms inside O vs an atom outside.
-  chamber([-.38,0,-.15],.35);node([-.48,-.10,-.25]);node([-.28,.10,.01]);node([.49,0,.27],.13,.94,'#80B7F0');break;
- case 'quotient': // Distinct formulations map to the same equivalence class.
-  for(const p of [[-.61,-.27,-.35],[-.61,.27,.35]]){node(p);link(p,b);pulse(p,b);}
-  chamber(b,.29);node(b,.15);break;
- case 'invariance': // Root facts change; both copied successor profiles stay fixed.
-  for(const [i,p] of [a,b].entries()){node(p,.15,i===0?.54+.44*phase:1-.45*phase);for(const q of [[p[0],-.34,p[2]+.27],[p[0],.34,p[2]-.27]]){link(p,q);node(q,.10);}}
-  break;
- case 'closure': // Tautology added without changing the class of truth conditions.
-  chamber(o,.64,.28);chamber([-.22,0,-.12],.28,.57);node([-.22,0,-.12],.13);node([.34,-.21,.22],.11,.65);node([.34,.22,-.20],.11,.65);break;
- case 'modal': // Universal accessible worlds, not agent choice/ability.
-  node(a,.14);for(const q of [[.56,-.39,-.35],[.69,0,.12],[.56,.39,.38]]){link(a,q);chamber(q,.18);node(q,.09);pulse(a,q);}break;
- case 'proof': // Premises and normative proof target as a proof tree.
-  for(const p of [[-.55,-.35,-.30],[-.55,.35,.28]]){art.box(p,[.24,.19,.24],.32);link(p,o);}
-  art.box(o,[.27,.23,.26],.40);link(o,b);art.box(b,[.29,.26,.26],.50);nodes.push(art.project(a),art.project(o),art.project(b));break;
- case 'nogap': // Same reduct; incompatible reason rankings remain possible.
-  node(a,.14);for(const [i,q] of [[.48,-.29,-.32],[.48,.29,.35]].entries()){link(a,q,.48);art.box(q,[.39,.23,.30],.28);node([q[0]+.16,q[1]+(i?-.10:.10),q[2]],.09);node([q[0]-.16,q[1]-(i?-.10:.10),q[2]],.12);nodes.push(art.project(q));}
-  break;
- case 'choice': // Alternative choice cells with the same guaranteed outcome.
-  node(a,.13);for(const q of [[-.05,-.37,-.32],[-.05,.37,.32]]){link(a,q);art.box(q,[.38,.33,.33],.22);node(q,.10);link(q,b);}
-  chamber(b,.22);node(b,.12);break;
- case 'rankchoice': // Two available actions at different reason ranks.
-  node(a,.13);for(const [i,q] of [[.38,-.31,.31],[.38,.31,-.31]].entries()){link(a,q);art.box(q,[.31,i?.20:.45,.31],i?.24:.58);node(q,i?.09:.15,i?.57:1);}
-  break;
- case 'threshold': // All actions meeting the baseline threshold entail target.
-  art.face([[-.70,.15,-.52],[.32,.15,-.52],[.32,.15,.52],[-.70,.15,.52]],.18,.6);
-  for(const q of [[-.56,-.31,-.36],[-.10,-.08,.35]]){node(q,.13);link(q,b);pulse(q,b);}
-  node([-.35,.43,.12],.09,.38);chamber(b,.23);node(b,.12);break;
+ case 'syntax': paintOughtSyntaxObject(detailState);break;
+ case 'quotient': paintOughtQuotientObject(detailState);break;
+ case 'invariance': paintOughtInvarianceObject(detailState);break;
+ case 'closure': paintOughtClosureObject(detailState);break;
+ case 'modal': paintOughtModalObject(detailState);break;
+ case 'proof': paintOughtProofObject(detailState);break;
+ case 'nogap': paintOughtNogapObject(detailState);break;
+ case 'choice': paintOughtChoiceObject(detailState);break;
+ case 'rankchoice': paintOughtRankchoiceObject(detailState);break;
+ case 'threshold': paintOughtThresholdObject(detailState);break;
  default: // Future authored kind: preserve identity and learning companion.
   node(o,.18);break;
  }
