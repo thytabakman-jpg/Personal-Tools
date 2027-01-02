@@ -46,16 +46,16 @@ with sync_playwright() as playwright:
     q2_source = q2.get_attribute("data-file")
     check(q2_source == "combined-people-q2-v3.svg", "Question 2 uses the canonical SVG identity")
     # Navigate across subject and question views without resetting the page.
-    for tab in ("people", "feedback", "all-answers", "combined-people"):
+    for tab in ("people", "feedback", "answers", "combined-people"):
         button = page.locator(f"#fl button[data-tab='{tab}']")
         if button.count():
             button.click()
-            check(button.get_attribute("aria-selected") == "true", f"{tab} navigation works")
+            check(button.get_attribute("aria-current") == "true", f"{tab} navigation works")
     question = page.locator("#questionFilters button.filter-btn").first
     check(question.count() > 0, "Question views are populated")
     page.locator("#questionsSection summary").click()
     question.click()
-    check(question.get_attribute("aria-selected") == "true", "Question navigation works")
+    check(question.get_attribute("aria-current") == "true", "Question navigation works")
     page.locator("#fl button[data-tab='combined-people']").click()
     card = visible_cards(page).first
     file_name = card.get_attribute("data-file")
@@ -68,7 +68,7 @@ with sync_playwright() as playwright:
     page.locator("#fl button.filter-btn").first.wait_for(timeout=60000)
     status = page.evaluate("JSON.parse(localStorage.getItem('drawings') || '{}')")
     check(status.get(file_name) == "ok", "Status survives refresh")
-    check(page.locator("#fl button[data-tab='combined-people']").get_attribute("aria-selected") == "true",
+    check(page.locator("#fl button[data-tab='combined-people']").get_attribute("aria-current") == "true",
         "Refresh defaults to Combined People")
     # Real editor save, not a direct localStorage injection.
     card = visible_cards(page).first
