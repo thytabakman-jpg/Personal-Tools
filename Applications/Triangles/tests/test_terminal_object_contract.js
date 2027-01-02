@@ -10,6 +10,7 @@ vm.createContext(sandbox);
 vm.runInContext(source+`
  globalThis.__terminalTest={
   names:REVIEWED_TERMINAL_IDENTITIES,
+  contracts:TERMINAL_OBJECT_CONTRACTS,
   scale:TERMINAL_MOTION_SCALE,
   arc:terminalArcDistances,
   point:actionSpatialPoint,
@@ -31,6 +32,22 @@ for(const family of ['paintTerminalConcepts','paintTerminalExperience','paintTer
 const identities=Array.from(t.names);
 assert.equal(identities.length,27);
 assert.equal(new Set(identities).size,27);
+const contracts=t.contracts;
+assert.deepEqual(Object.keys(contracts).sort(),identities.slice().sort());
+for(const name of identities){
+ const contract=contracts[name];
+ assert.ok(contract&&Object.isFrozen(contract),name+' contract is immutable');
+ for(const key of ['intent','geometry','invariant']){
+  assert.equal(typeof contract[key],'string',name+' '+key);
+  assert.ok(contract[key].length>12,name+' '+key+' is informative');
+ }
+ const header=name.toUpperCase()+' |';
+ assert.ok(source.includes('// '+header),name+' case header');
+}
+assert.equal((source.match(/Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant\\./g)||[]).length,25);
+// Pleasant, Unpleasant and Neutral intentionally share one painter case.
+// Their individual contracts remain separate and complete.
+
 assert.deepEqual(Object.keys(t.scale).sort(),identities.slice().sort());
 for(const name of identities){
  assert.match(source,new RegExp("case '"+name+"':"));
