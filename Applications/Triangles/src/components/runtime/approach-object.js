@@ -7,6 +7,7 @@ function paintApproachObject(state){
    const p=[model.agentPosition[0],0,-.30+.63*.72*u];
    shell(b,.16,.47);spatialNode(b,.09);spatialLine(a,b,.35,1.25);
    spatialLoop(b,.23,'yz',.24);
-   agent(a,.13,.22);agent(p,.18,Math.max(.30,o));arrow(p,spatialMix(p,b,.65),.78*o,1.2);
+   // The faded origin and stronger moving agent distinguish locomotion from orienting.
+   agent(a,.12,.14);agent(p,.21,Math.max(.75,o));arrow(p,spatialMix(p,b,.65),.92*o,1.5);
    lab([0,.80],'Distance closes');
 }
