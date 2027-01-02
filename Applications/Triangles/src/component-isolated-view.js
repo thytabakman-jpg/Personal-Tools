@@ -61,6 +61,23 @@ function installTriangleIsolatedView(spec) {
     else drawAny(key,camera,{interactive:false,at:centre});
   }
 
+  // === Component dispatch: canonical painters remain the sole artwork owners ===
+  function paintComponent(centre,r,camera){
+    if(kind==='glyph'||(kind==='node'&&!isNativeOughtGroup(name))){
+      if(!reviewedTerminalGlyph(name,centre,r,1,ctx,camera))throw Error('No native terminal painter: '+name);
+    }else if(kind==='edge'){
+      paintEdge(centre);
+    }else if(kind==='axis'){
+      paintAxis(centre);
+    }else if(kind==='detail'){
+      oughtTerminalModel(name,centre,r,camera);
+    }else if(kind==='group'||(kind==='node'&&space==='Ought'&&isNativeOughtGroup(name))){
+      oughtExpandedGroup(name,{...centre,r:r*.9},camera,1,false);
+    }else{
+      paintStage(centre,r,camera);
+    }
+  }
+
   // === Camera and paint dispatch (geometry.js, semantic-geometry.js, terminal-objects.js) ===
   function paint(){
     hit=[];edgeHit=[];
@@ -79,19 +96,7 @@ function installTriangleIsolatedView(spec) {
     }
     ctx.translate(-centre.x,-centre.y);
     try{
-      if(kind==='glyph'||(kind==='node'&&!isNativeOughtGroup(name))){
-        if(!reviewedTerminalGlyph(name,centre,r,1,ctx,camera))throw Error('No native terminal painter: '+name);
-      }else if(kind==='edge'){
-        paintEdge(centre);
-      }else if(kind==='axis'){
-        paintAxis(centre);
-      }else if(kind==='detail'){
-        oughtTerminalModel(name,centre,r,camera);
-      }else if(kind==='group'||(kind==='node'&&space==='Ought'&&isNativeOughtGroup(name))){
-        oughtExpandedGroup(name,{...centre,r:r*.9},camera,1,false);
-      }else{
-        paintStage(centre,r,camera);
-      }
+      paintComponent(centre,r,camera);
     }finally{ctx.restore();}
   }
   drawCurrent=paint;
