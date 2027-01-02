@@ -2162,7 +2162,7 @@ html,body,main,.workspace,#triangleVisual,#stage{width:100%;height:100%;min-heig
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-component-source" content="93366572561cf57ca4f474c3b6c6c07cf51366e9"/>
+<meta name="triangle-component-source" content="37643cbb74f0e8adb820e1c3e2a6a22046f7c1af"/>
 </head>
 <body>
   <!-- Set the initial workspace before rendering; OBS retains the Triangle surface. -->
@@ -5840,58 +5840,33 @@ function drawCurrent(interactive=true){
  drawAny(current(),view(),{interactive});if(interactive)drawReturnContext();
 }
 
-/* AI navigation: reviewed terminal-object lifecycle
- * TERMINAL_MOTION_SCALE / defenceMotionFrame: semantic pacing.
- * Pure semantic models: modalAlternativesModel, necessityContextsModel,
- * actionRouteModel, orientApproachModel.
- * REVIEWED_TERMINAL_IDENTITIES: canonical audit/dispatch inventory.
- * terminalSpatialPainter: shared world-space XYZ primitives, projected using
- * the host camera. terminalCompositionHelpers: shared scene composition.
- * reviewedTerminalGlyph: identity-specific authored motion and painting.
- * terminalGlyph: compatibility fallback for identities not reviewed here.
+/* Canonical terminal artwork | AI navigation and ownership
  *
- * Identity edit checklist: meaning -> world-space model -> motion -> geometry
- * -> label -> small/expanded rendering. Reuse the existing camera and registry.
- * Do not duplicate this painter in the Gallery adapter or isolated view.
- */
-/*
- * terminal-objects.js | Canonical terminal artwork and spatial primitives.
- * Loaded after geometry.js in src/manifest.json; shares the native
- * Canvas, projection, camera and motion runtime. No second renderer.
+ * Owner: 27 reviewed terminal identities, their pure semantic models,
+ * motion choreography, reusable XYZ painting primitives and compositions.
+ * Consumer: geometry.js supplies the host camera and projection; the Gallery
+ * adapter and isolated view reuse this renderer rather than duplicating it.
+ * Loaded after geometry.js by src/manifest.json.
  *
- * FILE GOAL AND BOUNDARY
- * - Own the canonical terminal concept models, 27 glyph compositions,
- *   their local motion choreography and the reusable terminal paint primitives.
- * - Consume the host's camera, Canvas and motion helpers; do not own the
- *   camera, navigation, gallery integration, publication or graph taxonomy.
- * - Preserve one source for standalone Triangles and Gallery. Unknown
- *   identities retain the existing compatibility fallback.
- * - Preserve a light holographic visual language: depth conveys meaning;
- *   opaque volume is not the default or a proxy for pedagogical quality.
+ * SEARCH ROUTES (in source order)
+ * 1. TERMINAL_MOTION_SCALE / DEFENCE_RESPONSES / defenceMotionFrame
+ *    -> identity pacing and illustrative defence motion.
+ * 2. terminalProgress / modalAlternativesModel / necessityContextsModel /
+ *    actionRouteModel / orientApproachModel -> camera-free concept models.
+ * 3. REVIEWED_TERMINAL_IDENTITIES -> canonical inventory (27).
+ * 4. terminalSpatialPainter -> shared XYZ faces, paths, projection and depth.
+ * 5. terminalCompositionHelpers -> concept-specific authored compositions.
+ * 6. reviewedTerminalGlyph -> identity dispatch; terminalGlyph -> fallback.
  *
- * FILE-LEVEL SUCCESS
- * - One discoverable identity registry, one shared painter, and concept
- *   models that remain testable without Canvas or camera state.
- * - Clear ownership and no duplicated host runtime or generated output.
- * - Readable small and expanded presentations, with meaningful static
- *   states when motion is reduced.
- *
- * AI NAVIGATION (search symbols, not line numbers)
- * 1. TERMINAL_MOTION_SCALE -> DEFENCE_RESPONSES -> defenceMotionFrame:
- *    pacing and the six illustrative defence responses.
- * 2. modalAlternativesModel -> necessityContextsModel -> actionRouteModel
- *    -> orientApproachModel: concept-level geometry and distinctions.
- * 3. REVIEWED_TERMINAL_IDENTITIES -> terminalSpatialPainter:
- *    reviewed identity inventory and shared XYZ faces, paths and surfaces.
- * 4. reviewedTerminalGlyph: identity-specific artwork and movement.
- * 5. terminalGlyph: compatibility fallback for unreviewed identities.
- *
- * EDITING AND VERIFICATION
- * - Keep semantic models separate from Canvas and camera projection.
- * - Preserve Possibility versus Choice commitment and Necessity invariance.
- * - Preserve camera parity, reduced motion, small-radius legibility and
- *   standalone/Gallery/OBS behaviour; verify visuals, not XYZ data alone.
- * - Integration and release procedure: Applications/Triangles/README.md.
+ * CHANGE CONTRACT
+ * - Edit meaning -> world-space model -> motion -> geometry -> label ->
+ *   small and expanded rendering; keep pure models Canvas-independent.
+ * - Preserve Possibility/Choice commitment, Necessity invariance, reduced
+ *   motion, camera parity and the light holographic visual language.
+ * - Do not move camera, graph taxonomy, navigation, Gallery integration,
+ *   publishing or Study Guide compatibility into this file.
+ * - Verify standalone, Gallery and OBS rendering, not only XYZ data.
+ * - Integration/release instructions: Applications/Triangles/README.md.
  */
 // === Motion profiles and defence choreography ===
 // All 27 canonical terminal identities are reviewed by this module.
@@ -5916,6 +5891,7 @@ const DEFENCE_RESPONSES=Object.freeze([
  ['Fight',5.8,.04],['Flight',4.9,.22],['Freeze',7.1,.41],
  ['Submission',6.7,.58],['Avoidance',6.1,.73],['Guarding',7.6,.89]
 ]);
+// === 1. Defence response choreography ===
 function defenceMotionFrame(t,index,still=false){
  const [name,period,offset]=DEFENCE_RESPONSES[index];
  const cycle=still?.50:motionCycle(t/period+offset);
@@ -5961,6 +5937,7 @@ function defenceMotionFrame(t,index,still=false){
 // === Pure semantic models and progress ===
 // Shared progress normalization for pure terminal semantic models.
 // Keeps model evaluation independent of Canvas, camera and frame clocks.
+// === 2. Pure semantic models (Canvas-independent) ===
 function terminalProgress(progress) {
  return Math.max(0,Math.min(1,progress));
 }
@@ -6025,6 +6002,7 @@ function orientApproachModel(identity,progress=0){
 // The array is intentionally separate from the painter so AI tools can audit
 // coverage without entering the Canvas drawing implementation.
 // === Reviewed terminal identity registry ===
+// === 3. Reviewed terminal identity inventory ===
 const REVIEWED_TERMINAL_IDENTITIES=Object.freeze([
   'Be', 'Do', 'Reason', 'Actuality', 'Possibility', 'Necessity',
   'Desire', 'Goal', 'Value', 'Pleasant', 'Unpleasant', 'Neutral',
@@ -6054,6 +6032,7 @@ function actionSpatialPoint(points,distances,u){
 // Real XYZ tube faces, shaded junctions and surfaces. Screen space is reserved
 // for text; no automatic XY relief, duplicate camera or generic shape fallback.
 // === Shared spatial painter and 3D primitives ===
+// === 4. Shared world-space XYZ painting primitives ===
 function terminalSpatialPainter(at,r,hostCamera,paint,c){
  const pi=Math.PI,coordinates=terminalCoordinateContract(hostCamera,at,r);
  const spatial=coordinates.project;
@@ -6175,6 +6154,7 @@ function terminalSpatialPainter(at,r,hostCamera,paint,c){
 }
 // Shared scene-composition operations. These consume the existing painter;
 // they do not own camera projection, semantic models or Canvas lifecycle.
+// === 5. Identity-specific artwork composition ===
 function terminalCompositionHelpers(art,c,r,detail){
  const {line:spatialLine,node:spatialNode,loop:spatialLoop,
   farToNear:spatialFarToNear,path:beamPath,shell}=art;
@@ -6632,6 +6612,7 @@ function paintTerminalActions(state){
 // Cases follow REVIEWED_TERMINAL_IDENTITIES in graph leaf order; related valence cases share one block.
 // Within each case, keep semantic intent, model/coordinates, motion, projected painting
 // and labels in that sequence as dependencies permit. Shared models stay above the dispatcher.
+// === 6. Canonical identity dispatch ===
 function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  if(!REVIEWED_TERMINAL_IDENTITIES.includes(k))return false;
  const {t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v}=terminalMotionContext(k);
@@ -6652,6 +6633,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
 // is only for unreviewed identities; removed legacy per-identity branches were
 // unreachable because reviewedTerminalGlyph returns first for all 27.
 // === Unreviewed-identity compatibility fallback ===
+// === 7. Compatibility fallback ===
 function terminalGlyph(k,at,r,detail=0,hostCamera=view()){
  if(reviewedTerminalGlyph(k,at,r,detail,ctx,hostCamera))return;
  const c=displayConceptColour(k),t=isGyroPhase*3,f=.5+.5*Math.sin(t);
