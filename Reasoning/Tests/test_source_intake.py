@@ -4,6 +4,13 @@ from Tools.architect import static_source_relationships
 
 
 class SourceIntakeTests(unittest.TestCase):
+    def test_comment_and_string_are_not_imports(self):
+        result = extract_javascript_references({
+            'main.js': '// import "./fake.js"\nconst s = "require(\'./fake.js\')";\nimport "./real.js";',
+            'fake.js': '', 'real.js': '',
+        })
+        self.assertEqual([r['target'] for r in result['references']], ['real.js'])
+
     def test_relative_import_export_require_and_dynamic_literal(self):
         sources = {
             "src/main.js": (

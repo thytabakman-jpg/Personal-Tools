@@ -15,6 +15,8 @@ _IMPORT = re.compile(
     re.MULTILINE,
 )
 
+_NON_CODE = re.compile(r'''//[^\n]*|/\*[\s\S]*?\*/|"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|`(?:\\[\s\S]|[^`\\])*`''')
+
 
 def extract_javascript_references(sources: Mapping[str, str]) -> dict:
     """Return selected-basis relative module references and unresolved tokens.
@@ -27,7 +29,12 @@ def extract_javascript_references(sources: Mapping[str, str]) -> dict:
     for path, body in sorted(sources.items()):
         if not path.endswith(_JS_EXTENSIONS):
             continue
+        # Ignore matches starting inside comments or quoted text. This is still
+        # lexical scanning, not a JavaScript parser (notably for regex literals).
+        non_code = [m.span() for m in _NON_CODE.finditer(body)]
         for match in _IMPORT.finditer(body):
+            if any(start <= match.start() < end for start, end in non_code):
+                continue
             token = next((x for x in match.groups() if x is not None), "")
             line = body.count("\n", 0, match.start()) + 1
             if not token.startswith("."):

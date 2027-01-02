@@ -31,3 +31,11 @@ The bundle prefix/suffix files at this level are assembly boundaries. Keep them 
 - Prefer a focused repair in the existing owner over a new subsystem, wrapper or duplicated implementation.
 - Preserve the OBS presentation and Gallery transport contracts.
 - Keep this document as a current navigation map, not a historical change log.
+
+
+## Subsystem entry points
+
+- [Model](model/README.md) and [model agent boundaries](model/AGENTS.md): identity and semantic ownership.
+- [Runtime](runtime/README.md) and [runtime agent boundaries](runtime/AGENTS.md): 3D object drawing and scene presentation.
+- [Education](education/README.md) and [education agent boundaries](education/AGENTS.md): learning views and curriculum.
+- [Map](map/README.md): map camera, presentation and occupancy.

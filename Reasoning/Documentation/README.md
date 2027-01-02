@@ -179,4 +179,4 @@ The shared `Core/source_intake.py` module classifies source paths and extracts
 explicit relative JavaScript/TypeScript module references. Native Architect
 `static_source_relationships` consumes this evidence for selected sources.
 This is lexical evidence, not parser-complete module resolution or runtime
-verification. See [Source Intake and Render Evidence]( Integration/Source%20Intake%20and%20Render%20Evidence.md). Interactive 3D capture and cross-tool adapters remain open.
+verification. See [Source Intake and Render Evidence](Integration/Source%20Intake%20and%20Render%20Evidence.md). Interactive 3D capture and cross-tool adapters remain open.

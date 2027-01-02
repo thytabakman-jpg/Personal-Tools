@@ -33,7 +33,7 @@ python -m unittest Tests.test_source_intake Tests.test_pedagogy_rendered_scene
 ## Pending integration, not yet executable
 
 - JavaScript parser-grade import resolution, re-export and alias semantics.
-- Architect native intake integration and complete repository inventory.
+- Complete repository inventory beyond the selected source basis.
 - Browser-backed render provider for Pedagogy `rendered_scene` tasks. The native dispatcher now accepts revision-bound scene measurements via `scene={expected, observations, upper_bounds}` and evaluates them through native Show Me The Math `assess_render_trace`; this is not a rendered screenshot or an aesthetic judgement.
 - Multi-Object semantic object discovery and provider selection.
 - Show Me The Math JavaScript mathematics extraction and comparison harness.

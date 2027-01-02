@@ -1458,6 +1458,8 @@ def review_task(*, basis, kind, full=True, reviews=None, svg=None,
         else:
             results['collection']=review_learning_collection(**collection)
     if rendered:
+        # Metrics alone cannot establish scene identity or pedagogical meaning.
+        missing.extend(('scene_identity', 'scene_semantic_review'))
         if scene is None:
             missing.append('scene_frames')
         else:

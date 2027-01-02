@@ -18,6 +18,8 @@ class RenderedSceneReviewTests(unittest.TestCase):
             },
         )
         self.assertEqual(result["results"]["scene_trace"]["status"], "PASS_RELATIVE")
+        self.assertEqual(result["status"], "OPEN")
+        self.assertIn("scene_semantic_review", result["missing_evidence"])
         self.assertNotIn("svg_source", result["missing_evidence"])
 
     def test_missing_frames_are_open(self):
