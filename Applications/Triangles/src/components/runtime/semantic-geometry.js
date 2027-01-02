@@ -986,6 +986,7 @@ function semanticScene(k, camera, opts = {}) {
     }
     return pts;
 }
+// Final semantic dispatch boundary. Do not add gallery-specific fallbacks here.
 function drawAny(k, camera, opts = {}) {
     // Never silently render an unrelated default scene for an unknown identity.
     if (!Object.hasOwn(data,k)) throw Error('Unknown semantic scene: '+k);
