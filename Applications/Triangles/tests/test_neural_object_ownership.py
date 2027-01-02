@@ -19,7 +19,7 @@ class NeuralObjectOwnershipTests(unittest.TestCase):
     def test_neural_art_has_one_owner(self):
         self.assertIn("function paintNeuralObject(state)", self.art)
         self.assertNotIn("function paintNeuralObject(", self.terminal)
-        self.assertIn("case 'Neural':paintNeuralObject(state);break;", self.definitions)
+        self.assertIn("case 'Neural':paintNeuralObject(state);return true;", self.definitions)
         self.assertEqual(self.art.count("const dendrites="), 1)
         self.assertNotIn("const dendrites=", self.terminal)
 

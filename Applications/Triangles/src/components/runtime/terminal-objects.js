@@ -225,7 +225,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  paint.save();
  const state={k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives};
  try{
-  if(!paintTerminalConcepts(state)&&!paintTerminalExperience(state))paintTerminalActions(state); }finally{paint.restore();}
+  paintTerminalObject(state); }finally{paint.restore();}
  return true;
 }
 // The 27 canonical identities are handled above. This generic fallback
