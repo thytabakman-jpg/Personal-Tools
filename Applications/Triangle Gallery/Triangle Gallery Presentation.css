@@ -21,6 +21,11 @@
   .card-controls button { padding: 5px 7px; }
   .reviewline { min-height: 0; padding: 0 8px 5px; }
   .viewport { width: 100%; aspect-ratio: 4/3; }
+  /* Embedded Library mode removes only duplicate site navigation. */
+  .embedded-gallery header { display: none; }
+  .embedded-gallery main { padding-top: 4px; }
+  .gallery-site-links { margin-bottom:6px; gap:6px; }
+  .gallery-site-links a { padding:6px 8px; font-size:12px; }
 }
 @media (max-width: 420px) {
   .toolbar { gap: 4px; }
@@ -28,11 +33,4 @@
   .inspector-head { padding: 8px; }
   .inspector-controls { padding: 8px; gap: 8px; }
 }
-
-/* The parent Library already supplies category navigation and search. */
-@media (max-width: 700px) {
-  .embedded-gallery header { display: none; }
-  .embedded-gallery main { padding-top: 4px; }
-}
-
-@media (max-width:700px) { .gallery-site-links { margin-bottom:6px; gap:6px; } .gallery-site-links a { padding:6px 8px; font-size:12px; } }
+\n
