@@ -2162,7 +2162,7 @@ html,body,main,.workspace,#triangleVisual,#stage{width:100%;height:100%;min-heig
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-component-source" content="e8e9316e5403f0b139d5ad71297eda4b87755c64"/>
+<meta name="triangle-component-source" content="36e0f146010ad1944c6d7be0b8911647cf79eceb"/>
 </head>
 <body>
   <!-- Set the initial workspace before rendering; OBS retains the Triangle surface. -->
@@ -5260,7 +5260,12 @@ function resetMotionPhases(resetChild=false){
 // === Factory defaults and configurable motion ===
 const DEFAULT_SPEED = 8, DEFAULT_TUMBLE = 3, DEFAULT_DURATION = 1500, DEFAULT_CHILD_ROTATION = 22;
 const APPROVED_CHILD_GEOMETRY = Object.freeze({ size: 12, inset: 10.5 });
-let rotationSpeed = DEFAULT_SPEED, tumbleSpeed = DEFAULT_TUMBLE, entryDuration = DEFAULT_DURATION, geometryMode = "perpendicular", childRotation = DEFAULT_CHILD_ROTATION, childSize = APPROVED_CHILD_GEOMETRY.size, childInset = APPROVED_CHILD_GEOMETRY.inset, childGlow = 0, childSurface = 0, childPhase = 0, parentSpinAngle = 0, parentRockPhase = 0, parentTumbleAngle = 20 * Math.PI / 180;
+let rotationSpeed = DEFAULT_SPEED, tumbleSpeed = DEFAULT_TUMBLE;
+let entryDuration = DEFAULT_DURATION, geometryMode = "perpendicular";
+let childRotation = DEFAULT_CHILD_ROTATION;
+let childSize = APPROVED_CHILD_GEOMETRY.size, childInset = APPROVED_CHILD_GEOMETRY.inset;
+let childGlow = 0, childSurface = 0, childPhase = 0;
+let parentSpinAngle = 0, parentRockPhase = 0, parentTumbleAngle = 20 * Math.PI / 180;
 // === Shared mathematical utilities ===
 // These pure helpers are consumed across geometry, PAD and animation.
 const clamp = (a, l, h) => Math.min(h, Math.max(l, a));
@@ -5300,10 +5305,10 @@ function motionBlendAngle(from,to,u,referenceDelta=null){
     if(referenceDelta!==null)delta+=2*Math.PI*Math.round((referenceDelta-delta)/(2*Math.PI));
     return from+delta*motionUnit(u);
 }
-function motionTransitionProgress(motion,now=performance.now()){
-    if(!motion)return 1;
-    const duration=motion.duration??entryDuration;
-    return duration<=0?1:motionUnit((now-motion.start)/duration);
+function motionTransitionProgress(motion, now = performance.now()) {
+    if (!motion) return 1;
+    const duration = motion.duration ?? entryDuration;
+    return duration <= 0 ? 1 : motionUnit((now - motion.start) / duration);
 }
 // Every containment renderer consumes the same reversible, endpoint-exact
 // timeline. Reversing direction samples the same geometry and phase role.
@@ -5390,6 +5395,7 @@ function saveSettings() {
 // Read live mutable state rather than caching the selected path or camera.
 const current = () => path[path.length - 1];
 const view = () => ({ yaw, pitch, zoom, xray, panX, panY });
+
 
 
 
@@ -6000,16 +6006,19 @@ function terminalPortalRadius(p, zoomFactor = p.sceneCamera?.zoom ?? 1) {
     const baseRadius = sceneScale() * childSize / 100 * (p.f || 1);
     return zoomFactor * Math.max(5, baseRadius);
 }
-function terminalPortal(k,camera){
- if(dimensionalSpaces.has(current())){const lens=affectLensAnchors(current(),origin(camera),camera.zoom).find(q=>q.n===k);if(lens)return {at:lens,r:lens.r};}
- if(current()==='Is'){
-  const point=isGyroAnchor(k,semanticProject('Is',camera,origin(camera),1));
-  if(point)return {at:point,r:terminalPortalRadius(point,camera.zoom)};
- }
- const point=coords(current(),camera).find(p=>p.n===k);
- if(!point)return {at:origin(camera),r:terminalPortalRadius({},camera.zoom)};
- const at=semanticAnchor(point);
- return {at,r:terminalPortalRadius(point)};
+function terminalPortal(k, camera) {
+    if (dimensionalSpaces.has(current())) {
+        const lens = affectLensAnchors(current(), origin(camera), camera.zoom).find(q => q.n === k);
+        if (lens) return {at: lens, r: lens.r};
+    }
+    if (current() === 'Is') {
+        const point = isGyroAnchor(k, semanticProject('Is', camera, origin(camera), 1));
+        if (point) return {at: point, r: terminalPortalRadius(point, camera.zoom)};
+    }
+    const point = coords(current(), camera).find(p => p.n === k);
+    if (!point) return {at: origin(camera), r: terminalPortalRadius({}, camera.zoom)};
+    const at = semanticAnchor(point);
+    return {at, r: terminalPortalRadius(point)};
 }
 function terminalDiveFrame(portal,base,dest,fullRadius,p){
  const radius=portal.r+(fullRadius-portal.r)*p;
@@ -6537,6 +6546,7 @@ function drawCurrent(interactive=true){
  if(graphLeaf(selected)){drawLeafDive(selected,interactive);return;}
  drawAny(current(),view(),{interactive});if(interactive)drawReturnContext();
 }
+
 
 /* Canonical individual 3D object definition inventory and semantic contracts.
  * Every authored 3D object belongs here regardless of clickability, graph depth,
@@ -9616,12 +9626,16 @@ const RELATION_MOTION = {
 // staticOnly disables motion while retaining the base silhouettes; never
 // substitute a frozen intermediate frame for the static teaching state.
 function relationGlyphFrame(label,seconds,staticOnly=false){
- const original=RELATION_GLYPH_PATHS[label];if(!original)return [];
- const layers=original.map(d=>({d,x:0,y:0,sx:1,sy:1,opacity:.86,traces:[],lights:[]}));
- if(staticOnly)return layers;
- const p=relationMotion(label,seconds).phase;
- const ramp=(a,b)=>motionRamp(p,a,b),env=(a,b,c,d)=>motionEnvelope(p,a,b,c,d);
- const hold=env(.12,.28,.70,.97),recovery=1-ramp(.78,1),flow=Math.sin(Math.PI*p)**2;
+ const original = RELATION_GLYPH_PATHS[label];
+ if (!original) return [];
+ const layers = original.map(d => ({d, x:0, y:0, sx:1, sy:1, opacity:.86, traces:[], lights:[]}));
+ if (staticOnly) return layers;
+ const p = relationMotion(label, seconds).phase;
+ const ramp = (a,b) => motionRamp(p,a,b);
+ const env = (a,b,c,d) => motionEnvelope(p,a,b,c,d);
+ const hold = env(.12,.28,.70,.97);
+ const recovery = 1 - ramp(.78,1);
+ const flow = Math.sin(Math.PI*p)**2;
  const trace=(index,a,b,{reverse=false,head=true,tail=.24,strength=1,rangeStart=0,rangeEnd=1}={})=>{
   if(p<a||p>b)return;const u=(p-a)/(b-a),position=rangeStart+(rangeEnd-rangeStart)*(reverse?1-u:u);
   const alpha=Math.min(1,u*12,(1-u)*12)*strength;
@@ -9876,6 +9890,7 @@ requestAnimationFrame(draw);
 
 
 
+
 /*
  * Triangle selection and containment navigation.
  *
@@ -9897,7 +9912,10 @@ requestAnimationFrame(draw);
  */
 /* ===== runtime/navigation.js ===== */
 // === Selection eligibility and motion initialization ===
-function graphLeaf(k,space=current()){return !!k&&!data[k]&&parent[k]===space&&!detailRecord(k)&&!(space==='Ought'&&isNativeOughtGroup(k));}
+function graphLeaf(k, space = current()) {
+    return !!k && !data[k] && parent[k] === space && !detailRecord(k) &&
+        !(space === 'Ought' && isNativeOughtGroup(k));
+}
 // Depth navigation uses the same semantic eligibility as selection, not visual shape.
 function triangleNodeHasDepth(k,space=current()){
     if(!k||k===space||k===selected)return false;
@@ -9907,7 +9925,11 @@ function triangleNodeHasDepth(k,space=current()){
 }
 function triangleRelationHasDepth(space,label){return space==='Thoughts'&&label==='Discrepancy';}
 function rememberReturn(parentKey,child){returnFocus={parentKey,child,start:null};}
-function beginViewModeMotion(kind,from,to){viewModeMotion=reduced?null:{kind,from,to,start:performance.now(),duration:600};hit=[];edgeHit=[];}
+function beginViewModeMotion(kind, from, to) {
+    viewModeMotion = reduced ? null : {kind, from, to, start: performance.now(), duration: 600};
+    hit = [];
+    edgeHit = [];
+}
 function beginLeafDive(k,direction){
  leafTransition=reduced?null:{key:k,direction,start:performance.now(),duration:entryDuration};
 }
@@ -9947,7 +9969,13 @@ function stepTo(k) {
         const inner = enter ? k : old;
         const outerCamera = enter ? oldCamera : target;
         const innerCamera = enter ? target : oldCamera;
-        transition = { outer, inner, outerCamera, innerCamera, semantic: semanticSpace(inner)&&!(inner==='Feelings'&&feelingsMode==='triangle'), direction: enter ? 'in' : 'out', start: performance.now(), duration: entryDuration };
+        transition = {
+            outer, inner, outerCamera, innerCamera,
+            semantic: semanticSpace(inner) && !(inner === 'Feelings' && feelingsMode === 'triangle'),
+            direction: enter ? 'in' : 'out',
+            start: performance.now(),
+            duration: entryDuration
+        };
     }
     update();
 }
@@ -10351,6 +10379,7 @@ function semanticZoom(navigation, time) {
  }
  if(raw>=1)completeNavigation();
 }
+
 
 /* ===== education/state.js =====
  * Owns learner-facing companion state, comparison records and panel visibility.
@@ -13788,11 +13817,13 @@ const STAGE_TAP_GRACE=180,STAGE_TAP_EXPIRY=250;
 let settlingCanvasPress=null,settledCanvasTap=null;
 const tapSlop=e=>e.pointerType==='touch'?10:5;
 const canvasTapScene=()=>JSON.stringify([current(),selected,selectedRelation]);
-function canvasSettlementMotion(){
- if(oughtNativeMotion||viewModeMotion||deferredTriangleAction||mapHandoffAnimation||waitingCommand||pending.length||pendingSelection||pendingRelationSelection||mapMode)return null;
- const m=transition||(leafTransition?.direction==='out'?leafTransition:null);
- if(!m||m.start+(m.duration??entryDuration)-performance.now()>STAGE_TAP_GRACE)return null;
- return m;
+function canvasSettlementMotion() {
+    // Only a finishing containment or return motion can accept a queued tap.
+    if (oughtNativeMotion || viewModeMotion || deferredTriangleAction || mapHandoffAnimation ||
+        waitingCommand || pending.length || pendingSelection || pendingRelationSelection || mapMode) return null;
+    const motion = transition || (leafTransition?.direction === 'out' ? leafTransition : null);
+    if (!motion || motion.start + (motion.duration ?? entryDuration) - performance.now() > STAGE_TAP_GRACE) return null;
+    return motion;
 }
 function flushSettledCanvasTap(){
  const q=settledCanvasTap;if(!q)return;
@@ -14322,6 +14353,7 @@ const triangleInputMapBridge=Object.freeze({
  syncFocus(){triangleKeySyncMapFocus();},
  restoreFocus(){triangleKeyRestoreFrame();}
 });
+
 
 /*
  * AI architecture map: map/map.js
