@@ -1,3 +1,10 @@
+/* AI navigation: isolated view lifecycle
+ * installTriangleIsolatedView(spec) is the single instance owner.
+ * Inputs/state -> applyTime -> paintEdge/paintAxis/paintStage -> paint
+ * -> setState and external playback controls.
+ * Geometry and reviewed artwork are delegated to native runtime painters.
+ * Keep instance camera offsets local; do not create a second glyph renderer.
+ */
 /* Native isolated component view (public Triangles and Gallery). No artwork, geometry paths or independent
  * painter definitions live here. It selects the existing canonical painters,
  * projects the viewing camera and drives the existing phase variables.

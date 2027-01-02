@@ -1,3 +1,17 @@
+/* AI navigation: semantic renderer responsibility index
+ * semanticSpec: identity classification and semantic topology.
+ * affectStageLayout / valenceBLayout: affect coordinates shared by paint and input.
+ * drawAffectLenses / drawAffectModelB: affect presentation.
+ * semanticProject: camera-aware semantic projection (not the native camera).
+ * isGyro*: Is-space geometry and painting.
+ * ought*: Ought group, root, details and transitions.
+ * thoughts*: Thoughts product-space geometry.
+ * semanticDraw / semanticScene / drawAny: scene and hit registration.
+ *
+ * Editing invariant: preserve each concept's semantic meaning and the matching
+ * pointer/hit-test conversion. Camera projection belongs to geometry.js;
+ * reviewed terminal artwork belongs to terminal-objects.js.
+ */
 /* AI architecture map: runtime/semantic-geometry.js
  * Purpose: Convert semantic identities into model-specific spatial layouts.
  * Responsibility: semantic classification/layout, affect and valence, Is gyroscope,
