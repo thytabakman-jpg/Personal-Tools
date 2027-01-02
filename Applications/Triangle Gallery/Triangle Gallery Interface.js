@@ -5,10 +5,17 @@
 // === Constants & Initial State ===
 /*__PUBLIC_TRIANGLE_RENDERER__*/
 // === Category & Record Definitions ===
-const categories = [
-  'All', 'Shapes & Layers', 'Terminal Objects', 'Lines & Artwork',
-  'Ends', 'Labels & Colours', 'Transitions'
-];
+// Physical form is the primary classification. Semantic role is an independent filter.
+// Every record has exactly one form; role tags never create duplicate records.
+const categories = ['All', 'Triangles & Layers', 'Other 3D Objects', 'Lines & Relationships'];
+const roles = ['All roles', 'Terminal concepts', 'Labels & Colours'];
+const legacyCategories = {
+  'Shapes & Layers':'Triangles & Layers',
+  'Terminal Objects':'Other 3D Objects',
+  'Lines & Artwork':'Lines & Relationships',
+  'Ends':'Other 3D Objects',
+  'Transitions':'All'
+};
 // Gallery presentation order is independent of renderer and graph ownership.
 // The graph's ordered child IDs define conceptual depth-first order. Objects
 // without a graph route remain visible after routed objects, in source order.
@@ -31,19 +38,19 @@ const galleryRelationships = Object.entries(data)
  .flatMap(([space,d])=>(d.relationships||[])
   .filter(edge=>galleryRelationshipLabels[edge.label])
   .map(edge=>({name:thoughtsVisual.relationLabels[edge.label]||edge.label,
-    kind:'relation',edge,space,cats:['Lines & Artwork','Labels & Colours']})))
+    kind:'relation',edge,space,cats:['Lines & Relationships'],roles:['Labels & Colours']})))
  .sort((a,b)=>galleryRank(a.space)-galleryRank(b.space) ||
    a.name.localeCompare(b.name));
 // Section order: foundations -> PAD dimensions -> terminal concepts -> relationships.
 // Keep this explicit: cards and inspector navigation both consume recs unchanged.
 const recs=[
- {name:'Psychology',kind:'triangle',key:'root',cats:['Shapes & Layers','Labels & Colours']},
- {name:'Thoughts',kind:'triangle',key:'Thoughts',cats:['Shapes & Layers','Labels & Colours']},
- {name:'Is',kind:'gyro',cats:['Shapes & Layers','Terminal Objects','Labels & Colours']},
- {name:'The Four',kind:'tetra',cats:['Shapes & Layers','Terminal Objects']},
- {name:'Feelings · PAD',kind:'pad',cats:['Shapes & Layers','Lines & Artwork']},
- ...['Valence','Dominance','Arousal'].map(name=>({name,kind:'axis',key:name,cats:['Lines & Artwork','Ends','Terminal Objects']})),
- ...galleryTerminals.map(name=>({name,kind:'glyph',key:name,cats:['Terminal Objects','Ends']})),
+ {name:'Psychology',kind:'triangle',key:'root',cats:['Triangles & Layers'],roles:['Labels & Colours']},
+ {name:'Thoughts',kind:'triangle',key:'Thoughts',cats:['Triangles & Layers'],roles:['Labels & Colours']},
+ {name:'Is',kind:'gyro',cats:['Other 3D Objects'],roles:['Terminal concepts','Labels & Colours']},
+ {name:'The Four',kind:'tetra',cats:['Other 3D Objects'],roles:['Terminal concepts']},
+ {name:'Feelings · PAD',kind:'pad',cats:['Other 3D Objects'],roles:[]},
+ ...['Valence','Dominance','Arousal'].map(name=>({name,kind:'axis',key:name,cats:['Lines & Relationships'],roles:[]})),
+ ...galleryTerminals.map(name=>({name,kind:'glyph',key:name,cats:['Other 3D Objects'],roles:['Terminal concepts']})),
  ...galleryRelationships
 ];
 const visible=new Set(),cards=[],grid=document.querySelector('#grid'),nav=document.querySelector('#filters'),query=document.querySelector('#query');
@@ -75,7 +82,12 @@ const defaults = () => ({
   speed: 1, time: 0, paused: false
 });
 let reviewMode=new URLSearchParams(location.search).get('review')==='1';document.body.classList.toggle('review-mode',reviewMode);$('reviewMode').setAttribute('aria-pressed',String(reviewMode));$('reviewMode').textContent=reviewMode?'Exit review':'Review tools';
-let filter=new URLSearchParams(location.search).get('category')||'All';if(!categories.includes(filter))filter='All';let playing=true,globalRate=1,selected=null,review={};
+const params=new URLSearchParams(location.search);
+let filter=legacyCategories[params.get('category')]||params.get('category')||'All';
+if(!categories.includes(filter))filter='All';
+let roleFilter=params.get('role')||'All roles';
+if(!roles.includes(roleFilter))roleFilter='All roles';
+let playing=true,globalRate=1,selected=null,review={};
 try{review=JSON.parse(localStorage.getItem('triangle-object-gallery-review-v2')||'{}')||{}}catch(e){}
 function persist(){try{localStorage.setItem('triangle-object-gallery-review-v2',JSON.stringify(review))}catch(e){$('sourceInfo').textContent='Browser storage unavailable; export your review to preserve it.'}}
 const observer=new IntersectionObserver(es=>{for(const e of es){const r=e.target.record;if(e.isIntersecting&&!e.target.hidden)visible.add(r);else{visible.delete(r);NativeTriangleGallery.dispose(r.canvas)}}},{threshold:0});
@@ -107,13 +119,17 @@ function createGalleryCard(r){
 }
 for(const r of recs)createGalleryCard(r);
 for(const cat of categories){const b=makeButton(cat,()=>{filter=cat;update();syncUrl()});nav.append(b)}
-function syncUrl(){const url=new URL(location.href);if(filter==='All')url.searchParams.delete('category');else url.searchParams.set('category',filter);if(query.value)url.searchParams.set('q',query.value);else url.searchParams.delete('q');history.replaceState(null,'',url)}
+const roleSelect=$('roleFilter');
+for(const role of roles){const option=document.createElement('option');option.value=role;option.textContent=role;roleSelect.append(option)}
+roleSelect.value=roleFilter;
+roleSelect.onchange=()=>{roleFilter=roleSelect.value;update();syncUrl()};
+function syncUrl(){const url=new URL(location.href);if(filter==='All')url.searchParams.delete('category');else url.searchParams.set('category',filter);if(roleFilter==='All roles')url.searchParams.delete('role');else url.searchParams.set('role',roleFilter);if(query.value)url.searchParams.set('q',query.value);else url.searchParams.delete('q');history.replaceState(null,'',url)}
 $('reviewMode').onclick=()=>{reviewMode=!reviewMode;document.body.classList.toggle('review-mode',reviewMode);$('reviewMode').setAttribute('aria-pressed',String(reviewMode));$('reviewMode').textContent=reviewMode?'Exit review':'Review tools';$('statusFilter').value='';update();const url=new URL(location.href);if(reviewMode)url.searchParams.set('review','1');else url.searchParams.delete('review');history.replaceState(null,'',url)};
 function update(){
  let n=0;const q=query.value.trim().toLowerCase(),st=$('statusFilter').value;
- for(const r of cards){const show=(filter==='All'||r.cats.includes(filter))&&(r.name+' '+r.id).toLowerCase().includes(q)&&(!st?r.status!=='hide':r.status===st);r.card.hidden=!show;if(!show){visible.delete(r);NativeTriangleGallery.dispose(r.canvas);}if(show)n++}
+ for(const r of cards){const show=(filter==='All'||r.cats.includes(filter))&&(roleFilter==='All roles'||(r.roles||[]).includes(roleFilter))&&(r.name+' '+r.id).toLowerCase().includes(q)&&(!st?r.status!=='hide':r.status===st);r.card.hidden=!show;if(!show){visible.delete(r);NativeTriangleGallery.dispose(r.canvas);}if(show)n++}
  for(const b of nav.children)b.setAttribute('aria-pressed',String(b.textContent===filter));
- $('count').textContent=n?n+' objects · '+(playing?'continuous motion':'motion paused'):filter==='Transitions'?'Native transition playback is not yet available.':'No matching objects.';
+ $('count').textContent=n?n+' objects · '+(playing?'continuous motion':'motion paused'):'No matching objects.';
 }
 // === Filters, playback controls, and review export ===
 query.addEventListener('input',()=>{update();syncUrl()});$('statusFilter').onchange=update;
@@ -121,7 +137,7 @@ $('motionToggle').onclick=()=>{playing=!playing;$('motionToggle').textContent=pl
 $('globalSpeed').onchange=()=>globalRate=Number($('globalSpeed').value);
 $('exportReview').onclick=()=>{const payload={version:2,records:cards.filter(r=>r.status!=='none'||r.notes).map(r=>({id:r.id,name:r.name,status:r.status,notes:r.notes,source:sourceName(r)}))};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='triangle-object-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 query.value=new URLSearchParams(location.search).get('q')||'';
-window.gallerySetFilter=(category,search,status)=>{if(categories.includes(category))filter=category;query.value=search||'';$('statusFilter').value=({ok:'good',del:'hide',fix:'fix',none:'none'})[status]||'';update();syncUrl()};update();
+window.gallerySetFilter=(category,search,status)=>{const mapped=legacyCategories[category]||category;if(categories.includes(mapped))filter=mapped;roleFilter=category==='Terminal Objects'||category==='Ends'?'Terminal concepts':category==='Labels & Colours'?'Labels & Colours':'All roles';roleSelect.value=roleFilter;query.value=search||'';$('statusFilter').value=({ok:'good',del:'hide',fix:'fix',none:'none'})[status]||'';update();syncUrl()};update();
 const dialog=$('inspector'),inspectCanvas=$('inspectCanvas');let inspectorOpener=null;
 // === Inspector: selection, timeline, camera, and review controls ===
 function syncInspector(){
@@ -130,7 +146,7 @@ function syncInspector(){
  $('inspectPause').textContent=r.paused?'Play':'Pause';
  for(const [id,k] of [['zoomControl','zoom'],['yawControl','yaw'],['pitchControl','pitch'],['rollControl','roll'],['panXControl','panX'],['panYControl','panY'],['inspectSpeed','speed']])$(id).value=String(r[k]);
  $('inspectStatus').value=r.status;$('inspectNotes').value=r.notes;
- $('sourceInfo').textContent='Source: Personal-Tools / Applications/Triangles/src/components/runtime/'+sourceName(r)+' · identity: '+r.id+' · '+r.cats.join(' / ');
+ $('sourceInfo').textContent='Source: Personal-Tools / Applications/Triangles/src/components/runtime/'+sourceName(r)+' · identity: '+r.id+' · '+r.cats.join(' / ')+' · roles: '+(r.roles||[]).join(', ');
  refreshTime();
 }
 function refreshTime(){if(!selected)return;const t=selected.time;const range=$('timeControl');range.max=String(Math.max(30,Math.ceil(t/30)*30));range.value=String(t);$('timeReadout').textContent=t.toFixed(2)+' s'}
