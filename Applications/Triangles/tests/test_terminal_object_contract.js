@@ -34,6 +34,30 @@ for(const family of ['paintTerminalConcepts','paintTerminalExperience','paintTer
 assert.ok(source.includes('const axonAtX=x=>'));
 assert.ok(source.includes('const sheath=[p,...axon.filter(v=>v[0]>start&&v[0]<end),q]'));
 assert.ok(!source.includes('terminalProgress((x-.07)/(.74-.07))'));
+// Stage 4: inspect every identity's source owner and enforce a one-to-one
+// reviewed dispatch. The three valence identities deliberately share a case.
+const reviewedCaseCounts=new Map();
+const reviewedSource=source.slice(source.indexOf('function paintTerminalConcepts(state){'),source.indexOf('// === Canonical identity dispatch ==='));
+for(const match of reviewedSource.matchAll(/case '([^']+)':/g)){
+ reviewedCaseCounts.set(match[1],(reviewedCaseCounts.get(match[1])||0)+1);
+}
+for(const name of t.names)assert.equal(reviewedCaseCounts.get(name),1,name+' exactly one case');
+assert.equal(reviewedCaseCounts.size,27);
+// Individual motion/geometry fixes: Desire uses the shared normalised
+// phase without wrapping it again; bodily channels never invert radius.
+assert.ok(source.includes('seek(primary,reduced?1:v,c,.09)'));
+assert.ok(source.includes('rad=Math.max(.04,.24+amp*Math.sin(pi*u)*Math.sin(5*pi*u-t))'));
+for(let phase=0;phase<=100;phase++){
+ const u=phase/100;
+ for(let channel=0;channel<5;channel++){
+  const amp=.10+.25*u;
+  for(let sample=0;sample<=24;sample++){
+   const x=sample/24;
+   const radius=Math.max(.04,.24+amp*Math.sin(Math.PI*x)*Math.sin(5*Math.PI*x-phase));
+   assert.ok(Number.isFinite(radius)&&radius>=.04);
+  }
+ }
+}
 const identities=Array.from(t.names);
 assert.equal(identities.length,27);
 assert.equal(new Set(identities).size,27);

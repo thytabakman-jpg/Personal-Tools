@@ -541,7 +541,7 @@ function paintTerminalConcepts(state){
    // five overlapping paths that read as a tangled cable.
    const primary=[a,[-.25,.18,-.18],[.22,.12,.13],b];
    spatialLoop(b,.28,'yz',.22);
-   beamPath(primary,.86,1.65);seek(primary,reduced?1:cyc(v),c,.09);
+   beamPath(primary,.86,1.65);seek(primary,reduced?1:v,c,.09);
    for(const y of [-.35,.35]){
     const q=[-.12,y,.05];spatialLine(a,q,.23,1);arrow(q,b,.25,1);
    }
@@ -755,7 +755,7 @@ function paintTerminalExperience(state){
    // Bodily activation propagates through spatial physiological channels.
    const phase=reduced?.72:cyc(t*.22),amp=.10+.25*f;
    const channels=Array.from({length:5},(_,j)=>Array.from({length:25},(_,i)=>{
-    const u=i/24,theta=j*2*pi/5,rad=.24+amp*Math.sin(pi*u)*Math.sin(5*pi*u-t);
+    const u=i/24,theta=j*2*pi/5,rad=Math.max(.04,.24+amp*Math.sin(pi*u)*Math.sin(5*pi*u-t));
     return [-.82+1.64*u,rad*Math.cos(theta),rad*Math.sin(theta)];
    }));
    channels.forEach((p,j)=>{beamPath(p,j===0?.95:.38,j===0?1.6:1.1);seek(p,phase,c,.085,j===0?.95:.45);});
