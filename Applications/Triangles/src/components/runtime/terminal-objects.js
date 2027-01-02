@@ -26,7 +26,6 @@
  * - Verify standalone, Gallery and OBS rendering, not only XYZ data.
  * - Integration/release instructions: Applications/Triangles/README.md.
  */
-// === Motion profiles and defence choreography ===
 // All 27 canonical terminal identities are reviewed by this module.
 // One renderer serves miniature and expanded leaves; unknown identities retain
 // the legacy terminalGlyph() fallback for compatibility.
@@ -92,10 +91,8 @@ function defenceMotionFrame(t,index,still=false){
 //   Repetition. Do not assume these groups imply identical visual semantics.
 // Visual constraints: glyphs use one concept colour, support small radii,
 // reduced motion and the same host camera as the standalone and Gallery.
-// === Pure semantic models and progress ===
-// Shared progress normalization for pure terminal semantic models.
-// Keeps model evaluation independent of Canvas, camera and frame clocks.
 // === 2. Pure semantic models (Canvas-independent) ===
+// Shared progress normalization keeps model evaluation independent of Canvas.
 function terminalProgress(progress) {
  return Math.max(0,Math.min(1,progress));
 }
@@ -159,7 +156,6 @@ function orientApproachModel(identity,progress=0){
 // Canonical reviewed-terminal dispatch; keep this list aligned with the graph identities.
 // The array is intentionally separate from the painter so AI tools can audit
 // coverage without entering the Canvas drawing implementation.
-// === Reviewed terminal identity registry ===
 // === 3. Reviewed terminal identity inventory ===
 const REVIEWED_TERMINAL_IDENTITIES=Object.freeze([
   'Be', 'Do', 'Reason', 'Actuality', 'Possibility', 'Necessity',
@@ -189,7 +185,6 @@ function actionSpatialPoint(points,distances,u){
 // Shared spatial artwork primitives for canonical leaves and Ought details.
 // Real XYZ tube faces, shaded junctions and surfaces. Screen space is reserved
 // for text; no automatic XY relief, duplicate camera or generic shape fallback.
-// === Shared spatial painter and 3D primitives ===
 // === 4. Shared world-space XYZ painting primitives ===
 function terminalSpatialPainter(at,r,hostCamera,paint,c){
  const pi=Math.PI,coordinates=terminalCoordinateContract(hostCamera,at,r);
@@ -375,6 +370,8 @@ function terminalMotionContext(k){
 
 // Core concepts and modal identities.
 // Returns true when the identity is owned by this family.
+// Identity blocks use: meaning -> world geometry -> motion -> paint -> label.
+// Keep the authored order stable across cases for side-by-side AI review.
 function paintTerminalConcepts(state){
  const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
  switch(k){
@@ -403,7 +400,8 @@ function paintTerminalConcepts(state){
    box(gateAt,[.24,.68,.56],.20,c,true);agent(a,.12);shell(b,.18,.28);
    // The obligation gate occupies space between actor and outcome.
    spatialLoop(gateAt,.30,'yz',.20);arrow(gateAt,b,.88,1.6);
-   beamPath(route,.55,1.2);seek(route,reduced?1:cyc(t*.16));lab([0,.77],'Obligation to act');break;}
+   beamPath(route,.55,1.2);seek(route,reduced?1:cyc(t*.16));lab([0,.77],'Obligation to act');break;
+  }
 
   case 'Reason':{
    const a=[-.67,-.39,-.42],b=[-.67,.39,.42],j=[-.08,0,0],z=[.74,0,.12],
@@ -411,7 +409,8 @@ function paintTerminalConcepts(state){
    spatialNode(a,.13,.95,ca);spatialNode(b,.13,.95,cb);
    arrow(a,j,.83,1.3+f,ca);arrow(b,j,.83,1.8-f,cb);spatialNode(j,.13);spatialLoop(j,.20,'yz',.22);arrow(j,z,.78,1.5);
    shell(z,.18,.5);seek([a,j],unit(q/.45),ca,.075);seek([b,j],unit((q-.07)/.45),cb,.075);
-   if(q>.5)seek([j,z],unit((q-.5)/.45));lab([.12,.77],'Reasons converge on judgment');break;}
+   if(q>.5)seek([j,z],unit((q-.5)/.45));lab([.12,.77],'Reasons converge on judgment');break;
+  }
 
   case 'Actuality': {
    // Actuality is one realised state, not a menu of alternatives.
@@ -465,7 +464,8 @@ function paintTerminalConcepts(state){
    for(const y of [-.35,.35]){
     const q=[-.12,y,.05];spatialLine(a,q,.23,1);arrow(q,b,.25,1);
    }
-   lab([0,.79],'Attraction toward wanted');break;}
+   lab([0,.79],'Attraction toward wanted');break;
+  }
 
   case 'Goal':{
    const a=[-.77,.12,-.36],b=[.44,-.04,.30],phase=reduced?.85:v,
@@ -474,7 +474,8 @@ function paintTerminalConcepts(state){
    spatialNode(a,.10);shell(b,.29,.58);shell(b,.16,.63);
    spatialLoop(b,.34,'yz',.23);spatialNode(b,.09+.06*form);
    beamPath(points,.62,1.4);seek(points,travel,c,.085);
-   lab([0,.80],'Intended outcome');break;}
+   lab([0,.80],'Intended outcome');break;
+  }
 
   case 'Value':{
    // A stable value provides an orientation in a field of possible directions.
@@ -513,7 +514,8 @@ function paintTerminalConcepts(state){
     spatialNode(q,active?.095:.055,active?.96:.45);
     if(active)seek([[0,-.12,0],q],reduced?1:unit((phase-i/3)*3),c,.07);
    }
-   lab([0,.79],'Stable principle · changing choices');break;}
+   lab([0,.79],'Stable principle · changing choices');break;
+  }
 
   default:return false;
  }
@@ -522,6 +524,7 @@ function paintTerminalConcepts(state){
 
 // Experience, embodiment and social identities.
 // Returns true when the identity is owned by this family.
+// Same case contract as paintTerminalConcepts; preserve native XYZ camera parity.
 function paintTerminalExperience(state){
  const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
  switch(k){
@@ -546,7 +549,8 @@ function paintTerminalExperience(state){
    }else{
     arrow(m,p,.74,1.65,lo);shell(p,.25+.04*f,.35,lo);
    }
-   lab([-.49,.63],'Unpleasant',lo);lab([.49,.63],'Pleasant',hi);break;}
+   lab([-.49,.63],'Unpleasant',lo);lab([.49,.63],'Pleasant',hi);break;
+  }
 
   case 'Self':{
    const o=[0,0,0],ends=[[.53,-.24,-.39],[-.50,-.28,.34],[0,.59,.24]];
@@ -557,7 +561,8 @@ function paintTerminalExperience(state){
     spatialLine(o,q,.22,1);spatialNode(q,.065,.44);
     if(i===2){arrow(o,q,.92,1.8);seek([o,q],reduced?1:cyc(v),c,.075);}
    });
-   lab([0,.82],'One agent · many responses');break;}
+   lab([0,.82],'One agent · many responses');break;
+  }
 
   case 'Situation':{
    const a=[-.63,.05,-.27],b=[.59,.05,.29],barrier=[.02,0,.02];
@@ -568,7 +573,8 @@ function paintTerminalExperience(state){
    const detour=[a,[-.28,-.38,-.20],[.25,-.38,.10],b];
    beamPath(detour,.62,1.5);seek(detour,reduced?1:v,c,.08);
    arrow(detour[2],b,.80,1.5);
-   lab([0,.83],'Obstacle · available path');break;}
+   lab([0,.83],'Obstacle · available path');break;
+  }
 
   case 'Others':{
    const a=[-.49,0,-.36],b=[.49,0,.36],q=reduced?.54:cyc(t*.17);
@@ -577,7 +583,8 @@ function paintTerminalExperience(state){
    spatialLoop(a,.24,'yz',.21);spatialLoop(b,.24,'yz',.21);
    const path1=[a,[-.15,-.26,-.10],[.18,-.26,.12],b],path2=[b,[.18,.26,.12],[-.15,.26,-.10],a];
    for(const [i,p] of [path1,path2].entries()){beamPath(p,.45,1.3);arrow(p[2],p[3],.78,1.4);seek(p,reduced?.54:cyc(q+i*.46),c,.085);}
-   lab([0,.80],'Reciprocal influence');break;}
+   lab([0,.80],'Reciprocal influence');break;
+  }
 
   case 'Neural':{
    const soma=[-.33,0,0],q=reduced?.80:cyc(t*.17);
@@ -593,7 +600,8 @@ function paintTerminalExperience(state){
    beamPath(ax,.94,2);seek(ax,unit((q-.36)/.40),c,.10,gate(unit((q-.36)/.40)));
    for(const a of ax.slice(1,-1))spatialLoop(a,.10,'yz',.40);
    for(let i=0;i<3;i++){const theta=i*2*pi/3,b=[.81,.30*Math.cos(theta),.20+.30*Math.sin(theta)];arrow(ax.at(-1),b,.72,1.2);spatialNode(b,.075);}
-   lab([-.32,.78],'Neuron');lab([.55,.78],'Signal');break;}
+   lab([-.32,.78],'Neuron');lab([.55,.78],'Signal');break;
+  }
 
   case 'Bodily':{
    // Bodily activation propagates through spatial physiological channels.
@@ -607,7 +615,8 @@ function paintTerminalExperience(state){
    // One longitudinal contour ties the transverse physiological channels
    // into a readable volume instead of disconnected edge-on cross sections.
    spatialLoop([0,0,0],.37,'xz',.16);
-   lab([0,.79],'Bodily activation');break;}
+   lab([0,.79],'Bodily activation');break;
+  }
 
   case 'Felt':{
    // Felt intensity is one subjective experience, not another physiological path.
@@ -623,7 +632,8 @@ function paintTerminalExperience(state){
    spatialLoop(sensation,.21+.09*intensity,'xz',.30);
    arrow(sensation,awareness,.64,1.4);
    spatialNode(awareness,.085,.72);
-   lab([0,.78],'Sensation becomes felt');break;}
+   lab([0,.78],'Sensation becomes felt');break;
+  }
 
   case 'Choice': {
    // Same branch set; one committed option retains visible alternatives.
@@ -639,6 +649,7 @@ function paintTerminalExperience(state){
 
 // Action, repetition, orientation and defence.
 // Returns true when the identity is owned by this family.
+// Same case contract as paintTerminalConcepts; preserve reduced-motion meaning.
 function paintTerminalActions(state){
  const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
  switch(k){
@@ -673,7 +684,8 @@ function paintTerminalActions(state){
    });
    spatialNode(actionSpatialPoint(points,dist,u),.085,fade);
    lab([0,.65],'Action in progress');
-   break;}
+   break;
+  }
 
   case 'Context':{
    const cue=[-.43,.02,.28],response=[.48,.02,-.25];
@@ -685,7 +697,8 @@ function paintTerminalActions(state){
    // Context spans foreground and background rather than a flat cue line.
    spatialLoop([-.02,0,-.12],.48,'yz',.17);
    arrow(cue,response,.80,1.7);spatialNode(response,.12,.84);
-   lab([0,.82],'Surroundings shape response');break;}
+   lab([0,.82],'Surroundings shape response');break;
+  }
 
   case 'Repetition':{
    // One action recurs in three successive depth-separated episodes.
@@ -709,7 +722,8 @@ function paintTerminalActions(state){
     if(index<episodes.length-1)
      spatialLine([cx+radius*.75,cy,z],episodes[index+1],.25,1);
    });
-   lab([0,.79],'Repeated action');break;}
+   lab([0,.79],'Repeated action');break;
+  }
 
   case 'Automaticity':{
    // A cue precedes a rapid learned response. Unlike Repetition, this
@@ -721,7 +735,8 @@ function paintTerminalActions(state){
    beamPath(route,.42+.40*response,2.4);
    arrow(route[2],b,.40+.54*response,2.1);
    seek(route,response,c,.095,.40+.58*response);
-   lab([-.51,.74],'Cue');lab([.52,.74],'Response');break;}
+   lab([-.51,.74],'Cue');lab([.52,.74],'Response');break;
+  }
 
   case 'Orienting':{
    const q=reduced?.62:cyc(t*.16),u=smooth(q/.62),o=reduced?1:fadeCycle(q,.12,.68,.94);
@@ -730,7 +745,8 @@ function paintTerminalActions(state){
    agent(a,.18);shell(b,.16,.46);spatialNode(b,.09);
    spatialLoop(a,.24,'yz',.22);
    arrow(a,attention,.70*o,1.2);shell(attention,.15,.62*o);
-   lab([0,.80],'Attention shifts');break;}
+   lab([0,.80],'Attention shifts');break;
+  }
 
   case 'Approach':{
    const q=reduced?.77:cyc(t*.16),u=smooth((q-.09)/.68),o=reduced?1:fadeCycle(q,.09,.77,.94);
@@ -739,7 +755,8 @@ function paintTerminalActions(state){
    shell(b,.16,.47);spatialNode(b,.09);spatialLine(a,b,.35,1.25);
    spatialLoop(b,.23,'yz',.24);
    agent(a,.13,.22);agent(p,.18,Math.max(.30,o));arrow(p,spatialMix(p,b,.65),.78*o,1.2);
-   lab([0,.80],'Distance closes');break;}
+   lab([0,.80],'Distance closes');break;
+  }
 
   case 'Defence':{
    // Six independently clocked organism–threat relations retain their
@@ -757,7 +774,8 @@ function paintTerminalActions(state){
     box(threat,[.072,.072,.072],.60);
     if(f.name==='Guarding'){const reach=.12+.04*f.guard;const path=Array.from({length:9},(_,i)=>{const a=-1.19+i*2.38/8;return local(x+reach*Math.cos(a),y+reach*Math.sin(a));});beamPath(path,.35+.55*f.guard,1.4);}
     if(detail>.65&&r>=70){const q=art.project(local(.05,-.17));text(f.name,q.x,q.y,Math.max(8,Math.min(11,r*.085)),c,600);}
-   });break;}
+   });break;
+  }
   default:return false;
  }
  return true;
@@ -790,8 +808,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
 // The 27 canonical identities are handled above. This generic fallback
 // is only for unreviewed identities; removed legacy per-identity branches were
 // unreachable because reviewedTerminalGlyph returns first for all 27.
-// === Unreviewed-identity compatibility fallback ===
-// === 7. Compatibility fallback ===
+// === 7. Unreviewed-identity compatibility fallback ===
 function terminalGlyph(k,at,r,detail=0,hostCamera=view()){
  if(reviewedTerminalGlyph(k,at,r,detail,ctx,hostCamera))return;
  const c=displayConceptColour(k),t=isGyroPhase*3,f=.5+.5*Math.sin(t);
