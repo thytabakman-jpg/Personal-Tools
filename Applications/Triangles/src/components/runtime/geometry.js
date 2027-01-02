@@ -723,6 +723,67 @@ function sceneEdgeClearances(points,relationshipsByNode,space,cameraZoom,scale,d
   return relationGlyphRadius(length,cameraZoom*scale)*1.12;
  });
 }
+// Single responsibility: paintSceneNodes (scene composition helper).
+function paintSceneNodes(pts,exclude,scale,interactive){
+        const sorted = [...pts].sort((a, b) => b.z - a.z);
+        for (const p of sorted)
+            if (p.n !== exclude) {
+                ctx.save();
+                if (scale < .55 || scale > 1) {
+                    const r = scale > 1 ? scale : clamp(scale / .55, .2, 1);
+                    ctx.translate(p.x, p.y);
+                    ctx.scale(r, r);
+                    ctx.translate(-p.x, -p.y);
+                }
+                node(p, p.n, interactive && (p.n === hover || p.n === selected));
+                ctx.restore();
+            }
+}
+
+// Single responsibility: collectSceneNodeLabels (scene composition helper).
+function collectSceneNodeLabels(pts,centre,exclude,departAlpha,labelItems){
+        for (const p of pts) {
+            // The entered concept's name leaves with the other names instead of vanishing on the first frame.
+            const departing=p.n===exclude;
+            if(departing&&departAlpha<=.001)continue;
+            const dx=p.x-centre.x,dy=p.y-centre.y,d=Math.max(Math.hypot(dx,dy),1);
+            const fs=W<500?15:19;
+            // Smooth radial offset: no sign branch at the horizontal axis.
+            labelItems.push({
+                id: 'node:' + p.n,
+                kind: 'node',
+                departing,
+                label: p.n,
+                fs,
+                weight: 600,
+                x: p.x + dx / Math.sqrt(dx * dx + dy * dy + 16) * 24,
+                y: p.y + dy / Math.sqrt(dx * dx + dy * dy + 16) * 44,
+                ux: dx / d,
+                uy: dy / d,
+                ax: p.x,
+                ay: p.y,
+                color: p.color,
+                visible: true,
+                p
+            });
+        }
+}
+
+// Single responsibility: paintSceneLabels (scene composition helper).
+function paintSceneLabels(k,pts,labelItems,interactive,localEdgeHits,departAlpha,labelAlpha){
+        // Place stable labels and retain their exact hit boxes.
+        if(k==='Thoughts'){
+            const portal=pts.find(p=>p.n==='Ought')?.portalPoints;
+            const relation=labelItems.find(a=>a.id==='edge:Discrepancy');
+            if(portal?.length&&relation)relation.avoidPortal=portal;
+        }
+        const placed=layoutSceneLabels(k,labelItems);
+        if (interactive) registerSceneLabelHits(placed, localEdgeHits);
+        for(const a of placed)if(a.visible){
+            if(!a.departing){renderSceneLabel(a);continue;}
+            ctx.save();ctx.globalAlpha*=Math.min(1,departAlpha/Math.max(labelAlpha,1e-6));renderSceneLabel(a);ctx.restore();
+        }
+}
 // AI CONTRACT: top-level scene compositor and hit-registration owner.
 // k selects a semantic space; camera is the production camera object.
 // opts.override supplies already projected points; otherwise coords(k,camera)
@@ -786,59 +847,12 @@ function drawScene(k, camera, opts = {}) {
             labelItems.push({id:'edge:'+label,kind:'edge',label:displayLabel,offset:tile?tile.hh+13:13,fs,weight:500,x:lx,y:ly,ax:mx,ay:my,color:'#a2bbd2',visible:links,record,p1:a,p2:b});
 
         }
-        const sorted = [...pts].sort((a, b) => b.z - a.z);
-        for (const p of sorted)
-            if (p.n !== exclude) {
-                ctx.save();
-                if (scale < .55 || scale > 1) {
-                    const r = scale > 1 ? scale : clamp(scale / .55, .2, 1);
-                    ctx.translate(p.x, p.y);
-                    ctx.scale(r, r);
-                    ctx.translate(-p.x, -p.y);
-                }
-                node(p, p.n, interactive && (p.n === hover || p.n === selected));
-                ctx.restore();
-            }
-        for (const p of pts) {
-            // The entered concept's name leaves with the other names instead of vanishing on the first frame.
-            const departing=p.n===exclude;
-            if(departing&&departAlpha<=.001)continue;
-            const dx=p.x-centre.x,dy=p.y-centre.y,d=Math.max(Math.hypot(dx,dy),1);
-            const fs=W<500?15:19;
-            // Smooth radial offset: no sign branch at the horizontal axis.
-            labelItems.push({
-                id: 'node:' + p.n,
-                kind: 'node',
-                departing,
-                label: p.n,
-                fs,
-                weight: 600,
-                x: p.x + dx / Math.sqrt(dx * dx + dy * dy + 16) * 24,
-                y: p.y + dy / Math.sqrt(dx * dx + dy * dy + 16) * 44,
-                ux: dx / d,
-                uy: dy / d,
-                ax: p.x,
-                ay: p.y,
-                color: p.color,
-                visible: true,
-                p
-            });
-        }
+        paintSceneNodes(pts,exclude,scale,interactive);
+        collectSceneNodeLabels(pts,centre,exclude,departAlpha,labelItems);
         ctx.restore(); // detail geometry
         ctx.restore(); // geometry clip
         ctx.save();ctx.globalAlpha *= detail*labelAlpha;
-        // Place stable labels and retain their exact hit boxes.
-        if(k==='Thoughts'){
-            const portal=pts.find(p=>p.n==='Ought')?.portalPoints;
-            const relation=labelItems.find(a=>a.id==='edge:Discrepancy');
-            if(portal?.length&&relation)relation.avoidPortal=portal;
-        }
-        const placed=layoutSceneLabels(k,labelItems);
-        if (interactive) registerSceneLabelHits(placed, localEdgeHits);
-        for(const a of placed)if(a.visible){
-            if(!a.departing){renderSceneLabel(a);continue;}
-            ctx.save();ctx.globalAlpha*=Math.min(1,departAlpha/Math.max(labelAlpha,1e-6));renderSceneLabel(a);ctx.restore();
-        }
+        paintSceneLabels(k,pts,labelItems,interactive,localEdgeHits,departAlpha,labelAlpha);
         ctx.restore();
     } else ctx.restore();
     ctx.restore();
