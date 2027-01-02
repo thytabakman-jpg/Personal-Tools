@@ -112,7 +112,8 @@ function installTriangleIsolatedView(spec) {
   }
   drawCurrent=paint;
   // === External state and playback controls (component bridge) ===
-  // Camera state is supplied by the adapter; time is supplied independently via seek.\n  // Keep these validation boundaries distinct from canonical painter dispatch.
+  // Camera state is supplied by the adapter; time is supplied independently via seek.
+  // Keep these validation boundaries distinct from canonical painter dispatch.
   function setState(value){
     if (!value || typeof value !== 'object') throw TypeError('Isolated camera state must be an object');
     if(Number.isFinite(value.pitch))orbitPitch=clamp(value.pitch,-Math.PI,Math.PI);
