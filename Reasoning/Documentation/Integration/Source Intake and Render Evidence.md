@@ -14,7 +14,7 @@ Missing selected-basis targets are `OPEN`, not broken.
 Run the focused check from `Reasoning/`:
 
 ```bash
-python -m unittest Tests.test_source_intake
+python -m unittest Tests.test_source_intake Tests.test_pedagogy_rendered_scene
 ```
 
 ## Integrated tool route
@@ -34,10 +34,10 @@ python -m unittest Tests.test_source_intake
 
 - JavaScript parser-grade import resolution, re-export and alias semantics.
 - Architect native intake integration and complete repository inventory.
-- Pedagogy `rendered_scene` task dispatch and browser-backed render provider.
+- Browser-backed render provider for Pedagogy `rendered_scene` tasks. The native dispatcher now accepts revision-bound scene measurements via `scene={expected, observations, upper_bounds}` and evaluates them through native Show Me The Math `assess_render_trace`; this is not a rendered screenshot or an aesthetic judgement.
 - Multi-Object semantic object discovery and provider selection.
 - Show Me The Math JavaScript mathematics extraction and comparison harness.
-- End-to-end Triangle neuron capture, pedagogical review and live qualification.
+- End-to-end Triangle neuron capture, perceptual pedagogical review and live qualification.
 
 These are implementation tasks, not existing capabilities.
 
