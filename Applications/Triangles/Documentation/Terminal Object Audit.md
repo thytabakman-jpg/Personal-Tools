@@ -38,6 +38,17 @@ The application already has a native 3D camera and perspective projection in [ge
 
 The inventory describes **conceptual families**, not a current visual-quality score. Inspect [terminal-objects.js](../src/components/runtime/terminal-objects.js) for the current implementation before deciding an object is still flat.
 
+## Executable terminal contract checks
+
+Run `node Applications/Triangles/tests/test_terminal_object_contract.js`
+from the repository root. This zero-dependency Node test validates the 27
+identity names, motion-scale coverage, shared XYZ arc-length sampling,
+Planning/Execution route continuity, modal branch contracts, Necessity
+contexts and six stable Defence response frames. It runs without a browser,
+camera or Canvas and cannot substitute for visual, Gallery, OBS or live Pages
+qualification. The three artwork families share one explicit
+`terminalSceneState()` vocabulary contract; individual artwork remains unique.
+
 ## Uniform code outline for all 27 reviewed objects
 
 The source of truth remains `terminal-objects.js`. Each reviewed case now carries
