@@ -46,8 +46,23 @@ identity names, motion-scale coverage, shared XYZ arc-length sampling,
 Planning/Execution route continuity, modal branch contracts, Necessity
 contexts and six stable Defence response frames. It runs without a browser,
 camera or Canvas and cannot substitute for visual, Gallery, OBS or live Pages
-qualification. The three artwork families share one explicit
-`terminalSceneState()` vocabulary contract; individual artwork remains unique.
+qualification. The three artwork families read the single scene-state object constructed by
+`reviewedTerminalGlyph()` directly, without an intermediate state copier;
+individual artwork remains unique.
+
+## Scene-state ownership and dispatch
+
+`reviewedTerminalGlyph()` is the sole scene-state assembly owner. It creates
+the native-camera painter, composition helpers and motion context once per
+render, then passes that same state directly to `paintTerminalConcepts()`,
+`paintTerminalExperience()` or `paintTerminalActions()`. Each family reads
+the shared vocabulary without copying it. A family returns `true` only
+when it paints the identity it owns. The generic `terminalGlyph()` fallback
+remains reserved for unreviewed identities.
+
+The regression test checks direct family-state consumption and the absence
+of the old state adapter. Do not add a second camera, a second gallery
+renderer or a second source of identity-specific artwork.
 
 ## Mathematical route contract
 
