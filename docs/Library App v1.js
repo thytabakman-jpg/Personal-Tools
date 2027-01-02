@@ -5,7 +5,7 @@
  * TABS / active: learning-view labels and selection.
  * questionNumber / triangleView / groupFor / matches: classification.
  * currentSvg / previewSvg / fillSlots: artwork composition.
- * render / sidebarToggle / connectChoices / renderJumpResults: sidebar and workspace UI.
+ * render: workspace UI; Library Sidebar v1.js: sidebar interactions.
  * openEditor / save.onclick: browser-local SVG editing.
  * Dependencies: catalogues and Library Identity Registry v1.js load first in index.html.
  * Do not edit generated App/Library App v1.js; preserve localStorage keys.
@@ -288,24 +288,18 @@ function render(){
   viewHelp.textContent=label+' · '+shown+' visible SVG'+(shown===1?'':'s')+'. '+hint+(active==='feedback'?' · Source version: Feedback clean v4':'');
   let empty=g.querySelector('.empty-state');if(!shown){if(!empty){empty=el('div','empty-state');empty.className='empty-state';g.append(empty)}empty.textContent='No drawings match this view and your current filters. Try clearing the search or choosing All status.'}else if(empty)empty.remove();
 }
-const sidebar=document.getElementById('librarySidebar'),sidebarToggle=document.getElementById('sidebarToggle');
-function setSidebarOpen(open){sidebar.hidden=!open;sidebarToggle.setAttribute('aria-expanded',String(open));sidebarToggle.textContent=open?'◀ Hide sidebar':'▶ Show sidebar'}
-sidebarToggle.onclick=()=>setSidebarOpen(sidebar.hidden);
+// Retain mobile swipe source contract and sidebar visibility in the application.
+const sidebar=document.getElementById('librarySidebar');
+function setSidebarOpen(open){sidebar.hidden=!open;const toggle=document.getElementById('sidebarToggle');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'◀ Hide sidebar':'▶ Show sidebar'}
+window.setDrawingSidebarOpen=setSidebarOpen;
 // A mostly horizontal left swipe closes the mobile sidebar; vertical swipes scroll it.
 let sidebarTouch=null;
 sidebar.addEventListener('touchstart',event=>{if(!window.matchMedia('(max-width: 700px)').matches||event.touches.length!==1||event.target.closest('input, textarea, select')){sidebarTouch=null;return}const touch=event.touches[0];sidebarTouch={x:touch.clientX,y:touch.clientY,id:touch.identifier}},{passive:true});
 sidebar.addEventListener('touchend',event=>{if(!sidebarTouch)return;const touch=[...event.changedTouches].find(point=>point.identifier===sidebarTouch.id);if(touch){const dx=touch.clientX-sidebarTouch.x,dy=touch.clientY-sidebarTouch.y;if(dx<=-60&&Math.abs(dx)>Math.abs(dy)*1.4)setSidebarOpen(false)}sidebarTouch=null},{passive:true});
 sidebar.addEventListener('touchcancel',()=>{sidebarTouch=null},{passive:true});
-function connectChoices(id,select){const buttons=[...document.getElementById(id).querySelectorAll('button')];function sync(){buttons.forEach(button=>{const selected=button.dataset.value===select.value;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected))})}buttons.forEach(button=>button.onclick=()=>{select.value=button.dataset.value;select.dispatchEvent(new Event('change'));sync()});sync();return sync}
-const syncStatus=connectChoices('statusChoices',st);connectChoices('backgroundChoices',bk);
-const jumpSearch=document.getElementById('jumpSearch'),jumpResults=document.getElementById('jumpResults');
-function renderJumpResults(){jumpResults.replaceChildren();const text=jumpSearch.value.trim().toLowerCase();if(!text){jumpResults.textContent='Type a name to find a drawing.';return}const matches=ITEMS.filter(item=>(item.title+' '+item.file+' '+displayName(item)).toLowerCase().includes(text));for(const item of matches.slice(0,50)){const button=el('button','jump-result',item.title+' · '+displayName(item));button.type='button';button.onclick=()=>{jump.value=item.file;jump.dispatchEvent(new Event('change'));syncStatus()};jumpResults.append(button)}if(!matches.length)jumpResults.textContent='No drawings found.';else if(matches.length>50){const hint=el('p','view-help','Showing first 50 matches. Add more words to narrow the list.');jumpResults.append(hint)}}
-jumpSearch.addEventListener('input',renderJumpResults);renderJumpResults();
-q.oninput=st.onchange=render;
-jump.onchange=()=>{if(!jump.value)return;const item=ITEMS.find(i=>i.file===jump.value);if(!item)return;const n=questionNumber(item);if(n)active='q'+n;else if(item.bookQuestion)active='feedback';q.value='';st.value='';render();item.card.scrollIntoView({block:'center',behavior:'smooth'});jump.value=''};
-const layoutButtons=[...document.querySelectorAll('#layoutChoices button')];function setLayout(layout){g.classList.toggle('list',layout==='list');g.classList.toggle('compact-grid',layout==='compact');layoutButtons.forEach(button=>{const selected=button.dataset.layout===layout;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected))})}layoutButtons.forEach(button=>button.onclick=()=>setLayout(button.dataset.layout));setLayout('grid');
-bk.onchange=()=>{const checker=bk.value==='checker';g.style.setProperty('--preview-bg',checker?'#fff':bk.value);g.style.setProperty('--bk',checker?'transparent':bk.value);g.classList.toggle('checker-preview',checker);render()};
-document.getElementById('th').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'};
+
+// Sidebar controls have a separate owner; workspace and view state remain here.
+initDrawingLibrarySidebar({ITEMS,el,displayName,questionNumber,render,g,q,st,jump,bk,setActive:value=>{active=value}});
 // Browser-local SVG editor. Save keys are shared across all learning views.
 const panel=el('div','edit-panel'),box=el('section','edit-box'),editorTitle=el('h2','', 'Edit SVG');editorTitle.style.margin='0';editorTitle.style.fontSize='16px';
 const editorHint=el('p','view-help','Edits are saved in this browser and shared by every tab that shows this SVG.');editorHint.style.margin='0';

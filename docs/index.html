@@ -11,7 +11,7 @@
 <!--
   AI navigation map (machine-facing contract)
   Ownership: this file defines DOM structure and load order only.
-  Edit sidebar groups here; edit tab labels/behaviour in Library App v1.js;
+  Edit sidebar groups here; edit tab labels in Library App v1.js and interactions in Library Sidebar v1.js;
   edit sidebar presentation in Library Styles v1.css.
   Stable selectors: #librarySidebar #fl #questionFilters #object3dFilters
   #statusChoices #jumpSearch #jumpResults #backgroundChoices #layoutChoices.
@@ -59,7 +59,14 @@
 </nav>
 </details>
 
-  <details>
+  <details id="questionsSection">
+<summary>Questions 1–6</summary>
+<p class="sidebar-section-hint">See all artwork linked to one Study Guide question.</p>
+<nav class="sidebar-nav" id="questionFilters" aria-label="Question views">
+</nav>
+</details>
+
+<details>
 <summary>Status</summary>
 <div class="choice-list" id="statusChoices">
 <button type="button" data-value="">All status</button>
@@ -98,12 +105,7 @@
 <button class="btn" id="th">Light / Dark</button>
 </details>
 
-  <details id="questionsSection">
-<summary>Questions 1–6</summary>
-<p class="sidebar-section-hint">See all artwork linked to one Study Guide question.</p>
-<nav class="sidebar-nav" id="questionFilters" aria-label="Question views">
-</nav>
-</details>
+  
 
 <select id="st" hidden aria-label="Status">
 <option value="">All status</option>
@@ -156,7 +158,9 @@
 <script src="App/Library%20Identity%20Registry%20v1.js?v=identity-extraction-1">
 </script>
 
-<script src="App/Library%20App%20v1.js?v=identity-extraction-1">
+<script src="App/Library%20Sidebar%20v1.js?v=sidebar-owner-1"></script>
+
+<script src="App/Library%20App%20v1.js?v=sidebar-owner-1">
 </script>
 
 </body>
