@@ -11,6 +11,8 @@ The editable runtime is assembled in the exact order specified by [../../manifes
 | `state.js` | Shared navigation and camera state |
 | `object-hit.js` | Object hit testing |
 | `geometry.js` | Main Canvas camera, projection, drawing primitives and scene composition |
+| `relationship-rendering.js` | Relationship glyph path sampling and painting |
+| `focus-rendering.js` | Canvas focus outlines for keyboard selection and parent return |
 | `object-definitions.js` | Canonical object contracts and terminal and Ought detail artwork dispatch |
 | `object-geometry.js` | Shared 3D object geometry, semantic models, motion parameters and painter |
 | `object-rendering.js` | Terminal composition, motion context and fallback; artwork lives in named object files |

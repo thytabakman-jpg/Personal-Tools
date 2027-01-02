@@ -7,6 +7,8 @@ Read [README.md](README.md) and the [component map](../README.md). This file is 
 - `object-geometry.js` owns shared 3D object geometry.
 - `semantic-geometry.js` owns scene layouts and relationship-level drawing.
 - `geometry.js` owns main Canvas camera and global scene rendering.
+- `relationship-rendering.js` owns relationship glyph sampling and painting.
+- `focus-rendering.js` paints keyboard and parent-return focus; `input.js` owns keyboard interaction state.
 - Identity and ancestry are governed by [model/detail-topology.js](../model/detail-topology.js).
 - Individual object artwork belongs to its actual runtime source file; confirm dispatch before editing.
 
