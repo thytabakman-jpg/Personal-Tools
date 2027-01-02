@@ -1,10 +1,10 @@
-// Gallery UI source: catalogue and review controls live here. Rendering is
+// Gallery UI source: catalogue and review helpers are embedded at build time. Rendering is
 // mounted through component-gallery-adapter.js; build_native_gallery_preview.py
 // embeds the native transport and catalogue metadata. Geometry lives in Triangles/src/components/runtime.
 'use strict';
 // === Constants & Initial State ===
 /*__PUBLIC_TRIANGLE_RENDERER__*/
-// === Category & Record Definitions ===
+// === Ordered catalogue (owned by Triangle Gallery Catalogue.js) ===
 /*__GALLERY_CATALOGUE__*/
 const visible = new Set();
 const cards = [];
@@ -12,7 +12,7 @@ const grid = document.querySelector('#grid');
 const nav = document.querySelector('#filters');
 const query = document.querySelector('#query');
 const $=id=>document.getElementById(id);
-const statusOptions=[['none','Unmarked'],['good','Looks good'],['fix','Needs fixing'],['hide','Hidden from review']];
+/*__GALLERY_REVIEW_OPTIONS__*/
 const kindNames = {
   triangle: 'Native triangle geometry',
   gyro: 'Native gyroscope',
@@ -48,11 +48,10 @@ const defaults = () => ({
 let reviewMode=new URLSearchParams(location.search).get('review')==='1';document.body.classList.toggle('review-mode',reviewMode);$('reviewMode').setAttribute('aria-pressed',String(reviewMode));$('reviewMode').textContent=reviewMode?'Exit review':'Review tools';
 let filter=new URLSearchParams(location.search).get('category')||'All';if(!categories.includes(filter))filter='All';let playing=true,globalRate=1,selected=null,review={};
 try{review=JSON.parse(localStorage.getItem('triangle-object-gallery-review-v2')||'{}')||{}}catch(e){}
-function persist(){try{localStorage.setItem('triangle-object-gallery-review-v2',JSON.stringify(review))}catch(e){$('sourceInfo').textContent='Browser storage unavailable; export your review to preserve it.'}}
+/*__GALLERY_REVIEW_PERSISTENCE__*/
 const observer=new IntersectionObserver(es=>{for(const e of es){const r=e.target.record;if(e.isIntersecting&&!e.target.hidden)visible.add(r);else{visible.delete(r);NativeTriangleGallery.dispose(r.canvas)}}},{threshold:0});
 const makeButton=(name,fn)=>{const b=document.createElement('button');b.textContent=name;b.type='button';b.onclick=fn;return b};
-function statusSelect(value,fn){const el=document.createElement('select');for(const [v,name] of statusOptions){const option=document.createElement('option');option.value=v;option.textContent=name;el.append(option)}el.value=value;el.setAttribute('aria-label','Object review status');el.onchange=()=>fn(el.value);return el}
-function reviewStatus(r,value){r.status=value;review[r.id]={status:value,notes:r.notes};r.card.dataset.status=value;r.statusSelect.value=value;if(selected===r)$('inspectStatus').value=value;persist();update()}
+/*__GALLERY_REVIEW_CONTROLS__*/
 function syncCard(r){r.pauseButton.textContent=r.paused?'Play':'Pause';r.pauseButton.setAttribute('aria-pressed',String(!r.paused));r.statusSelect.value=r.status;r.card.dataset.status=r.status;r.noteLine.textContent=r.notes?'Review note saved':''}
 // === Cards: create controls and attach pointer and keyboard input ===
 for(const r of recs){
@@ -88,7 +87,7 @@ function update(){
 query.addEventListener('input',()=>{update();syncUrl()});$('statusFilter').onchange=update;
 $('motionToggle').onclick=()=>{playing=!playing;$('motionToggle').textContent=playing?'Pause all':'Play all';$('motionToggle').setAttribute('aria-pressed',String(playing));update()};
 $('globalSpeed').onchange=()=>globalRate=Number($('globalSpeed').value);
-$('exportReview').onclick=()=>{const payload={version:2,records:cards.filter(r=>r.status!=='none'||r.notes).map(r=>({id:r.id,name:r.name,status:r.status,notes:r.notes,source:sourceName(r)}))};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='triangle-object-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+/*__GALLERY_REVIEW_EXPORT__*/
 query.value=new URLSearchParams(location.search).get('q')||'';
 window.gallerySetFilter=(category,search,status)=>{if(categories.includes(category))filter=category;query.value=search||'';$('statusFilter').value=({ok:'good',del:'hide',fix:'fix',none:'none'})[status]||'';update();syncUrl()};update();
 const dialog=$('inspector'),inspectCanvas=$('inspectCanvas');let inspectorOpener=null;
