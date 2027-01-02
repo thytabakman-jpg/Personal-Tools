@@ -1,5 +1,6 @@
 import unittest
 from Core.source_intake import classify_target, extract_javascript_references
+from Tools.architect import static_source_relationships
 
 
 class SourceIntakeTests(unittest.TestCase):
@@ -17,6 +18,16 @@ class SourceIntakeTests(unittest.TestCase):
         self.assertEqual({r["target"] for r in result["references"]},
                          {"src/a.js", "src/b.js", "src/c.js", "src/d.js"})
         self.assertEqual(result["unresolved"], [])
+
+    def test_native_architect_uses_javascript_edges(self):
+        result = static_source_relationships({
+            'src/main.js': "import './neuron.js';",
+            'src/neuron.js': '',
+        })
+        self.assertTrue(any(row['target'] == 'src/neuron.js'
+                            for row in result['references']))
+        self.assertFalse(any(row.get('reason') == 'UNSUPPORTED_SOURCE_FORMAT'
+                             for row in result['unresolved']))
 
     def test_outside_basis_is_not_broken(self):
         result = extract_javascript_references({"src/main.js": "import './absent.js';"})
