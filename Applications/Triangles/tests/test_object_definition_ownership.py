@@ -18,6 +18,7 @@ class ObjectDefinitionOwnershipTests(unittest.TestCase):
     def setUpClass(cls):
         cls.definitions = (RUNTIME / "object-definitions.js").read_text(encoding="utf-8")
         cls.terminal = (RUNTIME / "terminal-objects.js").read_text(encoding="utf-8")
+        cls.geometry = (RUNTIME / "object-geometry.js").read_text(encoding="utf-8")
         cls.semantic = (RUNTIME / "semantic-geometry.js").read_text(encoding="utf-8")
         cls.manifest = json.loads((SRC / "manifest.json").read_text(encoding="utf-8"))["js"]
 
@@ -27,6 +28,18 @@ class ObjectDefinitionOwnershipTests(unittest.TestCase):
         for renderer in ("components/runtime/terminal-objects.js",
                          "components/runtime/semantic-geometry.js"):
             self.assertLess(self.manifest.index(owner), self.manifest.index(renderer))
+
+    def test_shared_geometry_loads_before_artwork(self):
+        owner = "components/runtime/object-definitions.js"
+        helpers = "components/runtime/object-geometry.js"
+        painter = "components/runtime/terminal-objects.js"
+        self.assertEqual(self.manifest.count(helpers), 1)
+        self.assertLess(self.manifest.index(owner), self.manifest.index(helpers))
+        self.assertLess(self.manifest.index(helpers), self.manifest.index(painter))
+        for symbol in ("TERMINAL_GEOMETRY", "spatialMix",
+                       "terminalArcDistances", "actionSpatialPoint"):
+            self.assertIn(symbol, self.geometry)
+            self.assertNotRegex(self.terminal, r"(?m)^(?:const|function)\\s+" + symbol + r"\\b")
 
     def test_one_terminal_contract_owner(self):
         for name in ("REVIEWED_TERMINAL_IDENTITIES", "TERMINAL_OBJECT_CONTRACTS"):
