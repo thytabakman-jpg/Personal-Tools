@@ -171,6 +171,22 @@ Use the [release recovery route](Documentation/Release%20and%20Verification.md#e
 
 Use the [standalone acceptance test](Documentation/Release%20and%20Verification.md#standalone-release-acceptance-test) and report source, qualification, deployment and live verification separately.
 
+## Unified 3D object ownership (migration contract)
+
+Every authored individual 3D object belongs to **one conceptual object collection**, whether or not it is clickable, a terminal leaf, a semantic stage, a miniature, or an expanded view. Clickability, depth in the graph, and historical renderer family are **not** ownership criteria. An individual object may be composed of several primitives; a scene may contain multiple individual objects.
+
+**Current implementation (not yet consolidated):** `runtime/terminal-objects.js` authors 27 reviewed terminal glyphs and its shared XYZ painter; `runtime/semantic-geometry.js` authors Is/Ought, affect, Thoughts and semantic scene geometry. These are historical implementation boundaries, not a mandate for two different 3D quality standards. `runtime/geometry.js` remains the authoritative camera/projection implementation; `model/detail-topology.js` remains graph identity and ancestry; `education/structural-panels.js` remains learner-facing diagrams and controls. Do not mistake education SVG panels for duplicate 3D artwork.
+
+**Target contract:** A canonical inventory and uniform object-definition contract must cover *all* authored individual 3D objects, not just the 27 reviewed leaves. Each definition identifies its concept, semantic invariants, world-space geometry, motion, paint/labels, and miniature/expanded behaviour where applicable. Objects may remain grouped in a small number of source modules for maintainability; one-file-per-object is not required. Shared rendering capabilities and the camera must be reused, while conceptual geometry remains distinct.
+
+**Safe migration order:**
+1. Inventory every authored individual 3D object across semantic and terminal paths; distinguish scene/stage infrastructure from object artwork and preserve identities and graph topology.
+2. Introduce one authoritative object registry/contract and parity tests that cover semantic and terminal objects, including non-clickable objects.
+3. Move object-specific artwork behind the common contract in small, independently testable batches. Keep scene composition, hit registration and education panels in their existing ownership domains until their consumers are verified.
+4. Remove superseded dispatch and duplicated painting logic **only after** source, standalone, Gallery, OBS, hit-test, reduced-motion and visual parity checks pass. Preserve native camera and publication contracts.
+
+**Acceptance:** No 3D object is excluded for being non-clickable; no second camera or Gallery-only renderer is introduced; Is/Ought and terminal artwork use the same technical 3D capabilities without being forced into identical shapes; semantic invariants, interaction, labels and release behaviour remain intact. Documentation of this target does **not** imply that the code migration or publication is complete.
+
 ## Exceptions and Boundaries
 
 ### Boundaries to preserve
