@@ -18,7 +18,7 @@ The bundle prefix/suffix files at this level are assembly boundaries. Keep them 
 
 ## Find and repair
 
-1. Identify the observable defect and its owner above. For a terminal-object visual, begin with [runtime/object-rendering.js](runtime/object-rendering.js), then [runtime/geometry.js](runtime/geometry.js), [runtime/semantic-geometry.js](runtime/semantic-geometry.js) and [model/visual-definitions.js](model/visual-definitions.js) as relevant.
+1. Identify the observable defect and its owner above. For a terminal-object visual, begin with [runtime/object-definitions.js](runtime/object-definitions.js) and the named artwork file, then [runtime/geometry.js](runtime/geometry.js), [runtime/semantic-geometry.js](runtime/semantic-geometry.js) and [model/visual-definitions.js](model/visual-definitions.js) as relevant.
 2. Follow the actual assembly sequence in [../manifest.json](../manifest.json). These files share bindings in a concatenated browser runtime; changing file order or moving code can alter behaviour.
 3. Check the existing consumer and relevant test before changing an interface. The [Gallery adapter](../component-gallery-adapter.js) consumes the shared renderer; the Study Guide is published separately.
 4. Repair existing tests when they are obsolete or misleading. Do not add duplicate tests or extra gates merely because a file changed.
