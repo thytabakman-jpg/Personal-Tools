@@ -2161,7 +2161,7 @@ body[data-presentation-display="true"] #dimensionPanel .ought-object-svg { backg
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-standalone-source" content="b59deafdc979828698a96463a2327bade9180478"/>
+<meta name="triangle-standalone-source" content="507b61d7eeff5a08ffc2d26d73f703537caa0d92"/>
 </head>
 <body><script>if(new URLSearchParams(location.search).get("obs")==="1")document.body.dataset.obsOutput="true";</script>
   <!-- Set the initial workspace before rendering; OBS retains the Triangle surface. -->
@@ -5245,6 +5245,9 @@ const defaultCamera = () => ({ yaw: 0, pitch: .91, zoom: 1, xray: true, panX:0,p
 let hit = [], edgeHit = [], hover = null, hoverRelation = null;
 let drag = null, prev = 0, W = 0, H = 0;
 
+// Motion route: input.js changes controls; animation.js advances phases;
+// geometry.js, pad.js and is-object.js consume them. The isolated Gallery
+// timeline maps its own playback time in ../../component-isolated-view.js.
 // === Affect and semantic motion state ===
 // The shared frame loop advances these phases; no independent timers live here.
 let feelingsMode="pad", padPhase=0, affectDemoPaused=false, feelingsGyroSpinAngle=0, feelingsGyroPrecessionAngle=0;
@@ -5738,6 +5741,8 @@ function resize() {
 }
 new ResizeObserver(resize).observe(C);
 resize();
+// Movement route: animation.js advances parent angles stored in state.js;
+// this function applies them before the view camera and projection.
 function cameraVector(v, camera) {
     // Same rigid rotations for every geometry, with the established camera handedness.
     let q=motionRotateVector(v,[1,0,0],parentTumbleAngle);
@@ -6713,6 +6718,10 @@ function paintOughtDetail(key,detailState){
  * Route sampling and shared semantic models use world-space coordinates;
  * no individual object artwork is defined here.
  */
+// Navigation: route sampling -> objectSpatialPainter -> motion parameters ->
+// pure semantic models. Named artwork is dispatched by object-definitions.js;
+// object-rendering.js passes these helpers and a shared clock to the painter.
+// === Shared dimensions and route sampling ===
 const TERMINAL_GEOMETRY=Object.freeze({loopSegments:24,strokeScale:.027,arrowMaxLength:.16,faceMaxOpacity:.12});
 function spatialMix(a,b,u){
  return a.map((value,axis)=>value+(b[axis]-value)*u);
@@ -6753,6 +6762,7 @@ function actionSpatialPoint(points,distances,u){
 
 
 // Shared world-space XYZ painter. Camera projection remains in geometry.js.
+// === Camera-aware shared 3D painter ===
 function objectSpatialPainter(at,r,hostCamera,paint,c){
  const pi=Math.PI,coordinates=terminalCoordinateContract(hostCamera,at,r);
  const spatial=coordinates.project;
@@ -6874,6 +6884,7 @@ function objectSpatialPainter(at,r,hostCamera,paint,c){
 }
 
 // Shared object models and motion parameters.
+// === Per-identity pacing and defence response ===
 const TERMINAL_MOTION_SCALE=Object.freeze({
  Be:1.9,Do:1.35,Reason:1.4,Actuality:2,Possibility:2,Necessity:1.9,
  Desire:1.2,Goal:1.15,Value:1.7,
@@ -6998,6 +7009,9 @@ function orientApproachModel(identity,progress=0){
  * painter, terminal dispatcher or semantic graph. Keep the same draw order.
  * Review contract: anatomy -> connected paths -> arc-length pulse -> labels.
  */
+// Motion route: terminalMotionContext in object-rendering.js supplies t and
+// cyc; this painter uses them for the axon pulse. The host camera supplies
+// whole-object rotation independently of that pulse.
 function paintNeuralObject(state){
  const {art,c,t,cyc,unit,spatialLine,spatialNode,spatialPath,lab}=state;
 
@@ -7534,12 +7548,18 @@ function paintNeutralObject(state){
 
 /* Shared object composition and terminal rendering. Individual artwork and
  * identity dispatch live in their named files and object-definitions.js. */
+// === Shared artwork helpers and route painting ===
 function terminalCompositionHelpers(art,c,r,detail){
  const {line:spatialLine,node:spatialNode,loop:spatialLoop,
   farToNear:spatialFarToNear,path:beamPath,shell}=art;
  const unit=motionUnit;
  const spatialPath=(points,opacity=.75,w=1,close=false)=>beamPath(points,opacity,w,c,close);
- const lab=(a,s,col=c)=>{if(detail>.65&&r>=42){const q=art.overlay(a);text(s,q.x,q.y,Math.min(W<500?11:14,Math.max(8,r*.14)),col,600);}};
+ const lab=(a,s,col=c)=>{
+  if(detail>.65&&r>=42){
+   const q=art.overlay(a);
+   text(s,q.x,q.y,Math.min(W<500?11:14,Math.max(8,r*.14)),col,600);
+  }
+ };
  const seek=(pts,u,col=c,size=.09,opacity=1)=>{
   spatialNode(actionSpatialPoint(pts,terminalArcDistances(pts),u),size,opacity,col);
  };
@@ -7586,6 +7606,8 @@ function terminalCompositionHelpers(art,c,r,detail){
 }
 // Shared animation clock and easing aliases for all reviewed terminal identities.
 // This is timing only; geometry and canonical identity selection stay separate.
+// Motion route: animation.js advances isGyroPhase; state.js defines the shared
+// easing functions; object-geometry.js defines per-identity motion scales.
 function terminalMotionContext(k){
  // Reduced motion freezes the shared clock; identity scenes may select a stable pose.
  const t=reduced?1.75:isGyroPhase*3*(TERMINAL_MOTION_SCALE[k]||1);
@@ -7595,6 +7617,7 @@ function terminalMotionContext(k){
 }
 
 // Build the shared paint state; canonical artwork dispatch lives in object-definitions.js.
+// === Build the shared context and dispatch the selected artwork ===
 function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  if(!REVIEWED_TERMINAL_IDENTITIES.includes(k))return false;
  const {t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v}=terminalMotionContext(k);
@@ -7606,9 +7629,17 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   terminalCompositionHelpers(art,c,r,detail);
 
  paint.save();
- const state={k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives};
+ const state={
+  k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,
+  spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,
+  beamPath,shell,arrow,box,spatialPath,lab,seek,agent,
+  actionSpatialRoutePaint,drawModalAlternatives
+ };
  try{
-  paintTerminalObject(state); }finally{paint.restore();}
+  paintTerminalObject(state);
+ }finally{
+  paint.restore();
+ }
  return true;
 }
 // The 27 canonical identities are handled above. This generic fallback
@@ -7762,6 +7793,10 @@ function renderSceneLabel(a,leaderOnly=false){
 /* ===== runtime/pad.js ===== */
 // Centred affect-dimensional renderer with attached labels and independent phase.
 // Retain the established PAD call surface; the common rigid rotation owns the maths.
+// Motion route: animation.js advances the Feelings angles and padPhase;
+// state.js owns their values and rotation maths. padFrame applies the pose;
+// drawPAD paints the scene. Gallery seek uses component-isolated-view.js.
+// === Frame rotation and projection ===
 function rotatePadVector(v,axis,angle){return motionRotateVector(v,axis,angle);}
 // Reserve settled label clearance without changing miniature portal sizes.
 function padReferenceRadius() {
@@ -7794,6 +7829,7 @@ function padFrame(camera,at=origin(),scale=1){
  };
 }
 // The native PAD and dimensional views share the same axis-value and pulse maps.
+// === Axis values and demonstration phases ===
 const affectAxisPhases={Valence:[2.5,.6],Arousal:[2.9,2.6],Dominance:[2.1,4.8]};
 // Map rating 0..100 to axis coordinate -1..1; the pulse below is independent of the rating.
 function affectAxisValue(name){return (axisValues[name]-50)/50;}
@@ -7874,6 +7910,7 @@ function affectModelBState(k,phase){
 // Independent Feelings Compass v8 artwork contract. Do not add scene controls,
 // clocks or a second camera here. The host supplies the current axis frame.
 // Source: 3d_feelings_compass_v8.html, SHA-256 6042fc6bf7d20af349d08ceee5197050bb830be0f4d51e019496a798c1578e6d.
+// === Axis artwork coordinates and drawing inputs ===
 const affectDesignColours=Object.freeze({
  Valence:['#71C2D6','#60B1A1'],Arousal:['#377C74','#55C7BA','#99EEE2'],
  Dominance:['#4B7B5D','#78C594','#AFECC3']
@@ -8367,6 +8404,7 @@ function evalArousal(y, t) {
  return drawList;
 }
 // END REPLACEABLE COMPASS ARTWORK
+// === Paint queue and scene composition ===
 function affectPaintList(list,paint=ctx){
  // Painting order is local: callers may retain the original queue for other surfaces.
  for(const item of [...list].sort((a,b)=>b.depth-a.depth)){
@@ -8438,6 +8476,10 @@ function drawPAD(camera,interactive=false,alpha=1,at=origin(),scale=1,labelAlpha
 
 /* Authored is artwork and its rendering helpers. */
 // === Is gyroscope geometry and rendering ===
+// Motion route: animation.js advances isGyroPhase and isGyroPrecession in
+// state.js; these functions turn those phases into the Is orbit and disc.
+// semantic-geometry.js selects the scene; the isolated view supplies seek time.
+// === Orbital pose and projection ===
 function isGyroRings(radius){
  const s=isGyroPhase,p=isGyroPrecession;
  // Possibility is the single outer orbit. Actuality is a filled inner disc
@@ -8469,6 +8511,7 @@ function isGyroAnchor(name,frame){
  const ring=isGyroRings(radius).find(r=>r.n===name);
  return ring?{...isGyroProject({...ring,radius:ring.radius+13},ring.labelU,centre),n:name,color:ring.color}:null;
 }
+// === Orbit and disc painting ===
 function drawIsArcLabel(label,ring,centre){
  const fs=W<500?10.5:12,chars=[...label];
  ctx.save();ctx.font=`600 ${fs}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';
@@ -8558,6 +8601,7 @@ function drawIsActualityDisc(disc,centre,detail){
  }
  // No second bead is used on Actuality; the rotating meridian curves carry the disc motion.
 }
+// === Focus geometry, hit regions and scene entry ===
 function isGyroFocusPath(ring,centre,samples){
  return {color:ring.color,points:Array.from({length:samples},(_,i)=>isGyroProject(ring,i*Math.PI*2/samples,centre))};
 }
@@ -9105,6 +9149,9 @@ function paintOughtWReasonDetail(state){
  * all of these with the same camera, scene state and hit registration.
  * Preserve concept identity, axis direction and hit-test alignment.
  */
+// Movement route: oughtRootLayout uses parentSpinAngle from the shared frame
+// loop; syncOughtNativeMotion and drawOughtNativeStage handle Ought transitions.
+// The named artwork files paint objects; this file arranges and selects them.
 // === Semantic space classification ===
 const semanticSpace = key => key === 'Feelings' || key === 'Ought' || panelSpaces.has(key);
 const semanticNames = ['Valence', 'Arousal', 'Dominance'];
@@ -9418,6 +9465,7 @@ function drawOughtNativeStage(interactive=true){
  else oughtTerminalModel(inner,at,at.r,cam);
  return true;
 }
+// === Semantic axes, points and labels ===
 function paintSemanticAxes(k,spec,frame,centre,pts,labels,localEdgeHits,{detail,interactive,exclude,axisProjection,drawAxisLines,zoomFactor,focusGeometry,axisCaptionAlpha,axisSourceLabelAlpha,excludeAxes}){
   const queue=k==='Feelings'?[]:null;
   for(const {n,v} of spec.axes){
@@ -9723,6 +9771,7 @@ function relationMotion(label,seconds){
 
 // Portal interpolation is pure; drawZoom and draw retain renderer side effects.
 // Blend matching portal vertices in destination coordinates without changing their identities.
+// === Portal interpolation and zoom transition ===
 function interpolatePortalVertices(target, portalPoints, anchor, destination, at, scale, ratio, morph) {
     const portalByName = new Map(portalPoints.map(point => [point.n, point]));
     return target.map(point => {
@@ -9808,6 +9857,7 @@ function drawZoom(a, t) {
 
 // Continuous phase, with smooth deceleration through the camera move and recovery at both ends.
 // Keep the affect demonstration clock independent of spatial rotation.
+// === Frame timing and shared motion phases ===
 function travelRotationFactor(t) {
     const motion = transition || leafTransition || oughtNativeMotion;
     if (!motion || reduced) return 1;
@@ -9846,6 +9896,7 @@ const triangleAnimationStage = $('stage');
 // No sampling, timers, logging or storage writes on the normal production path.
 const triangleFrameProfiling = new URLSearchParams(location.search).get('triangleProfile') === '1';
 const triangleFrameSamples = triangleFrameProfiling ? {count:0,phase:0,paint:0,total:0,max:0,last:0,mode:''} : null;
+// === Frame loop and optional profiling ===
 function draw(t) {
     requestAnimationFrame(draw);
     // Preserve real-time cadence down to about 15 FPS, but cap long stalls/tab resumes.
@@ -13790,6 +13841,8 @@ function drawTriangleObjectFocus(q,key,c){
 /* ===== runtime/input.js ===== */
 // === Stage controls and UI synchronization ===
 // Common toolbar and hint projection; the active representation owns no competing label.
+// Motion controls here update shared state; animation.js advances the phases
+// and geometry.js projects the result. Pointer dragging updates yaw and pitch.
 function stageMotionHint(space) {
     if (space === 'Feelings') return 'Tap an axis to dive in';
     if (!dimensionalSpaces.has(space)) return 'Tap to enter · drag to rotate · pinch or scroll to zoom';
