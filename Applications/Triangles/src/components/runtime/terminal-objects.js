@@ -56,8 +56,8 @@ function defenceMotionFrame(t,index,still=false){
  const approach=motionSmooth(cycle/.28)*(1-motionSmooth((cycle-.66)/.34));
  const response=motionSmooth((cycle-.18)/.22)*(1-motionSmooth((cycle-.70)/.30));
  const escape=motionSmooth((cycle-.27)/.13)*(1-motionSmooth((cycle-.64)/.36));
- const angle=t*.075+index*2*Math.PI/DEFENCE_RESPONSES.length-Math.PI/2;
- const radius=.58+.014*Math.sin(t*.31);
+ const angle=(still?0:t*.075)+index*2*Math.PI/DEFENCE_RESPONSES.length-Math.PI/2;
+ const radius=.58+(still?0:.014*Math.sin(t*.31));
  const origin=[radius*Math.cos(angle),radius*Math.sin(angle)];
  // Local +x points towards the diamond threat. No local cue or agent teleports.
  let x=-.073,y=0,rx=.079,ry=.082,cue=.205-.060*approach,guard=0,rigidity=0;
@@ -374,6 +374,7 @@ function terminalCompositionHelpers(art,c,r,detail){
 // Shared animation clock and easing aliases for all reviewed terminal identities.
 // This is timing only; geometry and canonical identity selection stay separate.
 function terminalMotionContext(k){
+ // Reduced motion freezes the shared clock; identity scenes may select a stable pose.
  const t=reduced?1.75:isGyroPhase*3*(TERMINAL_MOTION_SCALE[k]||1);
  const cyc=motionCycle,osc=motionWave;
  return {t,pi:Math.PI,cyc,osc,unit:motionUnit,gate:motionGate,
@@ -503,7 +504,8 @@ function paintTerminalConcepts(state){
      const u=b.map((x,j)=>x-a[j]),v=d.map((x,j)=>x-a[j]);
      const normal=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
      const len=Math.hypot(...normal)||1;
-     const lighting=Math.abs((normal[0]*.45+normal[1]*.72+normal[2]*.53)/len);
+     const light=[.45,.72,.53],lightLength=Math.hypot(...light);
+     const lighting=Math.abs((normal[0]*light[0]+normal[1]*light[1]+normal[2]*light[2])/(len*lightLength));
      spatialFace(vertices,.045+.075*lighting,.24+.34*lighting,.8);
     });
    // The centre-to-pole needle is three-dimensional and never follows a choice.
