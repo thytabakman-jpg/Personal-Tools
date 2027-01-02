@@ -395,7 +395,7 @@ nav button {
 </div>
 </dialog>
 <!-- === Footer === -->
-<footer>Source-derived gallery. Review choices stay in this browser and can be exported. Native transition playback remains pending. <span id="buildIdentity">Native Triangle renderer: 79696e1defdfb32680e67643a65b8d019741600a</span></footer>
+<footer>Source-derived gallery. Review choices stay in this browser and can be exported. Native transition playback remains pending. <span id="buildIdentity">Native Triangle renderer: 706e5db41dc5a79c3cc95d47d7553cfa226bb33d</span></footer>
 <script>
 // Gallery UI source: catalogue and review controls live here. Rendering is
 // mounted through component-gallery-adapter.js; build_native_gallery_preview.py
@@ -407,7 +407,7 @@ const terminalIdentities=["Be","Do","Reason","Actuality","Possibility","Necessit
 const galleryRelationshipLabels={"Discrepancy":true,"Unfulfilled desire":true,"Tension":true,"Affective agency":true,"Activated agency":true,"Affective activation":true,"Readjustment":true,"Automatic responding":true,"Modulation":true,"Normative agency":true,"Justification":true,"Grounding":true,"Contingency":true,"Constraint":true,"Necessary truth":true,"Goal formation":true,"Self-concordance":true,"Preference":true,"Ambivalence":true,"Negative contrast":true,"Positive contrast":true,"Mastery":true,"Influence":true,"Interpersonal agency":true,"Autonomic regulation":true,"Interoception":true,"Conscious activation":true,"Strategizing":true,"Implementation":true,"Volition":true,"Consistent practice":true,"Habit formation":true,"Triggering":true,"Opportunity recognition":true,"Competition":true,"Threat detection":true};
 const thoughtsVisual={"relationLabels":{"Discrepancy":"Normative relation","Unfulfilled desire":"Attainment","Tension":"Alignment"}};
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sourceRevision":"79696e1defdfb32680e67643a65b8d019741600a"};
+const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sourceRevision":"706e5db41dc5a79c3cc95d47d7553cfa226bb33d"};
 /* Triangle component viewer transport, independent of the production stage.
  * The renderer page uses the canonical standalone Triangles runtime in
  * Applications/Triangles/src/components/, assembled by src/manifest.json.
@@ -523,6 +523,7 @@ const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sou
 
   // === Identity mapping ===
   function nativeId(r){
+    if (!r || typeof r.kind !== 'string') throw TypeError('Gallery record kind is required');
     switch(r.kind){
       case 'triangle':return 'space:'+r.key;
       case 'gyro':return 'space:Is';
@@ -535,11 +536,13 @@ const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sou
     }
   }
   // === Mount and state forwarding (component-transport.js) ===
+  // Each host gets one transport instance; revision and identity changes remount it.
   function mount(host,record,options){
     const id=nativeId(record);
     const controller=root.TriangleComponentTransport.mount({element:host,componentId:id,
       sourceUrl:options.sourceUrl,sourceRevision:options.sourceRevision,mode:'isolated'});
     const frame=host.querySelector('iframe');
+    if (!frame) throw Error('Native component transport did not mount a frame: '+id);
     frame.loading='eager';
     frame.style.pointerEvents='none';
     frame.tabIndex=-1;
@@ -548,7 +551,8 @@ const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sou
       const error=controller.getError();
       if(error)throw Error(error);
       if(!controller.isReady())return;
-      const state={yaw:r.yaw||0,pitch:r.pitch||0,roll:r.roll||0,zoom:r.zoom||1,panX:r.panX||0,panY:r.panY||0};
+      const finite=(value,fallback)=>Number.isFinite(value)?value:fallback;
+      const state={yaw:finite(r.yaw,0),pitch:finite(r.pitch,0),roll:finite(r.roll,0),zoom:finite(r.zoom,1),panX:finite(r.panX,0),panY:finite(r.panY,0)};
       const key=JSON.stringify(state);
       if(key!==lastState){controller.setState(state);lastState=key;}
       // Use the existing gallery's shared timeline, including global speed,
@@ -560,6 +564,7 @@ const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sou
   // === Render lifecycle and disposal ===
   function render(record,time,options){
     const host=record.canvas,id=nativeId(record);
+    if (!(host instanceof HTMLElement)) throw TypeError('Gallery record requires a viewport element');
     let view=views.get(host);
     if(view&&(view.id!==id||view.sourceUrl!==options.sourceUrl||view.sourceRevision!==options.sourceRevision)){
       view.dispose();views.delete(host);view=null;
@@ -567,7 +572,12 @@ const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sou
     if(!view){view=mount(host,record,options);views.set(host,view);}
     view.render(record,time);
   }
-  function dispose(host){const view=views.get(host);if(view){view.dispose();views.delete(host);}}
+  function dispose(host){
+    const view=views.get(host);
+    if(!view)return;
+    view.dispose();
+    views.delete(host);
+  }
   root.NativeTriangleGallery=Object.freeze({nativeId,mount,render,dispose});
 })(window);
 
@@ -590,6 +600,7 @@ const galleryConceptOrder = (() => {
  return new Map(ordered.map((id,index)=>[id,index]));
 })();
 const galleryRank = name => galleryConceptOrder.get(name) ?? Number.MAX_SAFE_INTEGER;
+// Ordering changes presentation only. Each record retains its own renderer identity.
 const galleryTerminals = [...terminalIdentities].sort((a,b)=>
  galleryRank(a)-galleryRank(b) || a.localeCompare(b));
 const galleryRelationships = Object.entries(data)
@@ -635,6 +646,7 @@ function rotateKey(r,key){
  return true;
 }
 const sourceName=r=>r.kind==='glyph'?'terminal-objects.js':r.kind==='gyro'||r.kind==='tetra'?'semantic-geometry.js':r.kind==='pad'||r.kind==='axis'?'pad.js':'geometry.js';
+// Record camera state belongs to each card; no shared camera singleton.
 const defaults = () => ({
   yaw: 0, pitch: 0, roll: 0, zoom: 1, panX: 0, panY: 0,
   speed: 1, time: 0, paused: false
@@ -649,7 +661,8 @@ function statusSelect(value,fn){const el=document.createElement('select');for(co
 function reviewStatus(r,value){r.status=value;review[r.id]={status:value,notes:r.notes};r.card.dataset.status=value;r.statusSelect.value=value;if(selected===r)$('inspectStatus').value=value;persist();update()}
 function syncCard(r){r.pauseButton.textContent=r.paused?'Play':'Pause';r.pauseButton.setAttribute('aria-pressed',String(!r.paused));r.statusSelect.value=r.status;r.card.dataset.status=r.status;r.noteLine.textContent=r.notes?'Review note saved':''}
 // === Cards: create controls and attach pointer and keyboard input ===
-for(const r of recs){
+// Owns each card's DOM, camera input, controls and observer registration.
+function createGalleryCard(r){
  Object.assign(r,defaults());
  r.id=r.kind+':'+(r.edge?r.space+':'+r.edge.a+':'+r.edge.b:r.key||r.name);
  r.status=review[r.id]?.status||'none';r.notes=review[r.id]?.notes||'';
@@ -669,6 +682,7 @@ for(const r of recs){
  row.append(makeButton('Inspect',()=>openInspector(r)),r.pauseButton,makeButton('−',()=>{r.zoom=clamp(r.zoom-.15,.5,2.5);drawCard(r)}),makeButton('+',()=>{r.zoom=clamp(r.zoom+.15,.5,2.5);drawCard(r)}),r.statusSelect);
  card.append(heading,caption,canvas,row,r.noteLine);grid.append(card);cards.push(r);observer.observe(card);syncCard(r);
 }
+for(const r of recs)createGalleryCard(r);
 for(const cat of categories){const b=makeButton(cat,()=>{filter=cat;update();syncUrl()});nav.append(b)}
 function syncUrl(){const url=new URL(location.href);if(filter==='All')url.searchParams.delete('category');else url.searchParams.set('category',filter);if(query.value)url.searchParams.set('q',query.value);else url.searchParams.delete('q');history.replaceState(null,'',url)}
 $('reviewMode').onclick=()=>{reviewMode=!reviewMode;document.body.classList.toggle('review-mode',reviewMode);$('reviewMode').setAttribute('aria-pressed',String(reviewMode));$('reviewMode').textContent=reviewMode?'Exit review':'Review tools';$('statusFilter').value='';update();const url=new URL(location.href);if(reviewMode)url.searchParams.set('review','1');else url.searchParams.delete('review');history.replaceState(null,'',url)};
@@ -724,9 +738,13 @@ inspectCanvas.addEventListener('keydown',e=>{if(!selected)return;const r=selecte
 // drawInspector(): renders the selected object in the enlarged inspector.
 // tick(now): advances animation and refreshes visible previews.
 // The canonical renderer is injected by build_native_gallery_preview.py.
-function draw(r,t){NativeTriangleGallery.render(r,t,nativeOptions);}
+function draw(r,t){
+ if(!r || !r.kind || !r.canvas)throw Error('Gallery renderer requires a complete record');
+ NativeTriangleGallery.render(r,t,nativeOptions);
+}
 function drawCard(r){draw(r,r.time)}
 function drawInspector(){if(!selected||!dialog.open)return;draw({...selected,canvas:inspectCanvas},selected.time)}
+// One scheduler advances all records; each viewport retains its native identity.
 let last=0,previous=null;window.galleryStats={frames:0,errors:[]};
 function tick(now){
  if(now-last>=32){
