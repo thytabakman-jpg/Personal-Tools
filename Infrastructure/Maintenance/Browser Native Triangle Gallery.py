@@ -26,16 +26,22 @@ with sync_playwright() as p:
     page = browser.new_page(viewport={"width":1440,"height":1000})
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
-    page.goto(BASE + "Triangle%20Gallery.html", wait_until="domcontentloaded")
-    page.wait_for_function("typeof window.gallerySetFilter === 'function' && document.querySelectorAll('.card').length === 71")
-    page.wait_for_function("document.querySelectorAll('.card iframe').length >= 3")
-# Wait for the Gallery page to carry the same qualified revision as the live
-# component release, not merely for the release receipt to update first.
-page.wait_for_function("""revision => {
- const frames=[...document.querySelectorAll('.card iframe')];
- return frames.length>=3 && frames.slice(0,3).every(f =>
-   new URL(f.src).searchParams.get('revision') === revision);
-}""", arg=REVISION, timeout=60000)
+    # Pages can publish the receipt and Gallery HTML at different moments.
+    # Reload the actual page until the iframe revision matches the receipt.
+    for deployment_attempt in range(24):
+        page.goto(BASE + "Triangle%20Gallery.html?release_check=" + str(deployment_attempt), wait_until="domcontentloaded")
+        page.wait_for_function("typeof window.gallerySetFilter === 'function' && document.querySelectorAll('.card').length === 71")
+        page.wait_for_function("document.querySelectorAll('.card iframe').length >= 3")
+        matched = page.evaluate("""revision => {
+          const frames=[...document.querySelectorAll('.card iframe')];
+          return frames.length>=3 && frames.slice(0,3).every(f =>
+            new URL(f.src).searchParams.get('revision') === revision);
+        }""", REVISION)
+        if matched:
+            break
+        time.sleep(5)
+    else:
+        raise AssertionError("Published Gallery HTML is stale relative to qualified Triangle release")
     def painted(frame):
         frame.wait_for_url("**/Triangles/component.html?*", wait_until="domcontentloaded")
         assert urlsplit(frame.url).path == "/Personal-Tools/Triangles/component.html"
@@ -52,6 +58,24 @@ page.wait_for_function("""revision => {
     # The same identity in every frame is a release-blocking Gallery defect.
     identities = [parse_qs(urlsplit(frames.nth(i).get_attribute("src")).query).get("componentId", []) for i in range(3)]
     assert len({tuple(identity) for identity in identities}) == 3, f"Gallery reused one component identity: {identities}"
+    # A valid componentId is not enough: different objects must paint
+    # distinct native pixels. Compare stable, paused first-frame outputs.
+    signatures = []
+    for i in (0, 2):
+        frame = frames.nth(i).element_handle().content_frame()
+        signatures.append(frame.evaluate("""() => {
+          const c=document.querySelector('#space');
+          const pixels=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+          let h=2166136261;
+          for(let k=0;k<pixels.length;k+=4) {
+            h=Math.imul(h ^ pixels[k],16777619);
+            h=Math.imul(h ^ pixels[k+1],16777619);
+            h=Math.imul(h ^ pixels[k+2],16777619);
+            h=Math.imul(h ^ pixels[k+3],16777619);
+          }
+          return h >>> 0;
+        }"""))
+    assert len(set(signatures)) == 2, f"Psychology and Is painted identical pixels: {signatures}"
     page.evaluate("window.gallerySetFilter('Terminal Objects','Necessity','')")
     card = page.locator(".card:not([hidden])").filter(has_text="Necessity").first
     card.get_by_role("button",name="Inspect").click()
