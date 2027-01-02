@@ -49,6 +49,7 @@ const DEFENCE_RESPONSES=Object.freeze([
  ['Fight',5.8,.04],['Flight',4.9,.22],['Freeze',7.1,.41],
  ['Submission',6.7,.58],['Avoidance',6.1,.73],['Guarding',7.6,.89]
 ]);
+// === 1. Defence response choreography ===
 function defenceMotionFrame(t,index,still=false){
  const [name,period,offset]=DEFENCE_RESPONSES[index];
  const cycle=still?.50:motionCycle(t/period+offset);
@@ -94,6 +95,7 @@ function defenceMotionFrame(t,index,still=false){
 // === Pure semantic models and progress ===
 // Shared progress normalization for pure terminal semantic models.
 // Keeps model evaluation independent of Canvas, camera and frame clocks.
+// === 2. Pure semantic models (Canvas-independent) ===
 function terminalProgress(progress) {
  return Math.max(0,Math.min(1,progress));
 }
@@ -158,6 +160,7 @@ function orientApproachModel(identity,progress=0){
 // The array is intentionally separate from the painter so AI tools can audit
 // coverage without entering the Canvas drawing implementation.
 // === Reviewed terminal identity registry ===
+// === 3. Reviewed terminal identity inventory ===
 const REVIEWED_TERMINAL_IDENTITIES=Object.freeze([
   'Be', 'Do', 'Reason', 'Actuality', 'Possibility', 'Necessity',
   'Desire', 'Goal', 'Value', 'Pleasant', 'Unpleasant', 'Neutral',
@@ -187,6 +190,7 @@ function actionSpatialPoint(points,distances,u){
 // Real XYZ tube faces, shaded junctions and surfaces. Screen space is reserved
 // for text; no automatic XY relief, duplicate camera or generic shape fallback.
 // === Shared spatial painter and 3D primitives ===
+// === 4. Shared world-space XYZ painting primitives ===
 function terminalSpatialPainter(at,r,hostCamera,paint,c){
  const pi=Math.PI,coordinates=terminalCoordinateContract(hostCamera,at,r);
  const spatial=coordinates.project;
@@ -308,6 +312,7 @@ function terminalSpatialPainter(at,r,hostCamera,paint,c){
 }
 // Shared scene-composition operations. These consume the existing painter;
 // they do not own camera projection, semantic models or Canvas lifecycle.
+// === 5. Identity-specific artwork composition ===
 function terminalCompositionHelpers(art,c,r,detail){
  const {line:spatialLine,node:spatialNode,loop:spatialLoop,
   farToNear:spatialFarToNear,path:beamPath,shell}=art;
@@ -765,6 +770,7 @@ function paintTerminalActions(state){
 // Cases follow REVIEWED_TERMINAL_IDENTITIES in graph leaf order; related valence cases share one block.
 // Within each case, keep semantic intent, model/coordinates, motion, projected painting
 // and labels in that sequence as dependencies permit. Shared models stay above the dispatcher.
+// === 6. Canonical identity dispatch ===
 function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  if(!REVIEWED_TERMINAL_IDENTITIES.includes(k))return false;
  const {t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v}=terminalMotionContext(k);
@@ -785,6 +791,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
 // is only for unreviewed identities; removed legacy per-identity branches were
 // unreachable because reviewedTerminalGlyph returns first for all 27.
 // === Unreviewed-identity compatibility fallback ===
+// === 7. Compatibility fallback ===
 function terminalGlyph(k,at,r,detail=0,hostCamera=view()){
  if(reviewedTerminalGlyph(k,at,r,detail,ctx,hostCamera))return;
  const c=displayConceptColour(k),t=isGyroPhase*3,f=.5+.5*Math.sin(t);
