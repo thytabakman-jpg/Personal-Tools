@@ -1,5 +1,8 @@
-/* Public Gallery presentation only. Renderer release bytes stay immutable.
-   This file is intentionally independent of ICC-System's qualified export. */
+/* Public Gallery presentation only. The site builder copies this stylesheet;
+   Build Triangle Gallery.py attaches it to a copy of the qualified page.
+   Shared Gallery styles belong in Triangle Gallery Base.css.
+   Sections: mobile layout, embedded view, related-site navigation. */
+/* Mobile layout */
 @media (max-width: 700px) {
   header { position: static; top: auto; padding: 8px 10px; }
   header h1 { font-size: 17px; margin: 0 0 4px; }

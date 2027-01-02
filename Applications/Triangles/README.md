@@ -19,7 +19,6 @@ From a local checkout, run `python Applications/Triangles/tools/preview_terminal
 
 ## Starting Point
 
-
 ### Terminal-object assessment: find the right tools first
 
 For a request to grade, improve or repair all terminal objects, distinguish **assessment** from **implementation**. Start with the [Terminal Object Architecture and Pedagogy](Documentation/Terminal%20Object%20Audit.md) for the 27-identity inventory, five-part design contract and close conceptual contrasts. Use the [native Pedagogy specification](../../Reasoning/Documentation/Tool%20Specifications/Pedagogy%20Specification.md) and [native tool-selection route](../../Reasoning/Documentation/Operations.md#personal-tools-native-reasoning-tool-routes) for the actual assessment method and availability. Do not represent a manual review as execution of a native tool. If the user requests “RTC”, identify and verify its exact current specification before claiming an RTC grade; there is no verified `RTC Specification.md` at the standard Tool Specifications path.
@@ -35,7 +34,6 @@ Inspect each identity in [the canonical glyph registry](src/components/runtime/t
 **Publication remains a separate completion milestone.** When the request includes live publication, retain the existing qualified four-artifact release process below, and attempt the authorised execution route when available. Never hand-edit generated Pages HTML or claim that a source commit is live. An unavailable publication capability does not undo completed source improvements or create a new approval gate. Report source completion and publication status separately, without repeatedly rechecking the same known unavailable capability during each object repair.
 
 ## Ownership and Authority
-
 
 ### Folder ownership
 
@@ -106,7 +104,7 @@ The runtime is assembled in [manifest order](src/manifest.json), so functions in
 | Ought topology and navigation | [`oughtGroupSpec()`, `oughtRootLayout()`](src/components/runtime/semantic-geometry.js) | [`drawOughtNativeStage()`](src/components/runtime/semantic-geometry.js) |
 | Scene composition and interaction | [`drawCurrent()`, `drawScene()`](src/components/runtime/geometry.js) and [`semanticScene()`](src/components/runtime/semantic-geometry.js) | [animation frame orchestration](src/components/runtime/animation.js) |
 
-The two runtime files are now separate in [manifest order](src/manifest.json), with `terminal-objects.js` immediately after `geometry.js`. They share the same application bindings and camera. Any further split must preserve load order and be verified against native browser, Gallery and OBS behaviour. The table is an internal navigation map, not a new implementation layer.
+The runtime shares bindings and one camera. Preserve [manifest order](src/manifest.json) when moving code; verify the affected standalone, Gallery and OBS consumers.
 
 ### Where to edit
 
@@ -131,7 +129,6 @@ The two runtime files are now separate in [manifest order](src/manifest.json), w
 
 ## Navigation
 
-
 ### Function-level navigation: 3D terminal change
 
 Follow [native `cameraVector()`, `projectCameraVector()` and `project()`](src/components/runtime/geometry.js) → [`reviewedTerminalGlyph()`](src/components/runtime/terminal-objects.js) → [Gallery adapter camera-state forwarding](src/component-gallery-adapter.js). For meaning and object identity use the [terminal pedagogy reference](Documentation/Terminal%20Object%20Audit.md); for publication use [release preparation](tools/prepare_release.py) and the [Pages workflow](../../.github/workflows/publish-drawing-library.yml). The shared `terminalSpatialPainter()` provides camera-projected XYZ strokes, luminous nodes, shells, arrows, lightly filled faces and selective solids; `terminalCompositionHelpers()` supplies scene-level routes, labels, agents and markers; Ought peer groups and research details consume it in [semantic-geometry.js](src/components/runtime/semantic-geometry.js). This is a navigational chain, not an additional release process.
@@ -155,7 +152,6 @@ Use these examples to verify that contextual navigation reaches the existing own
 **Navigation pass criterion:** starting from the [root task router](../../README.md), [Claude guide](../../CLAUDE.md), [repository Knowledge Web](../../Reasoning/Documentation/Knowledge%20Web.md), [Library Knowledge Web](../../docs/Drawing%20Library%20Knowledge%20Web%20v1.md) or this README, the first concrete implementation route for a terminal 3D repair must lead to the production geometry functions above. If it leads to an experimental helper, historical plan or generated page as the editing authority, repair the route at its entry point. This is a documentation check, not a substitute for browser or release verification.
 
 ## Operating Instructions
-
 
 ### Start here: change → live website
 
@@ -190,13 +186,11 @@ python Applications/Triangles/tools/build.py --verify --output triangle-local-bu
 
 ## Verification and Completion
 
-
 ### Standalone release acceptance test
 
 Given a terminal-symbol or geometry repair, locate the actual editable source under [`src/`](src/), trace its renderer consumer and Gallery relationship, then run the documented focused checks. Verify the published GitHub Pages result independently after an authorised release. The ICC-System compatibility mirror is not the primary editing location, and a successful public release does not publish the combined Study Guide. A passing test records source identity, affected consumer, test evidence and actual live destination.
 
 ## Exceptions and Boundaries
-
 
 ### Boundaries to preserve
 

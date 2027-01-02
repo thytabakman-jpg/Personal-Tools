@@ -1,4 +1,6 @@
 name: Publish Drawing Library
+# Builds the complete site. A successful Triangles build triggers deployment
+# after its generated artifacts are committed, including bot commits with skip ci.
 on:
   push:
     branches: [main]
@@ -17,6 +19,7 @@ on:
         description: Publish the validated artifact (pushes to main publish automatically)
         type: boolean
         default: false
+# Manual runs validate by default; set publish to deploy their artifact.
 permissions:
   contents: read
 concurrency:

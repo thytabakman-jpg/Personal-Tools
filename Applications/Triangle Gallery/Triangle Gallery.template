@@ -119,6 +119,9 @@
 <!-- === Footer === -->
 <footer>Source-derived gallery. Review choices stay in this browser and can be exported. Native transition playback remains pending. <span id="buildIdentity">Public Triangle renderer: __SOURCE_DIGEST__</span></footer>
 <script>
+// Gallery UI source: catalogue and review controls live here. Rendering is
+// installed by Triangles/tools/build_native_gallery_preview.py; edit native
+// object geometry in Triangles/src/components/runtime, not this template.
 'use strict';
 // === Constants & Initial State ===
 let previewGyroYaw=0,previewGyroPitch=0;

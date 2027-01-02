@@ -1,4 +1,6 @@
 name: Build Triangles on source changes
+# Qualifies the shared renderer and commits its four generated Pages inputs.
+# The Drawing Library workflow deploys Pages after this workflow completes.
 on:
   push:
     branches: [main]
@@ -8,6 +10,8 @@ on:
       - 'Applications/Triangles/tests/**'
       - 'Applications/Triangle Gallery/Triangle Gallery.template'
       - 'Applications/Triangle Gallery/Triangle Gallery Base.css'
+# Public-only Gallery presentation and its site builder are handled by
+# publish-drawing-library.yml; they do not alter the qualified renderer.
       - '.github/workflows/build-triangles-on-change.yml'
   workflow_dispatch:
 permissions:

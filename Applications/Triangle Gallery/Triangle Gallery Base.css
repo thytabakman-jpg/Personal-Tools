@@ -1,4 +1,7 @@
 
+/* Shared qualified Gallery styles. Embedded by build_native_gallery_preview.py.
+   Public-site-only overrides belong in Triangle Gallery Presentation.css.
+   Sections: reset, layout, cards, controls, inspector, responsive. */
 /* === Base & Reset === */
 
 * {

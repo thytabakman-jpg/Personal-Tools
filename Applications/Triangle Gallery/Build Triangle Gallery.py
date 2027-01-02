@@ -17,7 +17,8 @@ import re
 APP = Path(__file__).resolve().parent
 ROOT = APP.parent.parent / "docs"
 
-def build():
+def read_qualified_gallery():
+    """Validate the release receipt and return the unchanged Gallery bytes."""
     root = ROOT / "Triangles"
     receipt = json.loads((root / "release.json").read_text(encoding="utf-8"))
     if receipt.get("schema") != "triangle-native-library-release-v1" or receipt.get("public_data_gate") != "passed":
@@ -50,7 +51,11 @@ def build():
     gallery = pages["gallery.html"]
     if b'"/Personal-Tools/Triangles/component.html"' not in gallery or b'tzvis-study-guide' in gallery:
         raise ValueError("Gallery must point only to its qualified public component endpoint")
-    # Qualified renderer bytes stay immutable; only the public copy loads CSS.
+    return gallery, revision
+
+
+def add_public_presentation(gallery):
+    """Decorate a copy for the public site without changing release artifacts."""
     stylesheet = APP / "Triangle Gallery Presentation.css"
     if not stylesheet.is_file() or not stylesheet.read_bytes().strip():
         raise ValueError("Missing independent Gallery presentation stylesheet")
@@ -66,7 +71,12 @@ def build():
              b'<a href="./">My Drawing Library</a>'
              b'<a href="Triangles/">Interactive Triangles</a></div>')
     gallery = gallery.replace(header, header + links, 1)
-    return gallery, revision
+    return gallery
+
+
+def build():
+    gallery, revision = read_qualified_gallery()
+    return add_public_presentation(gallery), revision
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
