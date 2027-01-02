@@ -62,6 +62,8 @@ Inspector source navigation: the [Gallery README](../Triangle%20Gallery/README.m
 
 The [Gallery application](../Triangle%20Gallery/README.md) owns its interface, geometric form categories and independent semantic role filters; it consumes the shared renderer without defining new native identities. Triangle frames, other standalone 3D compositions and standalone line/relationship objects are Gallery presentation categories, not renderer type contracts. [docs/Triangles/](../../docs/Triangles/) holds qualified generated Pages artifacts. ICC-System retains separate private Study Guide compatibility inputs and deployment. Before changing paths, trace those consumers, the build scripts, manifests and workflows; preserve their existing contracts.
 
+The [Gallery catalogue](../Triangle%20Gallery/Triangle%20Gallery%20Catalogue.js) owns the visible order and category membership. The native Gallery preview builder embeds it into the interface.
+
 Hand Gesture Control is a separate project; use its [project entry point](https://chatgpt.com/library?file_id=libfile_319727c26a908191af4f56577bb5aeb9&account_id=personal) for its current plan and OBS integration. Triangle keyboard and OBS presentation code remain in this application.
 
 ### Test maintenance: preserve signal, avoid test accumulation
