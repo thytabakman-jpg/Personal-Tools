@@ -86,7 +86,7 @@ jobs:
           python3 - <<'PY'
           import hashlib, pathlib, subprocess, sys, tempfile
           source = pathlib.Path('Applications/Triangle Gallery')
-          pinned = '18fe4ba5741497ef619258559f7142383b487010'
+          pinned = '9ba60cee68adf50800ea97732950cc68a55a718c'
           names = ('docs/Triangles/release.json', 'docs/Triangles/index.html',
                    'docs/Triangles/component.html', 'docs/Triangles/gallery.html',
                    'Applications/Triangle Gallery/Triangle Gallery.template',

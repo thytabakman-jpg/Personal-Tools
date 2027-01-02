@@ -128,7 +128,7 @@ def main():
     try:
         subprocess.run([sys.executable, str(gallery_app / "Build Triangle Gallery.py"), "--output", str(output / "Triangle Gallery.html")], check=True)
     except subprocess.CalledProcessError:
-        pinned = "18fe4ba5741497ef619258559f7142383b487010"
+        pinned = "9ba60cee68adf50800ea97732950cc68a55a718c"
         names = [
             "docs/Triangles/release.json",
             "docs/Triangles/index.html",
