@@ -2162,7 +2162,7 @@ html,body,main,.workspace,#triangleVisual,#stage{width:100%;height:100%;min-heig
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-component-source" content="dc5e130e013b52b958a168cea5d70b71aa68e375"/>
+<meta name="triangle-component-source" content="e8e9316e5403f0b139d5ad71297eda4b87755c64"/>
 </head>
 <body>
   <!-- Set the initial workspace before rendering; OBS retains the Triangle surface. -->
@@ -7013,7 +7013,7 @@ function paintNeuralObject(state){
      spatialLine(branch[j-1],branch[j],.86-j*.09,Math.max(.7,2.4-j*.46-(i>3?.2:0)));
    });
    // Stronger soma silhouette and clearly secondary nucleus aid recognition.
-   art.ellipsoid(soma,[.22,.19,.17],undefined,.96);
+   art.ellipsoid(soma,[.22,.19,.17],undefined,.48);
    spatialNode(soma,.17,.85);
    spatialNode([-.39,.02,.055],.05,.72); // nucleus, offset within soma
    const hillock=[[-.19,-.025,.012],[-.11,-.04,.035]];
@@ -7040,8 +7040,8 @@ function paintNeuralObject(state){
     // Sample each crossed polyline vertex so the sheath follows the axon
     // instead of cutting diagonally across its bends.
     const sheath=[p,...axon.filter(v=>v[0]>start&&v[0]<end),q];
-    spatialPath(sheath,.95,4.4);
-    spatialNode(p,.028,.45);spatialNode(q,.028,.45);
+    spatialPath(sheath,.68,2.7);
+    
    }
    const terminal=[
     [axon.at(-1),[.83,.08,.23],[.92,.21,.28]],
@@ -7055,8 +7055,7 @@ function paintNeuralObject(state){
    // The action potential follows the axon, never the dendrites backwards.
    const pulse=unit((phase-.24)/.65);
    if(pulse>0&&pulse<1)spatialNode(actionSpatialPoint(axon,axonDistances,pulse),.075,1,c);
-   lab([-.39,.78],'Soma · dendrites');
-   lab([.53,.78],'Myelinated axon');
+   lab([0,.78],'Dendrites · soma · axon');
 }
 
 /* Defence: authored terminal artwork. Uses the shared camera and scene state. */
@@ -7088,10 +7087,11 @@ function paintApproachObject(state){
    const q=reduced?.77:cyc(t*.16),u=smooth((q-.09)/.68),o=reduced?1:fadeCycle(q,.09,.77,.94);
    const model=orientApproachModel(k,u),a=[model.agentStart[0],0,-.30],b=[model.stimulus[0],0,.33];
    const p=[model.agentPosition[0],0,-.30+.63*.72*u];
-   shell(b,.16,.47);spatialNode(b,.09);spatialLine(a,b,.35,1.25);
-   spatialLoop(b,.23,'yz',.24);
+   spatialNode(b,.095,.85);spatialLoop(b,.13,'yz',.24);
+   spatialLine(a,b,.20,1);
    // The faded origin and stronger moving agent distinguish locomotion from orienting.
-   agent(a,.12,.14);agent(p,.21,Math.max(.75,o));arrow(p,spatialMix(p,b,.65),.92*o,1.5);
+   spatialNode(a,.06,.2);spatialNode(p,.15,Math.max(.75,o));
+   arrow(p,spatialMix(p,b,.65),.85*o,1.3);
    lab([0,.80],'Distance closes');
 }
 
@@ -7102,10 +7102,11 @@ function paintOrientingObject(state){
    const q=reduced?.62:cyc(t*.16),u=smooth(q/.62),o=reduced?1:fadeCycle(q,.12,.68,.94);
    const model=orientApproachModel(k,u),a=[model.agentStart[0],0,-.30],b=[model.stimulus[0],0,.33];
    const attention=spatialMix([model.focusStart[0],0,-.19],b,u);
-   agent(a,.18);shell(b,.16,.46);spatialNode(b,.09);
-   spatialLoop(a,.24,'yz',.22);
+   spatialNode(a,.14,.9);spatialNode(b,.095,.85);
+   spatialLoop(b,.13,'yz',.24);
    // The agent stays fixed; a prominent attention vector turns to the stimulus.
-   arrow(a,attention,.95*o,1.7);shell(attention,.17,.72*o);
+   arrow(a,attention,.85*o,1.4);
+   spatialNode(attention,.045,.75*o);
    lab([0,.80],'Attention shifts');
 }
 
@@ -7183,7 +7184,6 @@ function paintExecutionObject(state){
     if(part>0)spatialLine(points[i],spatialMix(points[i],points[i+1],part),.98*fade,2.7);
    }
    spatialFarToNear(points,p=>p).forEach(point=>{
-    spatialLoop(point,.10,'yz',.15);
     spatialNode(point,.057,.55);
    });
    spatialNode(actionSpatialPoint(points,dist,u),.12,fade);
@@ -7200,7 +7200,6 @@ function paintPlanningObject(state){
     // Dashed 3D segments indicate an anticipated route, not completed action.
     actionSpatialRoutePaint(points,.68,true);
     spatialFarToNear(points,p=>p).forEach(point=>{
-     spatialLoop(point,.105,'yz',.16);
      spatialNode(point,.065,.8);
     });
     const cursor=actionSpatialPoint(points,distances,progress);
@@ -7561,12 +7560,12 @@ function terminalCompositionHelpers(art,c,r,detail){
   spatialFarToNear(endpoints.map((endpoint,index)=>({endpoint,index})),item=>item.endpoint).forEach(({endpoint,index})=>{
    const selected=selectedMode&&index===selectedIndex;
    const opacity=selectedMode?(selected?1:.22):.70;
-   spatialLine(fork,endpoint,opacity,selected?3:selectedMode?.85:1.2);
-   spatialLoop(endpoint,selected?.15:selectedMode?.075:.105,'yz',selectedMode?opacity*.75:.52);
+   spatialLine(fork,endpoint,opacity,selected?2:selectedMode?.85:1.2);
+   if(!selectedMode)spatialLoop(endpoint,.105,'yz',.52);
    // Possibility and Choice share genuinely spatial alternatives, including
    // edge-on views; commitment is expressed by emphasis, not new geometry.
-   spatialLoop(endpoint,selected?.095:.075,'xz',opacity*.23);
-   spatialNode(endpoint,selectedMode?.05:.052,selectedMode?opacity:.92);
+   if(!selectedMode)spatialLoop(endpoint,.075,'xz',opacity*.23);
+   spatialNode(endpoint,selectedMode?(selected?.072:.045):.052,selectedMode?opacity:.92);
   });
   if(marker)spatialNode(marker,.085,.98);
  };
