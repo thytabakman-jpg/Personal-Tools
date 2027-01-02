@@ -1,3 +1,15 @@
+/* MOTION PREPARATION / OWNERSHIP (2027-01-02)
+ * Owns semantic scene classification, layout and dispatch, not the global
+ * camera, animation clock or per-object gyroscope artwork.
+ * semanticSpec/semanticProject/semanticPreviewFrame select topology and
+ * framing; semanticDraw/semanticScene/semanticRendererFor/drawAny dispatch.
+ * Ought group layout and native entry transitions remain here for now:
+ * oughtRootLayout reads parentSpinAngle; syncOughtNativeMotion and
+ * drawOughtNativeStage manage selection/transition state. Keep those
+ * responsibilities visible until a behaviour-preserving extraction exists.
+ * Check Ought entry/return, semantic hit testing, Gallery, OBS and reduced
+ * motion before moving any of these functions across file boundaries.
+ */
 /* Semantic scene classification, projection, Ought navigation and dispatch.
  * The Is gyroscope, Thoughts product, Ought peers and affect artwork live in
  * is-object.js, thoughts-product-object.js, ought-object.js and affect-object.js.

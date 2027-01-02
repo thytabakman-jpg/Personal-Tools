@@ -1,3 +1,12 @@
+/* MOTION PREPARATION / OWNERSHIP (2027-01-02)
+ * Owns Feelings/PAD frame, affect axes, artwork and hit-aligned labels.
+ * padFrame projects the state-owned pose; drawPAD paints it. Motion time and
+ * speed are owned by animation.js/state.js, not by this file.
+ * rotatePadVector delegates to motionRotateVector deliberately: preserve
+ * that shared rotation authority rather than introducing PAD-only maths.
+ * Verify axis intersections, handedness, labels, reduced motion, Gallery
+ * seek and OBS presentation before changing geometry or playback.
+ */
 /* === Feelings PAD geometry and artwork renderer === */
 /* AI navigation: PAD frame geometry, rating-to-axis mapping, model comparisons, and artwork rendering form a shared visual contract. Preserve the distinction between authored ratings and illustrative animation phases when editing calculations. */
 /* ===== runtime/pad.js ===== */

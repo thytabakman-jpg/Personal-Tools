@@ -1,3 +1,12 @@
+/* MOTION PREPARATION / OWNERSHIP (2027-01-02)
+ * Owns the Is gyroscope's orbit/disc geometry, label placement and hit shapes.
+ * isGyroRings computes a pose from isGyroPhase/isGyroPrecession, advanced
+ * elsewhere by animation.js and stored in state.js. isGyroProject uses the
+ * common motionRotateVector; semantic-geometry.js owns scene selection.
+ * Keep Possibility orbit, Actuality disc and Necessity centre distinct.
+ * Future motion consolidation must preserve local orbit/disc phases,
+ * label/hit alignment, reduced motion and isolated Gallery seek behaviour.
+ */
 /* Authored is artwork and its rendering helpers. */
 // === Is gyroscope geometry and rendering ===
 // Motion route: animation.js advances isGyroPhase and isGyroPrecession in
