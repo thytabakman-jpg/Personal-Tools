@@ -139,6 +139,26 @@ jobs:
               [[ "${differing[0]}" == "docs/Drawings/knowledge-certification-and-licensure.svg" ]] || exit 1
               [[ "${differing[1]}" == "docs/Drawings/knowledge-diagnosis-prognosis-recommendations.svg" ]] || exit 1
               [[ "${differing[2]}" == "docs/Drawings/knowledge-dsm-and-icd.svg" ]] || exit 1
+            elif [[ "$branch" == "audit/triangles-components-ownership-20270101" ]]; then
+              [[ "$actual" == "a1c03dc940f18c33365a39d460bc12e5de03beb6" && "$ahead" == 1 ]] || { echo "Changed components ownership branch"; exit 1; }
+              git fetch --no-tags --depth=1 origin "$actual"
+              git fetch --no-tags --depth=1 origin "$main"
+              [[ "$(git rev-parse "$actual:Applications/Triangles/src/components/README.md")" == "$(git rev-parse "$main:Applications/Triangles/src/components/README.md")" ]] || { echo "Components README differs from main"; exit 1; }
+            elif [[ "$branch" == "repair/triangle-object-identity-pilot-20270101" ]]; then
+              [[ "$actual" == "f4786ede0ea698584b7f5cce2ce7a308ea401121" && "$ahead" == 4 ]] || { echo "Changed identity pilot branch"; exit 1; }
+              git fetch --no-tags --depth=1 origin "$main"
+              git cat-file -e "$main:Applications/Triangles/src/components/model/object-registry.js"
+              git cat-file -e "$main:Applications/Triangles/src/components/model/detail-topology.js"
+              git cat-file -e "$main:Applications/Triangles/tests/relationship-identity.test.cjs"
+              registry=$(mktemp); topology=$(mktemp); testfile=$(mktemp)
+              git show "$main:Applications/Triangles/src/components/model/object-registry.js" > "$registry"
+              git show "$main:Applications/Triangles/src/components/model/detail-topology.js" > "$topology"
+              git show "$main:Applications/Triangles/tests/relationship-identity.test.cjs" > "$testfile"
+              grep -Fq 'function tdRelationshipIndex(spaces)' "$registry"
+              grep -Fq 'const relationshipRegistry = tdRelationshipIndex(data)' "$topology"
+              grep -Fq '../src/components/model/object-registry.js' "$testfile"
+              grep -Fq 'duplicate_triangle_relationship' "$testfile"
+              rm -f "$registry" "$topology" "$testfile"
             elif [[ "$branch" == "claude/pensive-goodall-l92off" ]]; then
               # Preserve read-only findings; current Job 1 evidence has corrected moved links.
               [[ "$actual" == "f33fe77c59a5970a0511ef7a789ccf0bb4d27041" && "$ahead" == 3 ]] || { echo "Unexpected Claude review history"; exit 1; }
@@ -182,4 +202,6 @@ jobs:
           claude/quirky-einstein-w8ueu7 1de444ac01eb8f50cca13ecf0d7b43608c3f97f2
           claude/pensive-goodall-l92off f33fe77c59a5970a0511ef7a789ccf0bb4d27041
           claude/pensive-cori-jwgu7c c6554d6bb5966cc94fcf5aa5db2df9e33f12f337
+          audit/triangles-components-ownership-20270101 a1c03dc940f18c33365a39d460bc12e5de03beb6
+          repair/triangle-object-identity-pilot-20270101 f4786ede0ea698584b7f5cce2ce7a308ea401121
           BRANCHES
