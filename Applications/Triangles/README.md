@@ -161,7 +161,7 @@ Follow the [release and verification procedure](Documentation/Release%20and%20Ve
 
 ### Execution recovery when a release stalls
 
-Use the [release recovery route](Documentation/Release%20and%20Verification.md#execution-recovery-when-a-release-stalls) to inspect the current workflow and identify the exact blocker.
+Use the [release recovery route](Documentation/Release%20and%20Verification.md#execution-recovery-when-a-release-stalls) to inspect the current workflow and identify the exact blocker. For this public application the documented default is standard free GitHub-hosted Windows; a queued self-hosted job without an eligible online runner is a runner-routing defect, not evidence of release qualification. Never change `runs-on` from a generic cost preference without checking eligibility and the actual queue.
 
 ## Verification and Completion
 
