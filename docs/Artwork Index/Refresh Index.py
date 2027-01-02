@@ -51,6 +51,7 @@ def build():
                 "## Navigation\n\n"
                 + link(f"Knowledge-prefixed concepts ({len(theory)} paths)", "Knowledge.md")
                 + link(f"Remaining drawings ({len(rest)} paths)", "Remaining.md")
+                + link("Back to artwork index", "../README.md")
                 + "\nThe numbers describe indexed paths, not approval or publication status.\n\n"
                 "## Operating Instructions\n\n"
                 "Find the candidate by filename, inspect its catalogue record and actual consuming view, then edit the canonical SVG rather than a generated mirror. Classification is filename-based, not catalogue membership. If a source is renamed or added, follow the [index refresh command](../README.md) and its existing check.\n\n"
