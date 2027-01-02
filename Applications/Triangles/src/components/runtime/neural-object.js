@@ -30,7 +30,7 @@ function paintNeuralObject(state){
      spatialLine(branch[j-1],branch[j],.86-j*.09,Math.max(.7,2.4-j*.46-(i>3?.2:0)));
    });
    // Stronger soma silhouette and clearly secondary nucleus aid recognition.
-   art.ellipsoid(soma,[.22,.19,.17],undefined,.96);
+   art.ellipsoid(soma,[.22,.19,.17],undefined,.48);
    spatialNode(soma,.17,.85);
    spatialNode([-.39,.02,.055],.05,.72); // nucleus, offset within soma
    const hillock=[[-.19,-.025,.012],[-.11,-.04,.035]];
@@ -57,8 +57,8 @@ function paintNeuralObject(state){
     // Sample each crossed polyline vertex so the sheath follows the axon
     // instead of cutting diagonally across its bends.
     const sheath=[p,...axon.filter(v=>v[0]>start&&v[0]<end),q];
-    spatialPath(sheath,.95,4.4);
-    spatialNode(p,.028,.45);spatialNode(q,.028,.45);
+    spatialPath(sheath,.68,2.7);
+    
    }
    const terminal=[
     [axon.at(-1),[.83,.08,.23],[.92,.21,.28]],
@@ -72,6 +72,5 @@ function paintNeuralObject(state){
    // The action potential follows the axon, never the dendrites backwards.
    const pulse=unit((phase-.24)/.65);
    if(pulse>0&&pulse<1)spatialNode(actionSpatialPoint(axon,axonDistances,pulse),.075,1,c);
-   lab([-.39,.78],'Soma · dendrites');
-   lab([.53,.78],'Myelinated axon');
+   lab([0,.78],'Dendrites · soma · axon');
 }
