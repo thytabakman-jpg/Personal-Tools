@@ -13,6 +13,7 @@ This directory owns the **editable public Gallery presentation source**, not the
 - [Triangle Gallery Base.css](Triangle%20Gallery%20Base.css): shared base styles and native component host sizing, embedded into each qualified native Gallery page by the native preview builder. Changes trigger Triangles qualification.
 - [Triangle Gallery Presentation.css](Triangle%20Gallery%20Presentation.css): Gallery-only presentation CSS, copied unchanged to the existing public root URL by the [site builder](../../docs/Build%20Library%20Site.py).
 - [Build Triangle Gallery.py](Build%20Triangle%20Gallery.py): validates `docs/Triangles/release.json`, the three qualified Triangle artifacts, template hash and component endpoint, then produces the existing `Triangle Gallery.html` public route.
+- [build_native_gallery_preview.py](../Triangles/tools/build_native_gallery_preview.py): assembles the shared Gallery page for local previews and the Triangles release candidate. Its exact markup and interface replacements are a shared assembly contract; update the builder when changing those inputs.
 
 **For a full terminal-object grade or pedagogical repair:** begin with the [Triangles terminal assessment route](../Triangles/README.md#terminal-object-assessment-find-the-right-tools-first), which links the verified native Pedagogy specification, 27-identity audit and shared renderer. Gallery presentation alone cannot establish the object's semantic 3D quality.
 
