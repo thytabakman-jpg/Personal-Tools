@@ -2161,7 +2161,7 @@ body[data-presentation-display="true"] #dimensionPanel .ought-object-svg { backg
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-standalone-source" content="6fbada08bfc97aeb046d74ec69b5e1ff23fdac0f"/>
+<meta name="triangle-standalone-source" content="b486248408be474063f262a01ef65f703933b68b"/>
 </head>
 <body><script>if(new URLSearchParams(location.search).get("obs")==="1")document.body.dataset.obsOutput="true";</script>
   <!-- Set the initial workspace before rendering; OBS retains the Triangle surface. -->
@@ -6599,7 +6599,14 @@ const SEMANTIC_3D_OBJECT_CONTRACTS=Object.freeze({
  Dominance:Object.freeze({intent:'perceived control dimension of affect',geometry:'authored dimensional axis',invariant:'dominance orientation is preserved'})
 });
 const OBJECT_3D_DEFINITIONS=Object.freeze({...TERMINAL_OBJECT_CONTRACTS,...SEMANTIC_3D_OBJECT_CONTRACTS});
-function object3DDefinition(identity){return Object.hasOwn(OBJECT_3D_DEFINITIONS,identity)?OBJECT_3D_DEFINITIONS[identity]:null;}
+function object3DDefinition(identity){
+ if(Object.hasOwn(OBJECT_3D_DEFINITIONS,identity))return OBJECT_3D_DEFINITIONS[identity];
+ const detail=typeof detailRecord==='function'?detailRecord(identity):null;
+ if(detail?.parent==='Ought'&&identity.startsWith('Ought:'))return Object.freeze({
+  intent:detail.name,geometry:detail.kind+' illustration',invariant:detail.formal
+ });
+ return null;
+}
 
 // Runtime inventory: graph identities and authored scene identities are both
 // included. This is an index, not a second graph or renderer. Graph ancestry,
@@ -6612,6 +6619,7 @@ function object3DInventory(){
    for(const child of record?.nodes||[])identities.add(child);
   }
  }
+ if(typeof detailRegistry!=='undefined')for(const [key,record] of detailRegistry.byId)if(record.parent==='Ought'&&key.startsWith('Ought:'))identities.add(key);
  return Object.freeze([...identities].sort());
 }
 // All authored 3D identities share one lookup entry point. A graph identity
@@ -6625,7 +6633,7 @@ function object3DRecord(identity){
   family:REVIEWED_TERMINAL_IDENTITIES.includes(identity)?'terminal':'semantic',
   reviewed:Boolean(contract),
   contract,
-  renderOwner:REVIEWED_TERMINAL_IDENTITIES.includes(identity)?(['Pleasant','Unpleasant','Neutral'].includes(identity)?'valence-object.js':identity.toLowerCase()+'-object.js'):identity==='root'?'geometry.js':identity==='Is'?'is-object.js':identity==='Thoughts'?'thoughts-product-object.js':identity==='Ought'?'ought-object.js':['Feelings','Valence','Arousal','Dominance'].includes(identity)?'affect-object.js':'semantic-geometry.js'
+  renderOwner:identity.startsWith('Ought:')?'ought-'+identity.slice(6).toLowerCase()+'-detail.js':REVIEWED_TERMINAL_IDENTITIES.includes(identity)?identity.toLowerCase()+'-object.js':identity==='root'?'geometry.js':identity==='Is'?'is-object.js':identity==='Thoughts'?'thoughts-product-object.js':identity==='Ought'?'ought-object.js':['Feelings','Valence','Arousal','Dominance'].includes(identity)?'affect-object.js':'semantic-geometry.js'
  });
 }
 
@@ -6873,7 +6881,7 @@ function paintNeuralObject(state){
 
 /* Defence: authored terminal artwork. Uses the shared camera and scene state. */
 function paintDefenceObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {art,c,r,detail,t,f,v,spatialLoop,spatial,beamPath,shell,box,agent}=state;
 
    // Six independently clocked organism–threat relations retain their
    // existing response frames, now placed on a spatial ring with a real body.
@@ -6895,7 +6903,7 @@ function paintDefenceObject(state){
 
 /* Approach: authored terminal artwork. Uses the shared camera and scene state. */
 function paintApproachObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {k,t,cyc,smooth,fadeCycle,spatialLine,spatialNode,spatialLoop,shell,arrow,lab,agent}=state;
 
    const q=reduced?.77:cyc(t*.16),u=smooth((q-.09)/.68),o=reduced?1:fadeCycle(q,.09,.77,.94);
    const model=orientApproachModel(k,u),a=[model.agentStart[0],0,-.30],b=[model.stimulus[0],0,.33];
@@ -6908,7 +6916,7 @@ function paintApproachObject(state){
 
 /* Orienting: authored terminal artwork. Uses the shared camera and scene state. */
 function paintOrientingObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {k,t,cyc,smooth,fadeCycle,spatialNode,spatialLoop,shell,arrow,lab,agent}=state;
 
    const q=reduced?.62:cyc(t*.16),u=smooth(q/.62),o=reduced?1:fadeCycle(q,.12,.68,.94);
    const model=orientApproachModel(k,u),a=[model.agentStart[0],0,-.30],b=[model.stimulus[0],0,.33];
@@ -6921,7 +6929,7 @@ function paintOrientingObject(state){
 
 /* Automaticity: authored terminal artwork. Uses the shared camera and scene state. */
 function paintAutomaticityObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {c,t,cyc,unit,spatialNode,spatialLoop,beamPath,arrow,box,lab,seek}=state;
 
    // A cue precedes a rapid learned response. Unlike Repetition, this
    // illustrates one cue-triggered episode, not three recurring actions.
@@ -6937,7 +6945,7 @@ function paintAutomaticityObject(state){
 
 /* Repetition: authored terminal artwork. Uses the shared camera and scene state. */
 function paintRepetitionObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {t,pi,cyc,unit,spatialLine,spatialNode,spatialLoop,lab}=state;
 
    // One action recurs in three successive depth-separated episodes.
    // Unlike Automaticity, no cue triggers a single response; each orbit
@@ -6965,7 +6973,7 @@ function paintRepetitionObject(state){
 
 /* Context: authored terminal artwork. Uses the shared camera and scene state. */
 function paintContextObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {f,spatialLine,spatialNode,spatialLoop,shell,arrow,lab}=state;
 
    const cue=[-.43,.02,.28],response=[.48,.02,-.25];
    // Context is the surrounding conditions that change a cue's meaning,
@@ -6981,7 +6989,7 @@ function paintContextObject(state){
 
 /* Execution: authored terminal artwork. Uses the shared camera and scene state. */
 function paintExecutionObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {t,cyc,unit,smooth,spatialLine,spatialNode,spatialLoop,spatialFarToNear,lab,actionSpatialRoutePaint}=state;
 
    const {distances:dist,spatialPoints:points}=actionRouteModel();
    const q=reduced?.78:cyc(t*.15),u=smooth(q/.78),fade=reduced?1:1-smooth((q-.82)/.18);
@@ -7003,7 +7011,7 @@ function paintExecutionObject(state){
 
 /* Planning: authored terminal artwork. Uses the shared camera and scene state. */
 function paintPlanningObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {t,cyc,unit,gate,spatialNode,spatialLoop,spatialFarToNear,lab,actionSpatialRoutePaint}=state;
 
     const {distances,spatialPoints:points}=actionRouteModel();
     const phase=reduced?.82:cyc(t*.15),progress=unit(phase/.82);
@@ -7021,7 +7029,7 @@ function paintPlanningObject(state){
 
 /* Choice: authored terminal artwork. Uses the shared camera and scene state. */
 function paintChoiceObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {t,cyc,lab,drawModalAlternatives}=state;
 
    // Same branch set; one committed option retains visible alternatives.
    drawModalAlternatives('Choice',reduced?1:cyc(t*.13));
@@ -7031,7 +7039,7 @@ function paintChoiceObject(state){
 
 /* Felt: authored terminal artwork. Uses the shared camera and scene state. */
 function paintFeltObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {f,spatialNode,spatialLoop,shell,arrow,lab}=state;
 
    // Felt intensity is one subjective experience, not another physiological path.
    const o=[0,0,0],intensity=.26+.69*f;
@@ -7051,7 +7059,7 @@ function paintFeltObject(state){
 
 /* Bodily: authored terminal artwork. Uses the shared camera and scene state. */
 function paintBodilyObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {c,t,pi,cyc,f,spatialLoop,spatial,beamPath,lab,seek}=state;
 
    // Bodily activation propagates through spatial physiological channels.
    const phase=reduced?.72:cyc(t*.22),amp=.10+.25*f;
@@ -7069,7 +7077,7 @@ function paintBodilyObject(state){
 
 /* Others: authored terminal artwork. Uses the shared camera and scene state. */
 function paintOthersObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {c,t,cyc,spatialLoop,beamPath,arrow,lab,seek,agent}=state;
 
    const a=[-.49,0,-.36],b=[.49,0,.36],q=reduced?.54:cyc(t*.17);
    agent(a,.19);agent(b,.19);
@@ -7082,7 +7090,7 @@ function paintOthersObject(state){
 
 /* Situation: authored terminal artwork. Uses the shared camera and scene state. */
 function paintSituationObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {c,v,spatialNode,spatialLoop,beamPath,arrow,box,lab,seek,agent}=state;
 
    const a=[-.63,.05,-.27],b=[.59,.05,.29],barrier=[.02,0,.02];
    // A situation is a particular obstacle and available route, unlike
@@ -7097,7 +7105,7 @@ function paintSituationObject(state){
 
 /* Self: authored terminal artwork. Uses the shared camera and scene state. */
 function paintSelfObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {c,cyc,v,spatialLine,spatialNode,spatialLoop,arrow,lab,seek,agent}=state;
 
    const o=[0,0,0],ends=[[.53,-.24,-.39],[-.50,-.28,.34],[0,.59,.24]];
    // A stable agent evaluates several possible directions; the self is
@@ -7110,10 +7118,9 @@ function paintSelfObject(state){
    lab([0,.82],'One agent · many responses');
 }
 
-/* Pleasant, Unpleasant, Neutral: authored terminal artwork. Uses the shared camera and scene state. */
-function paintValenceObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
-
+/* Shared valence axis geometry and endpoint captions. */
+function paintValenceFrame(state){
+ const {spatialLine,spatialNode,spatialLoop}=state;
    const a=[-.75,0,-.38],m=[0,0,0],b=[.75,0,.38],
     lo=valencePolarityColour('unpleasant'),hi=valencePolarityColour('pleasant'),mid=valencePolarityColour('neutral');
    spatialLine(a,m,.78,1.8,lo);spatialLine(m,b,.78,1.8,hi);
@@ -7121,25 +7128,15 @@ function paintValenceObject(state){
    // A spatial balance frame remains volumetric when the valence axis turns edge-on.
    spatialLoop(m,.16,'yz',.40,mid);
    spatialLoop(m,.16,'xz',.25,mid);
-   const p=k==='Neutral'?m:spatialMix(m,k==='Pleasant'?b:a,.71),col=k==='Neutral'?mid:k==='Pleasant'?hi:lo;
-   spatialNode(p,.15,.98,col);
-   if(k==='Neutral'){
-    // Balanced forces cancel rather than merely placing a marker at zero.
-    arrow([-.39,.25,-.16],[-.11,.25,0],.62,1.35,lo);
-    arrow([.39,-.25,.16],[.11,-.25,0],.62,1.35,hi);
-    spatialLoop(m,.29,'xz',.48,mid);
-    spatialLoop(m,.29,'yz',.35,mid);
-   }else if(k==='Pleasant'){
-    arrow(m,p,.74,1.65,hi);shell(p,.25+.04*f,.35,hi);
-   }else{
-    arrow(m,p,.74,1.65,lo);shell(p,.25+.04*f,.35,lo);
-   }
-   lab([-.49,.63],'Unpleasant',lo);lab([.49,.63],'Pleasant',hi);
+ return {a,m,b,lo,hi,mid};
+}
+function labelValenceFrame(state,{lo,hi}){
+ state.lab([-.49,.63],'Unpleasant',lo);state.lab([.49,.63],'Pleasant',hi);
 }
 
 /* Value: authored terminal artwork. Uses the shared camera and scene state. */
 function paintValueObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {c,t,cyc,unit,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatialFarToNear,lab,seek}=state;
 
    // A stable value provides an orientation in a field of possible directions.
    // A faceted 3D compass crystal, not a set of planar rings.
@@ -7183,7 +7180,7 @@ function paintValueObject(state){
 
 /* Goal: authored terminal artwork. Uses the shared camera and scene state. */
 function paintGoalObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {c,smooth,v,spatialNode,spatialLoop,beamPath,shell,lab,seek}=state;
 
    const a=[-.77,.12,-.36],b=[.44,-.04,.30],phase=reduced?.85:v,
     form=smooth(phase/.28),travel=smooth((phase-.30)/.42);
@@ -7196,7 +7193,7 @@ function paintGoalObject(state){
 
 /* Desire: authored terminal artwork. Uses the shared camera and scene state. */
 function paintDesireObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {c,v,spatialLine,spatialNode,spatialLoop,beamPath,shell,arrow,lab,seek,agent}=state;
 
    const a=[-.68,0,-.32],b=[.66,0,.32];agent(a,.17);spatialNode(b,.15);shell(b,.25,.34);
    // One strong attraction with two faint alternative impulses avoids
@@ -7212,7 +7209,7 @@ function paintDesireObject(state){
 
 /* Necessity: authored terminal artwork. Uses the shared camera and scene state. */
 function paintNecessityObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,lab}=state;
 
    // One invariant across distinct contexts, not one selected alternative.
    spatialFarToNear(necessityContextsModel(),context=>context.centre).forEach(({centre,vertices,loopRadius,loopPlane})=>{
@@ -7232,7 +7229,7 @@ function paintNecessityObject(state){
 
 /* Possibility: authored terminal artwork. Uses the shared camera and scene state. */
 function paintPossibilityObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {lab,drawModalAlternatives}=state;
 
    // Unselected branch set: accessibility without commitment.
    drawModalAlternatives('Possibility');
@@ -7242,7 +7239,7 @@ function paintPossibilityObject(state){
 
 /* Actuality: authored terminal artwork. Uses the shared camera and scene state. */
 function paintActualityObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {spatialNode,spatialLoop,lab}=state;
 
    // Actuality is one realised state, not a menu of alternatives.
    // The enclosing world-space meridians convey a bounded 3D state;
@@ -7263,7 +7260,7 @@ function paintActualityObject(state){
 
 /* Reason: authored terminal artwork. Uses the shared camera and scene state. */
 function paintReasonObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {t,cyc,unit,f,spatialNode,spatialLoop,shell,arrow,lab,seek}=state;
 
    const a=[-.67,-.39,-.42],b=[-.67,.39,.42],j=[-.08,0,0],z=[.74,0,.12],
      ca=displayConceptColour('Actuality'),cb=displayConceptColour('Possibility'),q=reduced?.86:cyc(t*.15);
@@ -7275,7 +7272,7 @@ function paintReasonObject(state){
 
 /* Do: authored terminal artwork. Uses the shared camera and scene state. */
 function paintDoObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {c,t,cyc,gate,spatialLoop,beamPath,shell,arrow,box,lab,seek,agent}=state;
 
    // Obligation is a gate between a subject and an action, not a flat arrow.
    const a=[-.73,.17,-.29],gateAt=[-.14,.03,.13],b=[.70,-.14,.38],route=[a,[-.4,.17,-.29],gateAt,b];
@@ -7287,7 +7284,7 @@ function paintDoObject(state){
 
 /* Be: authored terminal artwork. Uses the shared camera and scene state. */
 function paintBeObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {f,spatialLine,spatialNode,spatialLoop,spatialPath,lab}=state;
 
    // Current and ideal are distinct positions in one shared 3D frame.
    // The connecting distance is the discrepancy; camera rotation reveals
@@ -7306,9 +7303,44 @@ function paintBeObject(state){
    lab([-.48,.52],'Current');lab([.48,.52],'Ideal');lab([0,-.53],'Discrepancy');
 }
 
+/* Pleasant: individual valence artwork. */
+function paintPleasantObject(state){
+ const {spatialNode,arrow,shell,f}=state;
+ const frame=paintValenceFrame(state),{m,b,hi}=frame;
+ // Signed direction on the shared axis; the marker is 71% along its half.
+ const p=spatialMix(m,b,.71);
+ spatialNode(p,.15,.98,hi);
+ arrow(m,p,.74,1.65,hi);shell(p,.25+.04*f,.35,hi);
+ labelValenceFrame(state,frame);
+}
+
+/* Unpleasant: individual valence artwork. */
+function paintUnpleasantObject(state){
+ const {spatialNode,arrow,shell,f}=state;
+ const frame=paintValenceFrame(state),{m,a,lo}=frame;
+ // Signed direction on the shared axis; the marker is 71% along its half.
+ const p=spatialMix(m,a,.71);
+ spatialNode(p,.15,.98,lo);
+ arrow(m,p,.74,1.65,lo);shell(p,.25+.04*f,.35,lo);
+ labelValenceFrame(state,frame);
+}
+
+/* Neutral: individual valence artwork. */
+function paintNeutralObject(state){
+ const {spatialNode,arrow,spatialLoop}=state;
+ const frame=paintValenceFrame(state),{m,lo,hi,mid}=frame;
+ spatialNode(m,.15,.98,mid);
+ // Neutral is a centred valence marker; opposing cues are illustrative.
+ arrow([-.39,.25,-.16],[-.11,.25,0],.62,1.35,lo);
+ arrow([.39,-.25,.16],[.11,-.25,0],.62,1.35,hi);
+ spatialLoop(m,.29,'xz',.48,mid);
+ spatialLoop(m,.29,'yz',.35,mid);
+ labelValenceFrame(state,frame);
+}
+
 /* Terminal dispatch and shared scene composition.
- * Individual artwork lives in named *-object.js files; the three valence
- * identities share valence-object.js. The manifest loads artwork before this
+ * Individual artwork lives in named *-object.js files; the valence variants
+ * share an axis frame. The manifest loads artwork before this
  * dispatcher. Camera and spatial drawing remain in geometry.js and
  * object-geometry.js; Gallery and standalone reuse the same runtime.
  */
@@ -7591,7 +7623,9 @@ function paintTerminalExperience(state){
   // VALENCE | shared geometry, distinct positive/negative/neutral semantics.
   // Invariant: all three identities remain independently dispatchable.
   // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
-  case 'Pleasant': case 'Unpleasant': case 'Neutral':paintValenceObject(state);break;
+  case 'Pleasant':paintPleasantObject(state);break;
+  case 'Unpleasant':paintUnpleasantObject(state);break;
+  case 'Neutral':paintNeutralObject(state);break;
 
   // SELF | XYZ: self-reference and surrounding frame.
   // Invariant: self remains identifiable; retain unique motion, render and labels.
@@ -8528,84 +8562,6 @@ function drawPAD(camera,interactive=false,alpha=1,at=origin(),scale=1,labelAlpha
  ctx.restore();if(interactive){hit=pts;edgeHit=[];}return pts;
 }
 
-/* Ought detail artwork: syntax. Shares the native spatial painter and detail identity. */
-function paintOughtSyntaxObject(state){
- const {d,art,nodes,node,chamber,link,pulse,a,b,o,phase}=state;
- // Root-normative formula: atoms inside O vs an atom outside.
-  chamber([-.38,0,-.15],.35);node([-.48,-.10,-.25]);node([-.28,.10,.01]);node([.49,0,.27],.13,.94,'#80B7F0');
-}
-
-/* Ought detail artwork: quotient. Shares the native spatial painter and detail identity. */
-function paintOughtQuotientObject(state){
- const {d,art,nodes,node,chamber,link,pulse,a,b,o,phase}=state;
- // Distinct formulations map to the same equivalence class.
-  for(const p of [[-.61,-.27,-.35],[-.61,.27,.35]]){node(p);link(p,b);pulse(p,b);}
-  chamber(b,.29);node(b,.15);
-}
-
-/* Ought detail artwork: invariance. Shares the native spatial painter and detail identity. */
-function paintOughtInvarianceObject(state){
- const {d,art,nodes,node,chamber,link,pulse,a,b,o,phase}=state;
- // Root facts change; both copied successor profiles stay fixed.
-  for(const [i,p] of [a,b].entries()){node(p,.15,i===0?.54+.44*phase:1-.45*phase);for(const q of [[p[0],-.34,p[2]+.27],[p[0],.34,p[2]-.27]]){link(p,q);node(q,.10);}}
-  
-}
-
-/* Ought detail artwork: closure. Shares the native spatial painter and detail identity. */
-function paintOughtClosureObject(state){
- const {d,art,nodes,node,chamber,link,pulse,a,b,o,phase}=state;
- // Tautology added without changing the class of truth conditions.
-  chamber(o,.64,.28);chamber([-.22,0,-.12],.28,.57);node([-.22,0,-.12],.13);node([.34,-.21,.22],.11,.65);node([.34,.22,-.20],.11,.65);
-}
-
-/* Ought detail artwork: modal. Shares the native spatial painter and detail identity. */
-function paintOughtModalObject(state){
- const {d,art,nodes,node,chamber,link,pulse,a,b,o,phase}=state;
- // Universal accessible worlds, not agent choice/ability.
-  node(a,.14);for(const q of [[.56,-.39,-.35],[.69,0,.12],[.56,.39,.38]]){link(a,q);chamber(q,.18);node(q,.09);pulse(a,q);}
-}
-
-/* Ought detail artwork: proof. Shares the native spatial painter and detail identity. */
-function paintOughtProofObject(state){
- const {d,art,nodes,node,chamber,link,pulse,a,b,o,phase}=state;
- // Premises and normative proof target as a proof tree.
-  for(const p of [[-.55,-.35,-.30],[-.55,.35,.28]]){art.box(p,[.24,.19,.24],.32);link(p,o);}
-  art.box(o,[.27,.23,.26],.40);link(o,b);art.box(b,[.29,.26,.26],.50);nodes.push(art.project(a),art.project(o),art.project(b));
-}
-
-/* Ought detail artwork: nogap. Shares the native spatial painter and detail identity. */
-function paintOughtNogapObject(state){
- const {d,art,nodes,node,chamber,link,pulse,a,b,o,phase}=state;
- // Same reduct; incompatible reason rankings remain possible.
-  node(a,.14);for(const [i,q] of [[.48,-.29,-.32],[.48,.29,.35]].entries()){link(a,q,.48);art.box(q,[.39,.23,.30],.28);node([q[0]+.16,q[1]+(i?-.10:.10),q[2]],.09);node([q[0]-.16,q[1]-(i?-.10:.10),q[2]],.12);nodes.push(art.project(q));}
-  
-}
-
-/* Ought detail artwork: choice. Shares the native spatial painter and detail identity. */
-function paintOughtChoiceObject(state){
- const {d,art,nodes,node,chamber,link,pulse,a,b,o,phase}=state;
- // Alternative choice cells with the same guaranteed outcome.
-  node(a,.13);for(const q of [[-.05,-.37,-.32],[-.05,.37,.32]]){link(a,q);art.box(q,[.38,.33,.33],.22);node(q,.10);link(q,b);}
-  chamber(b,.22);node(b,.12);
-}
-
-/* Ought detail artwork: rankchoice. Shares the native spatial painter and detail identity. */
-function paintOughtRankchoiceObject(state){
- const {d,art,nodes,node,chamber,link,pulse,a,b,o,phase}=state;
- // Two available actions at different reason ranks.
-  node(a,.13);for(const [i,q] of [[.38,-.31,.31],[.38,.31,-.31]].entries()){link(a,q);art.box(q,[.31,i?.20:.45,.31],i?.24:.58);node(q,i?.09:.15,i?.57:1);}
-  
-}
-
-/* Ought detail artwork: threshold. Shares the native spatial painter and detail identity. */
-function paintOughtThresholdObject(state){
- const {d,art,nodes,node,chamber,link,pulse,a,b,o,phase}=state;
- // All actions meeting the baseline threshold entail target.
-  art.face([[-.70,.15,-.52],[.32,.15,-.52],[.32,.15,.52],[-.70,.15,.52]],.18,.6);
-  for(const q of [[-.56,-.31,-.36],[-.10,-.08,.35]]){node(q,.13);link(q,b);pulse(q,b);}
-  node([-.35,.43,.12],.09,.38);chamber(b,.23);node(b,.12);
-}
-
 /* Authored is artwork and its rendering helpers. */
 // === Is gyroscope geometry and rendering ===
 function isGyroRings(radius){
@@ -9062,10 +9018,216 @@ function drawOughtPeers(at,r,angle,colours,detail,tilt,camera,drawVertices=true)
  return pts;
 }
 
+/* Shared Ought detail geometry: syntax. Shares the native spatial painter and detail identity. */
+function paintOughtSyntaxObject(state){
+ const {d,art,nodes,node,chamber,link,pulse,a,b,o,phase}=state;
+ // Root-normative formula: atoms inside O vs an atom outside.
+  chamber([-.38,0,-.15],.35);node([-.48,-.10,-.25]);node([-.28,.10,.01]);node([.49,0,.27],.13,.94,'#80B7F0');
+}
+
+/* Shared Ought detail geometry: closure. Shares the native spatial painter and detail identity. */
+function paintOughtClosureObject(state){
+ const {d,art,nodes,node,chamber,link,pulse,a,b,o,phase}=state;
+ // Tautology added without changing the class of truth conditions.
+  chamber(o,.64,.28);chamber([-.22,0,-.12],.28,.57);node([-.22,0,-.12],.13);node([.34,-.21,.22],.11,.65);node([.34,.22,-.20],.11,.65);
+}
+
+/* Shared Ought detail geometry: invariance. Shares the native spatial painter and detail identity. */
+function paintOughtInvarianceObject(state){
+ const {d,art,nodes,node,chamber,link,pulse,a,b,o,phase}=state;
+ // Root facts change; both copied successor profiles stay fixed.
+  for(const [i,p] of [a,b].entries()){node(p,.15,i===0?.54+.44*phase:1-.45*phase);for(const q of [[p[0],-.34,p[2]+.27],[p[0],.34,p[2]-.27]]){link(p,q);node(q,.10);}}
+
+}
+
+/* Shared Ought detail geometry: quotient. Shares the native spatial painter and detail identity. */
+function paintOughtQuotientObject(state){
+ const {d,art,nodes,node,chamber,link,pulse,a,b,o,phase}=state;
+ // Distinct formulations map to the same equivalence class.
+  for(const p of [[-.61,-.27,-.35],[-.61,.27,.35]]){node(p);link(p,b);pulse(p,b);}
+  chamber(b,.29);node(b,.15);
+}
+
+/* Shared Ought detail geometry: modal. Shares the native spatial painter and detail identity. */
+function paintOughtModalObject(state){
+ const {d,art,nodes,node,chamber,link,pulse,a,b,o,phase}=state;
+ // Universal accessible worlds, not agent choice/ability.
+  node(a,.14);for(const q of [[.56,-.39,-.35],[.69,0,.12],[.56,.39,.38]]){link(a,q);chamber(q,.18);node(q,.09);pulse(a,q);}
+}
+
+/* Shared Ought detail geometry: nogap. Shares the native spatial painter and detail identity. */
+function paintOughtNogapObject(state){
+ const {d,art,nodes,node,chamber,link,pulse,a,b,o,phase}=state;
+ // Same reduct; incompatible reason rankings remain possible.
+  node(a,.14);for(const [i,q] of [[.48,-.29,-.32],[.48,.29,.35]].entries()){link(a,q,.48);art.box(q,[.39,.23,.30],.28);node([q[0]+.16,q[1]+(i?-.10:.10),q[2]],.09);node([q[0]-.16,q[1]-(i?-.10:.10),q[2]],.12);nodes.push(art.project(q));}
+
+}
+
+/* Shared Ought detail geometry: proof. Shares the native spatial painter and detail identity. */
+function paintOughtProofObject(state){
+ const {d,art,nodes,node,chamber,link,pulse,a,b,o,phase}=state;
+ // Premises and normative proof target as a proof tree.
+  for(const p of [[-.55,-.35,-.30],[-.55,.35,.28]]){art.box(p,[.24,.19,.24],.32);link(p,o);}
+  art.box(o,[.27,.23,.26],.40);link(o,b);art.box(b,[.29,.26,.26],.50);nodes.push(art.project(a),art.project(o),art.project(b));
+}
+
+/* Shared Ought detail geometry: choice. Shares the native spatial painter and detail identity. */
+function paintOughtChoiceObject(state){
+ const {d,art,nodes,node,chamber,link,pulse,a,b,o,phase}=state;
+ // Alternative choice cells with the same guaranteed outcome.
+  node(a,.13);for(const q of [[-.05,-.37,-.32],[-.05,.37,.32]]){link(a,q);art.box(q,[.38,.33,.33],.22);node(q,.10);link(q,b);}
+  chamber(b,.22);node(b,.12);
+}
+
+/* Shared Ought detail geometry: rankchoice. Shares the native spatial painter and detail identity. */
+function paintOughtRankchoiceObject(state){
+ const {d,art,nodes,node,chamber,link,pulse,a,b,o,phase}=state;
+ // Two available actions at different reason ranks.
+  node(a,.13);for(const [i,q] of [[.38,-.31,.31],[.38,.31,-.31]].entries()){link(a,q);art.box(q,[.31,i?.20:.45,.31],i?.24:.58);node(q,i?.09:.15,i?.57:1);}
+
+}
+
+/* Shared Ought detail geometry: threshold. Shares the native spatial painter and detail identity. */
+function paintOughtThresholdObject(state){
+ const {d,art,nodes,node,chamber,link,pulse,a,b,o,phase}=state;
+ // All actions meeting the baseline threshold entail target.
+  art.face([[-.70,.15,-.52],[.32,.15,-.52],[.32,.15,.52],[-.70,.15,.52]],.18,.6);
+  for(const q of [[-.56,-.31,-.36],[-.10,-.08,.35]]){node(q,.13);link(q,b);pulse(q,b);}
+  node([-.35,.43,.12],.09,.38);chamber(b,.23);node(b,.12);
+}
+
+/* Root-normative grammar. Native SDL syntax.
+ * All atoms lie inside O in the first formula; p is outside O in the second.
+ * Uses the shared syntax illustration; the formal claim belongs to this identity.
+ */
+function paintOughtGDetail(state){
+ paintOughtSyntaxObject(state);
+}
+
+/* Equivalence closure. Native SDL equivalence.
+ * The second formula has root atoms, but its added tautology changes no truth value.
+ * Uses the shared closure illustration; the formal claim belongs to this identity.
+ */
+function paintOughtCDetail(state){
+ paintOughtClosureObject(state);
+}
+
+/* Fresh-root invariance. Copied-successor serial SDL.
+ * Change root facts only, keeping copied successor profiles fixed. Oq remains true in this example.
+ * Uses the shared invariance illustration; the formal claim belongs to this identity.
+ */
+function paintOughtIDetail(state){
+ paintOughtInvarianceObject(state);
+}
+
+/* Quotient image. Native SDL content classes.
+ * Both formulas map to the equivalence class [Op]. The class cannot identify the original wording.
+ * Uses the shared quotient illustration; the formal claim belongs to this identity.
+ */
+function paintOughtQDetail(state){
+ paintOughtQuotientObject(state);
+}
+
+/* SDL · Ought to be. Source-defined serial SDL.
+ * Oφ holds exactly when φ holds at every accessible world of a serial Kripke model.
+ * Uses the shared modal illustration; the formal claim belongs to this identity.
+ */
+function paintOughtSdlBeDetail(state){
+ paintOughtModalObject(state);
+}
+
+/* SDL · Ought to do. Action-proposition proxy.
+ * O Act(α,a) treats action occurrence as a proposition. SDL alone does not represent agent choice or ability.
+ * Uses the shared modal illustration; the formal claim belongs to this identity.
+ */
+function paintOughtSdlDoDetail(state){
+ paintOughtModalObject(state);
+}
+
+/* SDL · Reason-sensitive. Reduct-only no-go.
+ * Identical SDL information can admit different reason expansions with different Watkins truth. No uniform reduct-only target.
+ * Uses the shared nogap illustration; the formal claim belongs to this identity.
+ */
+function paintOughtSdlReasonDetail(state){
+ paintOughtNogapObject(state);
+}
+
+/* G3sdl · Ought to be. Restricted direct-O subcase.
+ * Pure descriptive D and pure normative OA require the specified consistency, non-theoremhood and polarity conditions.
+ * Uses the shared proof illustration; the formal claim belongs to this identity.
+ */
+function paintOughtG3BeDetail(state){
+ paintOughtProofObject(state);
+}
+
+/* G3sdl · Ought to do. Action-proposition proxy.
+ * The action-labelled formula is a normative proof target, not a representation of available choices or ability.
+ * Uses the shared proof illustration; the formal claim belongs to this identity.
+ */
+function paintOughtG3DoDetail(state){
+ paintOughtProofObject(state);
+}
+
+/* G3sdl · Reason-sensitive. Reduct-only no-go.
+ * The unaugmented proof language can be identical while reason-sensitive truth differs. A reason calculus and sound translation are needed.
+ * Uses the shared nogap illustration; the formal claim belongs to this identity.
+ */
+function paintOughtG3ReasonDetail(state){
+ paintOughtNogapObject(state);
+}
+
+/* Horty–STIT · Ought to be. Agent-relative projection.
+ * Every undominated choice of agent α guarantees state A. This is not an impersonal state obligation.
+ * Uses the shared choice illustration; the formal claim belongs to this identity.
+ */
+function paintOughtStitBeDetail(state){
+ paintOughtChoiceObject(state);
+}
+
+/* Horty–STIT · Ought to do. Source-scoped native action ought.
+ * In the dominance model, every optimal choice guarantees the target action. Fixed choice/dominance structure is essential.
+ * Uses the shared choice illustration; the formal claim belongs to this identity.
+ */
+function paintOughtStitDoDetail(state){
+ paintOughtChoiceObject(state);
+}
+
+/* Horty–STIT · Reason-sensitive. Bounded ranked-choice construction.
+ * In this constructed two-choice example, every highest-reason-ranked choice guarantees A. General native STIT and Watkins equivalence are open.
+ * Uses the shared rankchoice illustration; the formal claim belongs to this identity.
+ */
+function paintOughtStitReasonDetail(state){
+ paintOughtRankchoiceObject(state);
+}
+
+/* Watkins · Ought to be. Constructed state target.
+ * Sρ(A) says every maximally ranked available action entails state A. This is a constructed state target, not published Wρ(Φ).
+ * Uses the shared rankchoice illustration; the formal claim belongs to this identity.
+ */
+function paintOughtWBeDetail(state){
+ paintOughtRankchoiceObject(state);
+}
+
+/* Watkins · Ought to do. Restricted native overlap.
+ * For available Φ, all available actions at least as well supported as Φ entail Φ, subject to well-definedness. Same native target as B-C12.
+ * Uses the shared threshold illustration; the formal claim belongs to this identity.
+ */
+function paintOughtWDoDetail(state){
+ paintOughtThresholdObject(state);
+}
+
+/* Watkins · Reason-sensitive. Source-scoped weak ought.
+ * Weak ought Φ holds when all available actions at least as well supported as Φ entail it, subject to baseline/well-definedness.
+ * Uses the shared threshold illustration; the formal claim belongs to this identity.
+ */
+function paintOughtWReasonDetail(state){
+ paintOughtThresholdObject(state);
+}
+
 /* Semantic scene classification, projection, Ought navigation and dispatch.
  * The Is gyroscope, Thoughts product, Ought peers and affect artwork live in
  * is-object.js, thoughts-product-object.js, ought-object.js and affect-object.js.
- * Ought detail artwork uses ought-*-object.js files. The manifest assembles
+ * Ought detail artwork uses ought-*-detail.js files. The manifest assembles
  * all of these with the same camera, scene state and hit registration.
  * Preserve concept identity, axis direction and hit-test alignment.
  */
@@ -9256,19 +9418,24 @@ function oughtTerminalModel(key,at,r,camera){
  const pulse=(a,b)=>node(spatialMix(a,b,phase),.065,.87);
  const a=[-.68,0,-.27],b=[.68,0,.27],o=[0,0,0];
  const detailState={d,art,nodes,node,chamber,link,pulse,a,b,o,phase};
- switch(d.kind){
- case 'syntax': paintOughtSyntaxObject(detailState);break;
- case 'quotient': paintOughtQuotientObject(detailState);break;
- case 'invariance': paintOughtInvarianceObject(detailState);break;
- case 'closure': paintOughtClosureObject(detailState);break;
- case 'modal': paintOughtModalObject(detailState);break;
- case 'proof': paintOughtProofObject(detailState);break;
- case 'nogap': paintOughtNogapObject(detailState);break;
- case 'choice': paintOughtChoiceObject(detailState);break;
- case 'rankchoice': paintOughtRankchoiceObject(detailState);break;
- case 'threshold': paintOughtThresholdObject(detailState);break;
- default: // Future authored kind: preserve identity and learning companion.
-  node(o,.18);break;
+ switch(key){
+ case 'Ought:G': paintOughtGDetail(detailState);break;
+ case 'Ought:C': paintOughtCDetail(detailState);break;
+ case 'Ought:I': paintOughtIDetail(detailState);break;
+ case 'Ought:Q': paintOughtQDetail(detailState);break;
+ case 'Ought:SDL-Be': paintOughtSdlBeDetail(detailState);break;
+ case 'Ought:SDL-Do': paintOughtSdlDoDetail(detailState);break;
+ case 'Ought:SDL-Reason': paintOughtSdlReasonDetail(detailState);break;
+ case 'Ought:G3-Be': paintOughtG3BeDetail(detailState);break;
+ case 'Ought:G3-Do': paintOughtG3DoDetail(detailState);break;
+ case 'Ought:G3-Reason': paintOughtG3ReasonDetail(detailState);break;
+ case 'Ought:STIT-Be': paintOughtStitBeDetail(detailState);break;
+ case 'Ought:STIT-Do': paintOughtStitDoDetail(detailState);break;
+ case 'Ought:STIT-Reason': paintOughtStitReasonDetail(detailState);break;
+ case 'Ought:W-Be': paintOughtWBeDetail(detailState);break;
+ case 'Ought:W-Do': paintOughtWDoDetail(detailState);break;
+ case 'Ought:W-Reason': paintOughtWReasonDetail(detailState);break;
+ default: node(o,.18);break;
  }
  if(r>=95&&d.kind==='nogap'){text('Same information',at.x-r*.49,at.y+r*.62,11,c,600);text('Different reasons',at.x+r*.45,at.y+r*.62,11,c,600);}
  return nodes.map(v=>({...v,color:c}));
