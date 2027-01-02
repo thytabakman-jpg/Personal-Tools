@@ -81,6 +81,24 @@ The zero-dependency terminal contract test covers invalid geometry, strict
 distance ordering, endpoint clamping and finite intermediate samples. This
 tests mathematical integrity, not visual or live publication quality.
 
+## Machine-readable identity comparison index
+
+`TERMINAL_OBJECT_CONTRACTS` in `terminal-objects.js` provides one immutable
+record for each of the 27 reviewed identities, with `intent`, `geometry`
+and `invariant` fields. This is a navigation and comparison index, **not**
+a second artwork registry or a rendering selector. The original identity
+dispatch, coordinates, animation, camera, colours and labels remain owned by
+the existing family cases.
+
+Every actual artwork case now carries the same review-order marker:
+**intent → parameters → XYZ geometry → motion → rendering → labels →
+invariant**. The three valence identities have three independent index
+entries but share one existing artwork case, yielding 25 case markers.
+The executable contract test checks the complete identity-to-index mapping,
+immutable records and all case markers. To add or rename a reviewed identity,
+update the existing identity registry, its artwork case and this index
+together.
+
 ## Uniform code outline for all 27 reviewed objects
 
 The source of truth remains `terminal-objects.js`. Each reviewed case now carries
