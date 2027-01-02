@@ -43,7 +43,20 @@ def build():
         if category == "Other":
             theory = [p for p in files if p.name.lower().startswith("knowledge-")]
             rest = [p for p in files if p not in theory]
-            out["Other/README.md"] = "# Other artwork\n\n[Back to artwork index](../README.md)\n\n" + link(f"Knowledge-prefixed concepts ({len(theory)})", "Knowledge.md") + link(f"Remaining drawings ({len(rest)})", "Remaining.md") + "\nClassification uses filenames, not catalogue membership. Check the catalogue before editing.\n"
+            out["Other/README.md"] = (
+                "# Other artwork\n\n"
+                "**For agents entering through this document:** Use this index to locate candidate canonical drawings by filename group. It is not a catalogue of published or completed teaching cards.\n\n"
+                "## Ownership and Authority\n\n"
+                "The linked indexes identify source drawings under [canonical Drawings](../../Drawings/README.md). The [Drawing Library task router](../../README.md) owns editing and publication guidance; the [artwork index](../README.md) owns category navigation.\n\n"
+                "## Navigation\n\n"
+                + link(f"Knowledge-prefixed concepts ({len(theory)} paths)", "Knowledge.md")
+                + link(f"Remaining drawings ({len(rest)} paths)", "Remaining.md")
+                + "\nThe numbers describe indexed paths, not approval or publication status.\n\n"
+                "## Operating Instructions\n\n"
+                "Find the candidate by filename, inspect its catalogue record and actual consuming view, then edit the canonical SVG rather than a generated mirror. Classification is filename-based, not catalogue membership. If a source is renamed or added, follow the [index refresh command](../README.md) and its existing check.\n\n"
+                "## Verification and Completion\n\n"
+                "Confirm the intended catalogue identity, source path and consumer before reporting a drawing updated. A valid index link does not establish that the artwork is live.\n"
+            )
             out["Other/Knowledge.md"] = page("Knowledge-prefixed concepts", "README.md", theory, "../../Drawings/")
             out["Other/Remaining.md"] = page("Remaining drawings", "README.md", rest, "../../Drawings/")
         else:
@@ -77,7 +90,7 @@ def build():
     out["Feedback/README.md"] = menu
     # These seven entry pages carry curated navigation. Generate it so that
     # refreshing filename indexes preserves the current documentation.
-    for path in ("README.md", "Feedback/README.md", "Other/README.md",
+    for path in ("README.md", "Feedback/README.md",
                  "Combined People/README.md", "Etymology/README.md"):
         title, body = out[path].split("\n\n", 1)
         out[path] = title + "\n\n**For agents entering through this document:**\n\n## Navigation\n\n" + body
