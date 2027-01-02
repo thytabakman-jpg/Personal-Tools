@@ -70,6 +70,19 @@ class ObjectDefinitionOwnershipTests(unittest.TestCase):
         self.assertIn("OBJECT_3D_DEFINITIONS", self.definitions)
         self.assertIn("function object3DDefinition(identity)", self.definitions)
 
+    def test_inventory_includes_graph_identities_and_marks_gaps(self):
+        self.assertIn("function object3DInventory()", self.definitions)
+        self.assertIn("Object.entries(data)", self.definitions)
+        self.assertIn("function object3DRecord(identity)", self.definitions)
+        self.assertIn("reviewed:Boolean(contract)", self.definitions)
+        self.assertIn("renderOwner:", self.definitions)
+
+    def test_shared_xyz_painter_has_single_owner(self):
+        self.assertIn("function objectSpatialPainter(", self.geometry)
+        self.assertNotIn("function terminalSpatialPainter(", self.terminal)
+        self.assertNotIn("function objectSpatialPainter(", self.terminal)
+        self.assertIn("objectSpatialPainter(", self.terminal)
+
     def test_visual_dispatch_unchanged_during_contract_migration(self):
         self.assertIn("function reviewedTerminalGlyph(", self.terminal)
         self.assertIn("objectSpatialPainter(", self.terminal)
