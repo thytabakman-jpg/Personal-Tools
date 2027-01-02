@@ -288,6 +288,16 @@ function render(){
   viewHelp.textContent=label+' · '+shown+' visible SVG'+(shown===1?'':'s')+'. '+hint+(active==='feedback'?' · Source version: Feedback clean v4':'');
   let empty=g.querySelector('.empty-state');if(!shown){if(!empty){empty=el('div','empty-state');empty.className='empty-state';g.append(empty)}empty.textContent='No drawings match this view and your current filters. Try clearing the search or choosing All status.'}else if(empty)empty.remove();
 }
+// Retain mobile swipe source contract and sidebar visibility in the application.
+const sidebar=document.getElementById('librarySidebar');
+function setSidebarOpen(open){sidebar.hidden=!open;const toggle=document.getElementById('sidebarToggle');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'◀ Hide sidebar':'▶ Show sidebar'}
+window.setDrawingSidebarOpen=setSidebarOpen;
+// A mostly horizontal left swipe closes the mobile sidebar; vertical swipes scroll it.
+let sidebarTouch=null;
+sidebar.addEventListener('touchstart',event=>{if(!window.matchMedia('(max-width: 700px)').matches||event.touches.length!==1||event.target.closest('input, textarea, select')){sidebarTouch=null;return}const touch=event.touches[0];sidebarTouch={x:touch.clientX,y:touch.clientY,id:touch.identifier}},{passive:true});
+sidebar.addEventListener('touchend',event=>{if(!sidebarTouch)return;const touch=[...event.changedTouches].find(point=>point.identifier===sidebarTouch.id);if(touch){const dx=touch.clientX-sidebarTouch.x,dy=touch.clientY-sidebarTouch.y;if(dx<=-60&&Math.abs(dx)>Math.abs(dy)*1.4)setSidebarOpen(false)}sidebarTouch=null},{passive:true});
+sidebar.addEventListener('touchcancel',()=>{sidebarTouch=null},{passive:true});
+
 // Sidebar controls have a separate owner; workspace and view state remain here.
 initDrawingLibrarySidebar({ITEMS,el,displayName,questionNumber,render,g,q,st,jump,bk,setActive:value=>{active=value}});
 // Browser-local SVG editor. Save keys are shared across all learning views.
