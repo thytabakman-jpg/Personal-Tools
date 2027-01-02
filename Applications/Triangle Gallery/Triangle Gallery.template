@@ -63,6 +63,7 @@
 <div class="toolbar wide inspector-primary-actions">
 <button id="prevObject">Previous</button>
 <button id="nextObject">Next</button>
+<button id="inspectPause">Pause</button>
 <button id="resetView">Reset view</button>
 </div>
 <p class="inspector-gesture-hint">Drag to rotate · Scroll or pinch to zoom</p>

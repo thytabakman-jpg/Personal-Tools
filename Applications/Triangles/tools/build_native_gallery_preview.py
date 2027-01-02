@@ -22,7 +22,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from release_source import S, source_revision
 
-TEMPLATE_BLOB = "eea91453a12fc1045e7a8f38b0ae3a491969bffb"
+TEMPLATE_BLOB = "7fbf19ecbe48139002457f4c2efbfbfbc56fdb29"
 
 
 def replace_once(text, old, new):
