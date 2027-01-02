@@ -2161,7 +2161,7 @@ body[data-presentation-display="true"] #dimensionPanel .ought-object-svg { backg
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-standalone-source" content="4dc30bb6daa7167b05550d895ce0a4ea45a12d7d"/>
+<meta name="triangle-standalone-source" content="1002499c578d378de745e91578877976b15416f5"/>
 </head>
 <body><script>if(new URLSearchParams(location.search).get("obs")==="1")document.body.dataset.obsOutput="true";</script>
   <!-- Set the initial workspace before rendering; OBS retains the Triangle surface. -->
@@ -5663,6 +5663,15 @@ function renderDetailCompanion(d,viewName){
     if(anchor!=='Ought'&&!isNativeOughtDetail(d)){appendDetailPicker(card,d.key);appendDetailPicker(card,d.parent,d.key,'Choose a sibling object');}view.append(card);
 }
 
+/* MOTION PREPARATION / OWNERSHIP (2027-01-02)
+ * Canonical reference: the original Thoughts / Feelings / Behaviours triangle.
+ * Owns cameraVector -> projectCameraVector -> project, viewport framing,
+ * scene assembly and drawing; does not advance animation time or select
+ * object-specific angular velocities. Parent rotations arrive from state.js
+ * via animation.js. Do not add another projector to individual objects.
+ * Before any future consolidation, compare projected vertices, pan/zoom,
+ * portal entry/return, Gallery, OBS and reduced-motion output.
+ */
 /* AI navigation: production renderer ownership map
  * 1. Canvas sizing, native camera, perspective and terminal coordinate contract.
  * 2. Shared hull, alpha occupancy and drawing primitives.
@@ -7822,6 +7831,15 @@ function renderSceneLabel(a,leaderOnly=false){
 
 
 
+/* MOTION PREPARATION / OWNERSHIP (2027-01-02)
+ * Owns Feelings/PAD frame, affect axes, artwork and hit-aligned labels.
+ * padFrame projects the state-owned pose; drawPAD paints it. Motion time and
+ * speed are owned by animation.js/state.js, not by this file.
+ * rotatePadVector delegates to motionRotateVector deliberately: preserve
+ * that shared rotation authority rather than introducing PAD-only maths.
+ * Verify axis intersections, handedness, labels, reduced motion, Gallery
+ * seek and OBS presentation before changing geometry or playback.
+ */
 /* === Feelings PAD geometry and artwork renderer === */
 /* AI navigation: PAD frame geometry, rating-to-axis mapping, model comparisons, and artwork rendering form a shared visual contract. Preserve the distinction between authored ratings and illustrative animation phases when editing calculations. */
 /* ===== runtime/pad.js ===== */
@@ -8508,6 +8526,15 @@ function drawPAD(camera,interactive=false,alpha=1,at=origin(),scale=1,labelAlpha
  ctx.restore();if(interactive){hit=pts;edgeHit=[];}return pts;
 }
 
+/* MOTION PREPARATION / OWNERSHIP (2027-01-02)
+ * Owns the Is gyroscope's orbit/disc geometry, label placement and hit shapes.
+ * isGyroRings computes a pose from isGyroPhase/isGyroPrecession, advanced
+ * elsewhere by animation.js and stored in state.js. isGyroProject uses the
+ * common motionRotateVector; semantic-geometry.js owns scene selection.
+ * Keep Possibility orbit, Actuality disc and Necessity centre distinct.
+ * Future motion consolidation must preserve local orbit/disc phases,
+ * label/hit alignment, reduced motion and isolated Gallery seek behaviour.
+ */
 /* Authored is artwork and its rendering helpers. */
 // === Is gyroscope geometry and rendering ===
 // Motion route: animation.js advances isGyroPhase and isGyroPrecession in
@@ -9176,6 +9203,18 @@ function paintOughtWReasonDetail(state){
  paintOughtThresholdObject(state);
 }
 
+/* MOTION PREPARATION / OWNERSHIP (2027-01-02)
+ * Owns semantic scene classification, layout and dispatch, not the global
+ * camera, animation clock or per-object gyroscope artwork.
+ * semanticSpec/semanticProject/semanticPreviewFrame select topology and
+ * framing; semanticDraw/semanticScene/semanticRendererFor/drawAny dispatch.
+ * Ought group layout and native entry transitions remain here for now:
+ * oughtRootLayout reads parentSpinAngle; syncOughtNativeMotion and
+ * drawOughtNativeStage manage selection/transition state. Keep those
+ * responsibilities visible until a behaviour-preserving extraction exists.
+ * Check Ought entry/return, semantic hit testing, Gallery, OBS and reduced
+ * motion before moving any of these functions across file boundaries.
+ */
 /* Semantic scene classification, projection, Ought navigation and dispatch.
  * The Is gyroscope, Thoughts product, Ought peers and affect artwork live in
  * is-object.js, thoughts-product-object.js, ought-object.js and affect-object.js.
