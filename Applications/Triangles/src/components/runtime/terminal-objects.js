@@ -327,6 +327,42 @@ function terminalSpatialPainter(at,r,hostCamera,paint,c){
 }
 // Shared scene-composition operations. These consume the existing painter;
 // they do not own camera projection, semantic models or Canvas lifecycle.
+// === Reviewed identity contract index (code navigation, not artwork data) ===
+// Every identity is owned by exactly one family painter below. The index is
+// intentionally descriptive: geometry and visuals remain in their own cases.
+// Each case has the same ordered review vocabulary: intent, parameters,
+// XYZ geometry, motion, rendering, labels, invariant.
+const TERMINAL_OBJECT_CONTRACTS=Object.freeze({
+ 'Be':Object.freeze({intent:"current state versus ideal state",geometry:"two depth-separated state anchors",invariant:"discrepancy connection"}),
+ 'Do':Object.freeze({intent:"obligation versus performed action",geometry:"subject, gate, directed route",invariant:"gate between subject and action"}),
+ 'Reason':Object.freeze({intent:"reasoning versus obligation",geometry:"premises, junction and outcome",invariant:"distinct supporting links"}),
+ 'Actuality':Object.freeze({intent:"realised state versus possibility",geometry:"one volumetric realised marker",invariant:"single actual state"}),
+ 'Possibility':Object.freeze({intent:"accessible alternatives without commitment",geometry:"shared fork and three depth-separated endpoints",invariant:"no selected branch"}),
+ 'Necessity':Object.freeze({intent:"invariant across accessible contexts",geometry:"three contexts and repeated local invariant",invariant:"same invariant in every context"}),
+ 'Desire':Object.freeze({intent:"attraction without commitment",geometry:"agent, attractive target and field",invariant:"uncommitted attraction"}),
+ 'Goal':Object.freeze({intent:"directed target versus desire",geometry:"agent, target and directed route",invariant:"identifiable target"}),
+ 'Value':Object.freeze({intent:"stable evaluative orientation",geometry:"faceted depth-bearing crystal and compass",invariant:"finite face normals"}),
+ 'Pleasant':Object.freeze({intent:"positive valence",geometry:"shared valence axis and positive direction",invariant:"positive identity remains distinct"}),
+ 'Unpleasant':Object.freeze({intent:"negative valence",geometry:"shared valence axis and negative direction",invariant:"negative identity remains distinct"}),
+ 'Neutral':Object.freeze({intent:"neutral valence",geometry:"shared valence axis and neutral position",invariant:"neutral identity remains distinct"}),
+ 'Self':Object.freeze({intent:"self-reference versus surroundings",geometry:"focal centre and peripheral anchors",invariant:"focal self identifiable"}),
+ 'Situation':Object.freeze({intent:"environment versus agent",geometry:"agent, environment and barrier",invariant:"distinct environmental structure"}),
+ 'Others':Object.freeze({intent:"other agents versus self",geometry:"multiple separated agents",invariant:"plural agents remain distinct"}),
+ 'Neural':Object.freeze({intent:"neural signalling versus felt or bodily experience",geometry:"dendrites, soma, axon, myelin and terminals",invariant:"connected neuron and distance-based pulse"}),
+ 'Bodily':Object.freeze({intent:"physiological activation",geometry:"body envelope and internal channels",invariant:"channels remain within body"}),
+ 'Felt':Object.freeze({intent:"subjective feeling versus physiological process",geometry:"spatial intensity-wave field",invariant:"subjective experience distinct"}),
+ 'Choice':Object.freeze({intent:"commitment versus possibility",geometry:"same fork and endpoints as Possibility",invariant:"one branch selected"}),
+ 'Planning':Object.freeze({intent:"anticipated action route",geometry:"ordered depth-bearing route waypoints",invariant:"shared XYZ route model"}),
+ 'Execution':Object.freeze({intent:"enacted action versus planning",geometry:"shared route and moving agent",invariant:"continuous XYZ traversal"}),
+ 'Context':Object.freeze({intent:"contextual influence versus focal response",geometry:"cue, response and nested enclosure",invariant:"focal object remains present"}),
+ 'Repetition':Object.freeze({intent:"recurrent episodes",geometry:"depth-separated repeated actions",invariant:"distinct episodes"}),
+ 'Automaticity':Object.freeze({intent:"cue-driven learned response",geometry:"cue and response route",invariant:"cue remains identifiable"}),
+ 'Orienting':Object.freeze({intent:"attention shift versus approach",geometry:"fixed agent, focus and stimulus",invariant:"agent does not relocate"}),
+ 'Approach':Object.freeze({intent:"movement toward stimulus",geometry:"agent and stimulus with travel route",invariant:"agent moves toward target"}),
+ 'Defence':Object.freeze({intent:"distinct responses to threat",geometry:"six organism-threat relations",invariant:"six distinct stable responses"}),
+});
+// A contract describes an object; it does not select a renderer or override
+// any case's parameters, coordinates, animation, labels or colours.
 // === 5. Identity-specific artwork composition ===
 function terminalCompositionHelpers(art,c,r,detail){
  const {line:spatialLine,node:spatialNode,loop:spatialLoop,
@@ -404,6 +440,33 @@ function paintTerminalConcepts(state){
 
   // BE | XYZ: two state anchors and discrepancy.
   // Invariant: separation survives camera rotation; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
   case 'Be':{
    // Current and ideal are distinct positions in one shared 3D frame.
    // The connecting distance is the discrepancy; camera rotation reveals
