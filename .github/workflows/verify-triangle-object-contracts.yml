@@ -1,0 +1,24 @@
+name: Verify Triangle object contracts
+on:
+  pull_request:
+    paths:
+      - 'Applications/Triangles/**'
+      - '.github/workflows/verify-triangle-object-contracts.yml'
+  push:
+    branches:
+      - main
+      - 'architecture/unified-3d-object-contracts-20270102'
+    paths:
+      - 'Applications/Triangles/**'
+      - '.github/workflows/verify-triangle-object-contracts.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  object-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify object ownership and contract coverage
+        run: python3 -m unittest discover -s Applications/Triangles/tests -p 'test_object_definition_ownership.py' -v
