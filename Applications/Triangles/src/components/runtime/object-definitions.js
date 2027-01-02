@@ -50,7 +50,13 @@ const SEMANTIC_3D_OBJECT_CONTRACTS=Object.freeze({
  Feelings:Object.freeze({intent:'affective dimensional space',geometry:'valence, arousal and dominance axes and lenses',invariant:'axis direction retains meaning under camera motion'}),
  Thoughts:Object.freeze({intent:'thought-related semantic product space',geometry:'authored spatial tiles and relationships',invariant:'thought categories remain distinguishable'}),
  Intentional:Object.freeze({intent:'intentional action relationships',geometry:'Choice, Planning and Execution positions and edges',invariant:'each action identity remains distinct'}),
- Reactive:Object.freeze({intent:'reactive response relationships',geometry:'orienting and response spatial relationships',invariant:'reactive concepts retain their identity'})
+ Reactive:Object.freeze({intent:'reactive response relationships',geometry:'orienting and response spatial relationships',invariant:'reactive concepts retain their identity'}),
+ Want:Object.freeze({intent:'desire and goal-related relationships',geometry:'semantic point-and-edge layout from graph topology',invariant:'graph-authored children remain distinguishable'}),
+ Behaviours:Object.freeze({intent:'behavioural modes',geometry:'semantic point-and-edge layout from graph topology',invariant:'intentional, habitual and reactive remain distinct'}),
+ Habitual:Object.freeze({intent:'habitual action relationships',geometry:'semantic point-and-edge layout from graph topology',invariant:'graph-authored habitual children remain distinguishable'}),
+ Valence:Object.freeze({intent:'positive-to-negative affect dimension',geometry:'authored dimensional axis',invariant:'valence orientation is preserved'}),
+ Arousal:Object.freeze({intent:'activation dimension of affect',geometry:'authored dimensional axis',invariant:'arousal orientation is preserved'}),
+ Dominance:Object.freeze({intent:'perceived control dimension of affect',geometry:'authored dimensional axis',invariant:'dominance orientation is preserved'})
 });
 const OBJECT_3D_DEFINITIONS=Object.freeze({...TERMINAL_OBJECT_CONTRACTS,...SEMANTIC_3D_OBJECT_CONTRACTS});
 function object3DDefinition(identity){return Object.hasOwn(OBJECT_3D_DEFINITIONS,identity)?OBJECT_3D_DEFINITIONS[identity]:null;}
