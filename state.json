@@ -70,7 +70,7 @@
         "Reasoning/ICC/ICC Specification.md": "f7a4c6b1b498f0d64292b3511b8a1e18a1f30e2c",
         "Reasoning/ICC/icc.py": "a3e63a20ae5cbfd3184a5075d3d4ce78c189606b",
         "Reasoning/Tools/AGENTS.md": "67be2132e11ae16cceaf7ac3db279919cabc3865",
-        "Reasoning/Tools/README.md": "964c5a4f1d8c3caaa72a928f82485dd512386b88",
+        "Reasoning/Tools/README.md": "4a917c8c2361d95a6a7b133cf33cffcba298b5f5",
         "Reasoning/Tools/Resource Monitor Native Core v1.py": "d06885d80fa81a5a77b3a99b4ee1528fccfb9298",
         "Reasoning/Tools/Resource Monitor Policy v1.py": "be66964e4c6627df29d5dd510c50bdcd7ba924fd",
         "Reasoning/Tools/Resource Monitor Review v1.py": "7468ac57a9dd74853cd88094b922a6ca306d4400",
@@ -2055,6 +2055,14 @@
         "kind": "source_files",
         "source_commit": "9bd390567b0563d8c9edf9b6be8983ae96a54404"
       },
+      "a64e33e51576211b014f91c484ce737893896dac": {
+        "after": "4a917c8c2361d95a6a7b133cf33cffcba298b5f5",
+        "before": "964c5a4f1d8c3caaa72a928f82485dd512386b88",
+        "disposition": "CHANGED",
+        "key": "Reasoning/Tools/README.md",
+        "kind": "source_files",
+        "source_commit": "ecb574f66871921e3b5d42ccf729b80634d4cda7"
+      },
       "a655cd24290c9cd98d58b488d59a511026985434": {
         "after": "0b3387033005f89a391739a99060e1abf93ddc3f",
         "before": "a805980c690fafb96970a12040978219f8b01f02",
@@ -3178,7 +3186,7 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "711238e9ebab79853069163471653201585ac477",
+    "source_commit": "ecb574f66871921e3b5d42ccf729b80634d4cda7",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
@@ -3205,9 +3213,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "c218707b0004dc2fc737c4bf0f626c91b9c5370c10b29ed4dce3d0ecb9711f98",
-      "run_id": "53271745068",
-      "source_commit": "711238e9ebab79853069163471653201585ac477",
+      "fingerprint": "d5d049797b5aacdd49142455611ad2a340e9c329c56ff76e1b2248fe8daa7aee",
+      "run_id": "53271797739",
+      "source_commit": "ecb574f66871921e3b5d42ccf729b80634d4cda7",
       "status": "PASS"
     }
   },
