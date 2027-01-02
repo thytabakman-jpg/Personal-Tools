@@ -9,15 +9,41 @@ const categories = [
   'All', 'Shapes & Layers', 'Terminal Objects', 'Lines & Artwork',
   'Ends', 'Labels & Colours', 'Transitions'
 ];
+// Gallery presentation order is independent of renderer and graph ownership.
+// The graph's ordered child IDs define conceptual depth-first order. Objects
+// without a graph route remain visible after routed objects, in source order.
+const galleryConceptOrder = (() => {
+ const seen=new Set(), ordered=[];
+ function visit(id){
+  if(seen.has(id))return;
+  seen.add(id);ordered.push(id);
+  for(const child of data[id]?.nodes||[])visit(child);
+ }
+ visit('root');
+ return new Map(ordered.map((id,index)=>[id,index]));
+})();
+const galleryRank = name => galleryConceptOrder.get(name) ?? Number.MAX_SAFE_INTEGER;
+const galleryTerminals = [...terminalIdentities].sort((a,b)=>
+ galleryRank(a)-galleryRank(b) || a.localeCompare(b));
+const galleryRelationships = Object.entries(data)
+ .filter(([space])=>space!=='root')
+ .flatMap(([space,d])=>(d.relationships||[])
+  .filter(edge=>galleryRelationshipLabels[edge.label])
+  .map(edge=>({name:thoughtsVisual.relationLabels[edge.label]||edge.label,
+    kind:'relation',edge,space,cats:['Lines & Artwork','Labels & Colours']})))
+ .sort((a,b)=>galleryRank(a.space)-galleryRank(b.space) ||
+   a.name.localeCompare(b.name));
+// Section order: foundations -> PAD dimensions -> terminal concepts -> relationships.
+// Keep this explicit: cards and inspector navigation both consume recs unchanged.
 const recs=[
  {name:'Psychology',kind:'triangle',key:'root',cats:['Shapes & Layers','Labels & Colours']},
  {name:'Thoughts',kind:'triangle',key:'Thoughts',cats:['Shapes & Layers','Labels & Colours']},
  {name:'Is',kind:'gyro',cats:['Shapes & Layers','Terminal Objects','Labels & Colours']},
  {name:'The Four',kind:'tetra',cats:['Shapes & Layers','Terminal Objects']},
  {name:'Feelings · PAD',kind:'pad',cats:['Shapes & Layers','Lines & Artwork']},
- ...['Valence','Arousal','Dominance'].map(name=>({name,kind:'axis',key:name,cats:['Lines & Artwork','Ends','Terminal Objects']})),
- ...terminalIdentities.map(name=>({name,kind:'glyph',key:name,cats:['Terminal Objects','Ends']})),
- ...Object.entries(data).flatMap(([space,d])=>d.relationships.filter(e=>galleryRelationshipLabels[e.label]&&space!=='root').map(edge=>({name:thoughtsVisual.relationLabels[edge.label]||edge.label,kind:'relation',edge,space,cats:['Lines & Artwork','Labels & Colours']})))
+ ...['Valence','Dominance','Arousal'].map(name=>({name,kind:'axis',key:name,cats:['Lines & Artwork','Ends','Terminal Objects']})),
+ ...galleryTerminals.map(name=>({name,kind:'glyph',key:name,cats:['Terminal Objects','Ends']})),
+ ...galleryRelationships
 ];
 const visible=new Set(),cards=[],grid=document.querySelector('#grid'),nav=document.querySelector('#filters'),query=document.querySelector('#query');
 const $=id=>document.getElementById(id);
