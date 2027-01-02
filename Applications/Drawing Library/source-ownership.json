@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "thytabakman-jpg/Personal-Tools",
   "scope": "Drawing Library source and GitHub Pages publication",
-  "status": "runtime and catalogues migrated; templates and artwork pending",
+  "status": "runtime, catalogues and templates migrated; artwork remains canonical in docs",
   "rules": [
     "Canonical source is edited only at source_path.",
     "Published paths are output contracts, not independent editing authorities.",
@@ -112,7 +112,7 @@
     },
     {
       "id": "templates",
-      "source_path": "docs/",
+      "source_path": "Applications/Drawing Library/templates/",
       "source_directories": [
         "Composition Templates/",
         "Feedback Templates/"
@@ -122,7 +122,7 @@
         "Templates/"
       ],
       "target_source_path": "Applications/Drawing Library/templates/",
-      "migration_status": "pending"
+      "migration_status": "migrated-with-published-compatibility-paths"
     },
     {
       "id": "builder",

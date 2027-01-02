@@ -38,8 +38,9 @@ def source_locations():
     docs = REPO / "docs"
     runtime = resolve("library-runtime")
     catalogues = resolve("catalogues-and-mappings")
-    if resolve("templates") != docs:
-        raise SystemExit("Templates remain canonical in docs until Step 5")
+    templates = resolve("templates")
+    if not (templates / "Composition Templates" / "Reuse Example v1.svg").is_file() or not (templates / "Feedback Templates" / "Stop Sign Template v1.svg").is_file():
+        raise SystemExit("Missing canonical composition or feedback template")
     if not (runtime / "index.html").is_file() or not (catalogues / "Question Card Map v1.json").is_file():
         raise SystemExit("Incomplete application-owned runtime or catalogues")
     if resolve("library-scripts") != pathlib.Path(__file__).resolve().parent / "tools":
@@ -50,9 +51,9 @@ def source_locations():
         raise SystemExit("Feedback source relocation requires staging support")
     if resolve("builder") != pathlib.Path(__file__).resolve():
         raise SystemExit("Builder ownership mismatch")
-    return docs, runtime, catalogues, resolve("workshop"), resolve("triangle-gallery")
+    return docs, runtime, catalogues, templates, resolve("workshop"), resolve("triangle-gallery")
 
-DOCS, RUNTIME_SOURCE, CATALOGUE_SOURCE, WORKSHOP_SOURCE, GALLERY_APP = source_locations()
+DOCS, RUNTIME_SOURCE, CATALOGUE_SOURCE, TEMPLATE_SOURCE, WORKSHOP_SOURCE, GALLERY_APP = source_locations()
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -83,6 +84,12 @@ def main():
         shutil.copyfile(RUNTIME_SOURCE / name, output / name)
     for name in ["Library Catalogue v1.js","People Catalogue v1.js","Feedback Catalogue v1.js","Blank Feedback Catalogue v1.js","Question Card Map v1.json"]:
         shutil.copyfile(CATALOGUE_SOURCE / name, output / name)
+    for relative in ("Composition Templates/Reuse Example v1.svg", "Feedback Templates/Stop Sign Template v1.svg"):
+        destination = output / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(TEMPLATE_SOURCE / relative, destination)
+        if destination.read_bytes() != (TEMPLATE_SOURCE / relative).read_bytes():
+            raise SystemExit(f"Template staging differs from canonical source: {relative}")
     # Publish the Workshop from its one canonical application source.
     # Keep both legacy URLs; Sync Library regenerates Workshops/ from this staged original.
     workshop_source = WORKSHOP_SOURCE
