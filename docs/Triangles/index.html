@@ -2161,7 +2161,7 @@ body[data-presentation-display="true"] #dimensionPanel .ought-object-svg { backg
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-standalone-source" content="b486248408be474063f262a01ef65f703933b68b"/>
+<meta name="triangle-standalone-source" content="ff09909c75a43f7dee10dacc6c825d9dd79afeaf"/>
 </head>
 <body><script>if(new URLSearchParams(location.search).get("obs")==="1")document.body.dataset.obsOutput="true";</script>
   <!-- Set the initial workspace before rendering; OBS retains the Triangle surface. -->
@@ -5631,7 +5631,7 @@ function renderDetailCompanion(d,viewName){
  * 5. drawCurrent(): top-level scene/transition dispatch.
  *
  * Ownership boundary: semantic stage coordinates live in semantic-geometry.js;
- * reviewed terminal identities live in terminal-objects.js; animation timing
+ * reviewed terminal identities live in object-definitions.js; animation timing
  * lives in animation.js. Keep the single cameraVector/project authority here.
  * When changing an output, inspect the manifest order and Gallery/OBS consumers.
  */
@@ -5640,10 +5640,10 @@ function renderDetailCompanion(d,viewName){
  *
  * OWNERSHIP
  * - Canonical camera, projection and scene assembly for standalone Triangles
- *   and the shared Gallery; terminal artwork lives in terminal-objects.js.
+ *   and the shared Gallery; terminal artwork lives in named object files.
  * - Concatenated in src/manifest.json order; shares state, animation,
  *   semantic geometry and input/pad runtime bindings. No independent Gallery painter.
- * - Terminal artwork: components/runtime/terminal-objects.js (loaded next).
+ * - Terminal artwork: named *-object.js files; object-definitions.js selects them.
  * - Terminal pedagogy: Applications/Triangles/Documentation/Terminal Object Audit.md.
  * - Build, tests and publication: Applications/Triangles/README.md.
  *
@@ -5678,7 +5678,7 @@ function renderDetailCompanion(d,viewName){
  *    Relationship semantics, animation, depth presentation and clearances.
  * 6. registerSceneLabelHits -> sceneRelationshipIndex -> drawScene
  *    Label-hit registration, relationship lookup and scene composition.
- * For terminal semantic models, artwork and fallback, open terminal-objects.js
+ * For terminal models and fallback, open terminal-objects.js; artwork is in named object files
  * and follow its local AI navigation map.
  *
  * COORDINATE CONTRACT
@@ -6044,7 +6044,7 @@ function drawLeafDive(k,interactive=true){
  if(interactive){hit=[];edgeHit=[];}
  if(raw>=1&&motion)leafTransition=null;
 }
-// Terminal artwork and its fallback are defined in terminal-objects.js.
+// Terminal composition and fallback are defined in terminal-objects.js.
 // === Return emphasis ===
 // Emphasize the restored child only once the parent has settled.
 function drawReturnContext(){
@@ -6540,9 +6540,8 @@ function drawCurrent(interactive=true){
 /* Canonical individual 3D object definition inventory and semantic contracts.
  * Every authored 3D object belongs here regardless of clickability, graph depth,
  * or current paint path. Scene composition and camera are not object definitions.
- * Migration state: the 27 terminal contracts are authoritative here; semantic
- * stage/object contracts below establish parity ownership without rerouting paint.
- * The existing renderers remain the visual authorities until qualified migration.
+ * The 27 terminal and Ought detail dispatchers select the individual artwork.
+ * Scene composition and the existing renderers retain their visual behaviour.
  * Loaded before terminal-objects.js and semantic-geometry.js in manifest.json.
  */
 const REVIEWED_TERMINAL_IDENTITIES=Object.freeze([
@@ -6635,6 +6634,183 @@ function object3DRecord(identity){
   contract,
   renderOwner:identity.startsWith('Ought:')?'ought-'+identity.slice(6).toLowerCase()+'-detail.js':REVIEWED_TERMINAL_IDENTITIES.includes(identity)?identity.toLowerCase()+'-object.js':identity==='root'?'geometry.js':identity==='Is'?'is-object.js':identity==='Thoughts'?'thoughts-product-object.js':identity==='Ought'?'ought-object.js':['Feelings','Valence','Arousal','Dominance'].includes(identity)?'affect-object.js':'semantic-geometry.js'
  });
+}
+
+// Individual artwork dispatch shares the canonical identity owner.
+function paintTerminalConcepts(state){
+ const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ switch(k){
+
+  // BE | XYZ: two state anchors and discrepancy.
+  // Invariant: separation survives camera rotation; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  case 'Be':paintBeObject(state);break;
+
+  // DO | XYZ: subject, gate and action route.
+  // Invariant: gate stays between subject and action; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  case 'Do':paintDoObject(state);break;
+
+  // REASON | XYZ: reasoning structure and links.
+  // Invariant: reason stays distinct from obligation; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  case 'Reason':paintReasonObject(state);break;
+
+  // ACTUALITY | XYZ: realised state marker.
+  // Invariant: actual state differs from alternatives; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  case 'Actuality':paintActualityObject(state);break;
+
+  // POSSIBILITY | XYZ: modal branches.
+  // Invariant: all alternatives remain available; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  case 'Possibility':paintPossibilityObject(state);break;
+
+  // NECESSITY | XYZ: contextual invariant.
+  // Invariant: the invariant holds in every context; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  case 'Necessity':paintNecessityObject(state);break;
+
+  // DESIRE | XYZ: attraction field.
+  // Invariant: desire differs from a committed goal; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  case 'Desire':paintDesireObject(state);break;
+
+  // GOAL | XYZ: target and directed path.
+  // Invariant: target remains identifiable; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  case 'Goal':paintGoalObject(state);break;
+
+  // VALUE | XYZ: faceted 3D geometry.
+  // Invariant: finite normals and depth-ordered faces; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  case 'Value':paintValueObject(state);break;
+
+  default:return false;
+ }
+ return true;
+}
+
+// Experience, embodiment and social identities.
+// Returns true when the identity is owned by this family.
+function paintTerminalExperience(state){
+ const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ switch(k){
+  // VALENCE | shared geometry, distinct positive/negative/neutral semantics.
+  // Invariant: all three identities remain independently dispatchable.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  case 'Pleasant':paintPleasantObject(state);break;
+  case 'Unpleasant':paintUnpleasantObject(state);break;
+  case 'Neutral':paintNeutralObject(state);break;
+
+  // SELF | XYZ: self-reference and surrounding frame.
+  // Invariant: self remains identifiable; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  case 'Self':paintSelfObject(state);break;
+
+  // SITUATION | XYZ: environment and agent.
+  // Invariant: environment differs from agent; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  case 'Situation':paintSituationObject(state);break;
+
+  // OTHERS | XYZ: multiple agents.
+  // Invariant: agents remain distinct; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  case 'Others':paintOthersObject(state);break;
+
+  // NEURAL: dedicated reference artwork; same shared painter and state.
+  case 'Neural':paintNeuralObject(state);break;
+
+  // BODILY | XYZ: body channels.
+  // Invariant: channels remain inside authored body; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  case 'Bodily':paintBodilyObject(state);break;
+
+  // FELT | XYZ: intensity waves.
+  // Invariant: felt experience differs from bodily change; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  case 'Felt':paintFeltObject(state);break;
+
+  // CHOICE | XYZ: modal branches and selection.
+  // Invariant: one branch is committed; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  case 'Choice':paintChoiceObject(state);break;
+
+  default:return false;
+ }
+ return true;
+}
+
+// Action, repetition, orientation and defence.
+// Returns true when the identity is owned by this family.
+function paintTerminalActions(state){
+ const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ switch(k){
+  // PLANNING | XYZ: anticipated route.
+  // Invariant: XYZ arc-length sampling; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  case 'Planning':paintPlanningObject(state);break;
+
+  // EXECUTION | XYZ: route and moving agent.
+  // Invariant: continuous XYZ route traversal; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  case 'Execution':paintExecutionObject(state);break;
+
+  // CONTEXT | XYZ: nested contextual structure.
+  // Invariant: context does not replace focal object; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  case 'Context':paintContextObject(state);break;
+
+  // REPETITION | XYZ: recurrent episodes.
+  // Invariant: episodes remain distinct; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  case 'Repetition':paintRepetitionObject(state);break;
+
+  // AUTOMATICITY | XYZ: cue and response.
+  // Invariant: cue remains identifiable; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  case 'Automaticity':paintAutomaticityObject(state);break;
+
+  // ORIENTING | XYZ: attention and target.
+  // Invariant: orienting differs from approach; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  case 'Orienting':paintOrientingObject(state);break;
+
+  // APPROACH | XYZ: agent and target trajectory.
+  // Invariant: movement stays target-directed; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  case 'Approach':paintApproachObject(state);break;
+
+  // DEFENCE | XYZ: six threat responses.
+  // Invariant: all six remain distinct and still-mode stable; retain unique motion, render and labels.
+  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
+  case 'Defence':paintDefenceObject(state);break;
+  default:return false;
+ }
+ return true;
+}
+
+function paintOughtDetail(key,detailState){
+ switch(key){
+ case 'Ought:G': paintOughtGDetail(detailState);break;
+ case 'Ought:C': paintOughtCDetail(detailState);break;
+ case 'Ought:I': paintOughtIDetail(detailState);break;
+ case 'Ought:Q': paintOughtQDetail(detailState);break;
+ case 'Ought:SDL-Be': paintOughtSdlBeDetail(detailState);break;
+ case 'Ought:SDL-Do': paintOughtSdlDoDetail(detailState);break;
+ case 'Ought:SDL-Reason': paintOughtSdlReasonDetail(detailState);break;
+ case 'Ought:G3-Be': paintOughtG3BeDetail(detailState);break;
+ case 'Ought:G3-Do': paintOughtG3DoDetail(detailState);break;
+ case 'Ought:G3-Reason': paintOughtG3ReasonDetail(detailState);break;
+ case 'Ought:STIT-Be': paintOughtStitBeDetail(detailState);break;
+ case 'Ought:STIT-Do': paintOughtStitDoDetail(detailState);break;
+ case 'Ought:STIT-Reason': paintOughtStitReasonDetail(detailState);break;
+ case 'Ought:W-Be': paintOughtWBeDetail(detailState);break;
+ case 'Ought:W-Do': paintOughtWDoDetail(detailState);break;
+ case 'Ought:W-Reason': paintOughtWReasonDetail(detailState);break;
+ default: return false;
+ }
+ return true;
 }
 
 /* Reusable 3D object geometry helpers. Loaded after object-definitions.js and
@@ -7338,10 +7514,10 @@ function paintNeutralObject(state){
  labelValenceFrame(state,frame);
 }
 
-/* Terminal dispatch and shared scene composition.
+/* Terminal rendering and shared scene composition.
  * Individual artwork lives in named *-object.js files; the valence variants
  * share an axis frame. The manifest loads artwork before this
- * dispatcher. Camera and spatial drawing remain in geometry.js and
+ * renderer. Identity dispatch lives in object-definitions.js. Camera and spatial drawing remain in geometry.js and
  * object-geometry.js; Gallery and standalone reuse the same runtime.
  */
 // === Motion profiles and defence choreography ===
@@ -7551,176 +7727,7 @@ function terminalMotionContext(k){
   smooth:motionSmooth,fadeCycle:motionFadeCycle,f:osc(t*.7),v:cyc(t*.19)};
 }
 
-// OBJECT CASE CONTRACT: intent -> parameters -> XYZ geometry -> motion ->
-// rendering -> labels -> invariants. These are logical sections, not mandatory
-// new functions. Preserve each object's geometry, paint order and styling.
-// Verify finite XYZ, still poses, camera rotation, miniature/expanded views,
-// standalone, Gallery and OBS output.
-// The dispatcher creates one scene-state vocabulary and passes it directly
-// to each family. Do not rebuild or copy it: this keeps the native camera,
-// painting context and identity-specific coordinates in one ownership path.
-// Core concepts and modal identities.
-// Returns true when the identity is owned by this family.
-function paintTerminalConcepts(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
- switch(k){
-
-  // BE | XYZ: two state anchors and discrepancy.
-  // Invariant: separation survives camera rotation; retain unique motion, render and labels.
-  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
-  case 'Be':paintBeObject(state);break;
-
-  // DO | XYZ: subject, gate and action route.
-  // Invariant: gate stays between subject and action; retain unique motion, render and labels.
-  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
-  case 'Do':paintDoObject(state);break;
-
-  // REASON | XYZ: reasoning structure and links.
-  // Invariant: reason stays distinct from obligation; retain unique motion, render and labels.
-  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
-  case 'Reason':paintReasonObject(state);break;
-
-  // ACTUALITY | XYZ: realised state marker.
-  // Invariant: actual state differs from alternatives; retain unique motion, render and labels.
-  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
-  case 'Actuality':paintActualityObject(state);break;
-
-  // POSSIBILITY | XYZ: modal branches.
-  // Invariant: all alternatives remain available; retain unique motion, render and labels.
-  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
-  case 'Possibility':paintPossibilityObject(state);break;
-
-  // NECESSITY | XYZ: contextual invariant.
-  // Invariant: the invariant holds in every context; retain unique motion, render and labels.
-  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
-  case 'Necessity':paintNecessityObject(state);break;
-
-  // DESIRE | XYZ: attraction field.
-  // Invariant: desire differs from a committed goal; retain unique motion, render and labels.
-  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
-  case 'Desire':paintDesireObject(state);break;
-
-  // GOAL | XYZ: target and directed path.
-  // Invariant: target remains identifiable; retain unique motion, render and labels.
-  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
-  case 'Goal':paintGoalObject(state);break;
-
-  // VALUE | XYZ: faceted 3D geometry.
-  // Invariant: finite normals and depth-ordered faces; retain unique motion, render and labels.
-  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
-  case 'Value':paintValueObject(state);break;
-
-  default:return false;
- }
- return true;
-}
-
-// Experience, embodiment and social identities.
-// Returns true when the identity is owned by this family.
-function paintTerminalExperience(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
- switch(k){
-  // VALENCE | shared geometry, distinct positive/negative/neutral semantics.
-  // Invariant: all three identities remain independently dispatchable.
-  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
-  case 'Pleasant':paintPleasantObject(state);break;
-  case 'Unpleasant':paintUnpleasantObject(state);break;
-  case 'Neutral':paintNeutralObject(state);break;
-
-  // SELF | XYZ: self-reference and surrounding frame.
-  // Invariant: self remains identifiable; retain unique motion, render and labels.
-  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
-  case 'Self':paintSelfObject(state);break;
-
-  // SITUATION | XYZ: environment and agent.
-  // Invariant: environment differs from agent; retain unique motion, render and labels.
-  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
-  case 'Situation':paintSituationObject(state);break;
-
-  // OTHERS | XYZ: multiple agents.
-  // Invariant: agents remain distinct; retain unique motion, render and labels.
-  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
-  case 'Others':paintOthersObject(state);break;
-
-  // NEURAL: dedicated reference artwork; same shared painter and state.
-  case 'Neural':paintNeuralObject(state);break;
-
-  // BODILY | XYZ: body channels.
-  // Invariant: channels remain inside authored body; retain unique motion, render and labels.
-  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
-  case 'Bodily':paintBodilyObject(state);break;
-
-  // FELT | XYZ: intensity waves.
-  // Invariant: felt experience differs from bodily change; retain unique motion, render and labels.
-  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
-  case 'Felt':paintFeltObject(state);break;
-
-  // CHOICE | XYZ: modal branches and selection.
-  // Invariant: one branch is committed; retain unique motion, render and labels.
-  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
-  case 'Choice':paintChoiceObject(state);break;
-
-  default:return false;
- }
- return true;
-}
-
-// Action, repetition, orientation and defence.
-// Returns true when the identity is owned by this family.
-function paintTerminalActions(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
- switch(k){
-  // PLANNING | XYZ: anticipated route.
-  // Invariant: XYZ arc-length sampling; retain unique motion, render and labels.
-  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
-  case 'Planning':paintPlanningObject(state);break;
-
-  // EXECUTION | XYZ: route and moving agent.
-  // Invariant: continuous XYZ route traversal; retain unique motion, render and labels.
-  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
-  case 'Execution':paintExecutionObject(state);break;
-
-  // CONTEXT | XYZ: nested contextual structure.
-  // Invariant: context does not replace focal object; retain unique motion, render and labels.
-  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
-  case 'Context':paintContextObject(state);break;
-
-  // REPETITION | XYZ: recurrent episodes.
-  // Invariant: episodes remain distinct; retain unique motion, render and labels.
-  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
-  case 'Repetition':paintRepetitionObject(state);break;
-
-  // AUTOMATICITY | XYZ: cue and response.
-  // Invariant: cue remains identifiable; retain unique motion, render and labels.
-  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
-  case 'Automaticity':paintAutomaticityObject(state);break;
-
-  // ORIENTING | XYZ: attention and target.
-  // Invariant: orienting differs from approach; retain unique motion, render and labels.
-  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
-  case 'Orienting':paintOrientingObject(state);break;
-
-  // APPROACH | XYZ: agent and target trajectory.
-  // Invariant: movement stays target-directed; retain unique motion, render and labels.
-  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
-  case 'Approach':paintApproachObject(state);break;
-
-  // DEFENCE | XYZ: six threat responses.
-  // Invariant: all six remain distinct and still-mode stable; retain unique motion, render and labels.
-  // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
-  case 'Defence':paintDefenceObject(state);break;
-  default:return false;
- }
- return true;
-}
-
-// This dispatcher composes identity-specific scenes from the semantic models
-// and shared painter. Keep a case here only when its meaning needs a distinct
-// composition; avoid separate per-identity rendering engines.
-// Cases follow REVIEWED_TERMINAL_IDENTITIES in graph leaf order; related valence cases share one block.
-// Within each case, keep semantic intent, model/coordinates, motion, projected painting
-// and labels in that sequence as dependencies permit. Shared models stay above the dispatcher.
-// === 6. Canonical identity dispatch ===
+// Build the shared paint state; canonical artwork dispatch lives in object-definitions.js.
 function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  if(!REVIEWED_TERMINAL_IDENTITIES.includes(k))return false;
  const {t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v}=terminalMotionContext(k);
@@ -9418,25 +9425,7 @@ function oughtTerminalModel(key,at,r,camera){
  const pulse=(a,b)=>node(spatialMix(a,b,phase),.065,.87);
  const a=[-.68,0,-.27],b=[.68,0,.27],o=[0,0,0];
  const detailState={d,art,nodes,node,chamber,link,pulse,a,b,o,phase};
- switch(key){
- case 'Ought:G': paintOughtGDetail(detailState);break;
- case 'Ought:C': paintOughtCDetail(detailState);break;
- case 'Ought:I': paintOughtIDetail(detailState);break;
- case 'Ought:Q': paintOughtQDetail(detailState);break;
- case 'Ought:SDL-Be': paintOughtSdlBeDetail(detailState);break;
- case 'Ought:SDL-Do': paintOughtSdlDoDetail(detailState);break;
- case 'Ought:SDL-Reason': paintOughtSdlReasonDetail(detailState);break;
- case 'Ought:G3-Be': paintOughtG3BeDetail(detailState);break;
- case 'Ought:G3-Do': paintOughtG3DoDetail(detailState);break;
- case 'Ought:G3-Reason': paintOughtG3ReasonDetail(detailState);break;
- case 'Ought:STIT-Be': paintOughtStitBeDetail(detailState);break;
- case 'Ought:STIT-Do': paintOughtStitDoDetail(detailState);break;
- case 'Ought:STIT-Reason': paintOughtStitReasonDetail(detailState);break;
- case 'Ought:W-Be': paintOughtWBeDetail(detailState);break;
- case 'Ought:W-Do': paintOughtWDoDetail(detailState);break;
- case 'Ought:W-Reason': paintOughtWReasonDetail(detailState);break;
- default: node(o,.18);break;
- }
+ if(!paintOughtDetail(key,detailState))node(o,.18);
  if(r>=95&&d.kind==='nogap'){text('Same information',at.x-r*.49,at.y+r*.62,11,c,600);text('Different reasons',at.x+r*.45,at.y+r*.62,11,c,600);}
  return nodes.map(v=>({...v,color:c}));
 }
