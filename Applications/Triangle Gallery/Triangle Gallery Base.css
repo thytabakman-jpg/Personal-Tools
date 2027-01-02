@@ -158,6 +158,7 @@ button:focus-visible {
   min-height:12px
 }
 /* === Inspector Dialog === */
+/* Shared inspector layout belongs here; public mobile overrides live in Presentation.css. */
 dialog {
   color:#eaf3ff;
   background:#101b2b;
@@ -191,6 +192,13 @@ dialog::backdrop {
   background:#0a1525;
   touch-action:none
 }
+/* Both preview and inspector are native iframe hosts with identical aspect ratio. */
+.viewport,.inspector-view {
+  position:relative;
+  aspect-ratio:4/3;
+  overflow:hidden
+}
+.inspector-view { height:min(46vh,540px) }
 .inspector-controls {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(165px,1fr));
@@ -283,7 +291,4 @@ nav button {
   }
 
 }
-
-/* Native component hosts use these bounds in both card and inspector. */
-.viewport,.inspector-view{position:relative;aspect-ratio:4/3;overflow:hidden}
-.inspector-view{height:min(46vh,540px)}
+\n
