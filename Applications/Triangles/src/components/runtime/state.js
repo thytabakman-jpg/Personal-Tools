@@ -100,7 +100,8 @@ function motionAdvancePhases(elapsedSeconds,rotationSeconds,options){
     if(options.affect) padPhase += elapsedSeconds * AFFECT_DEMO_SPEED;
     if(options.semantic) isGyroPhase += rotationSeconds * SEMANTIC_PHASE_RATE;
     if(options.spatial){
-        feelingsGyroSpinAngle = motionAdvanceAngle(feelingsGyroSpinAngle,rotationSeconds,-rotationSpeed*.80);
+        // Match the canonical parent triangle's angular speed; reverse direction is visual only.
+        feelingsGyroSpinAngle = motionAdvanceAngle(feelingsGyroSpinAngle,rotationSeconds,-rotationSpeed);
         if(options.precession) feelingsGyroPrecessionAngle = (feelingsGyroPrecessionAngle+rotationSeconds*.30)%(2*Math.PI);
         parentSpinAngle = motionAdvanceAngle(parentSpinAngle,rotationSeconds,rotationSpeed);
         if(options.rock) parentRockPhase = (parentRockPhase+rotationSeconds*(.25+tumbleSpeed*.10))%(2*Math.PI);
