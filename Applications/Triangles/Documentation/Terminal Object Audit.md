@@ -4,6 +4,8 @@
 
 **Direct code route (search these exact symbols):** [`cameraVector()`](../src/components/runtime/geometry.js) rotates 3D coordinates → [`projectCameraVector()`](../src/components/runtime/geometry.js) projects at a caller-owned anchor and scale → [`project()`](../src/components/runtime/geometry.js) supplies viewport anchoring → [`reviewedTerminalGlyph()`](../src/components/runtime/object-rendering.js) paints the 27 reviewed identities → [`terminalGlyph()`](../src/components/runtime/object-rendering.js) provides the caller/fallback boundary → [`NativeTriangleGallery.mount()`](../src/component-gallery-adapter.js) forwards Gallery state. The [Triangles README](../README.md) owns the release process.
 
+**Scope:** This audit covers the 27 reviewed terminal identities only. It is not the inventory of all individual 3D objects. For the full collection, including semantic artwork and Ought details, start with the [all-object ownership route](../README.md#all-3d-objects-ownership-and-scope) and inspect the current code.
+
 ## Authoritative implementation
 
 | Concern | Source |

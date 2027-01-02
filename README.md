@@ -8,7 +8,7 @@
 
 **AI section map:** [Canonical owner](#start-here-choose-the-canonical-owner) · [Ownership and verification](#ownership-boundaries-and-verification-rules) · [Root inventory](#root-directory-map) · [Native tool routes](Reasoning/Documentation/Operations.md#personal-tools-native-reasoning-tool-routes) · [Portable release procedure](Reasoning/Documentation/Operations.md#portable-release-synchronization). Select one route for the task; the others are references, not additional steps.
 
-**Terminal-object pedagogy and 3D repair:** go directly to the [Triangles assessment and repair route](Applications/Triangles/README.md#terminal-object-assessment-find-the-right-tools-first). It identifies the 27-object semantic audit, native Pedagogy specification, renderer and Gallery consumer. This is the same canonical Triangles owner as the table below, not a separate workflow.
+**3D object ownership and repair:** For all individual Triangle objects, start with the [full object collection route](Applications/Triangles/README.md#all-3d-objects-ownership-and-scope). The 27 reviewed terminal identities are one subset, not the full collection. For terminal-specific assessment, use the [terminal-object route](Applications/Triangles/README.md#terminal-object-assessment-find-the-right-tools-first).
 
 ## Starting Point
 

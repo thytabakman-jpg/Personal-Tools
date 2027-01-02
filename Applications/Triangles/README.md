@@ -19,6 +19,12 @@ From a local checkout, run `python Applications/Triangles/tools/preview_terminal
 
 ## Starting Point
 
+### All 3D objects: ownership and scope
+
+For a request about **all 3D objects**, cover the full individual object collection, including terminal identities, Is, Ought, Thoughts artwork, affect objects and Ought details. The 27 reviewed terminal identities are only one subset. Inspect [object-definitions.js](src/components/runtime/object-definitions.js), including `object3DInventory()` and `object3DRecord()`, and trace actual renderers, graph data and consumers. The inventory also includes graph or scene identities; it is a discovery index, not proof that every entry has individual artwork or a complete reviewed contract.
+
+The 27 terminal identities have named artwork files; other objects may have named files, share artwork or be drawn within scene code. [object-rendering.js](src/components/runtime/object-rendering.js), [object-geometry.js](src/components/runtime/object-geometry.js), [geometry.js](src/components/runtime/geometry.js) and [semantic-geometry.js](src/components/runtime/semantic-geometry.js) supply shared rendering, camera or scene context. For sharing code for improvement or execution, include the relevant dependencies and application context; individual artwork files are not standalone. Do not describe the terminal subset as the full object collection. The [terminal audit](Documentation/Terminal%20Object%20Audit.md) applies to that subset only.
+
 ### Terminal-object assessment: find the right tools first
 
 For a request to grade, improve or repair all terminal objects, distinguish **assessment** from **implementation**. Start with the [Terminal Object Architecture and Pedagogy](Documentation/Terminal%20Object%20Audit.md) for the 27-identity inventory, five-part design contract and close conceptual contrasts. Use the [native Pedagogy specification](../../Reasoning/Documentation/Tool%20Specifications/Pedagogy%20Specification.md) and [native tool-selection route](../../Reasoning/Documentation/Operations.md#personal-tools-native-reasoning-tool-routes) for the actual assessment method and availability. Do not represent a manual review as execution of a native tool. If the user requests “RTC”, identify and verify its exact current specification before claiming an RTC grade; there is no verified `RTC Specification.md` at the standard Tool Specifications path.
