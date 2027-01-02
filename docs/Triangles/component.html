@@ -2162,7 +2162,7 @@ html,body,main,.workspace,#triangleVisual,#stage{width:100%;height:100%;min-heig
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-component-source" content="68b9f2ba14a302f0339188d29bb78b68da2bc219"/>
+<meta name="triangle-component-source" content="93366572561cf57ca4f474c3b6c6c07cf51366e9"/>
 </head>
 <body>
   <!-- Set the initial workspace before rendering; OBS retains the Triangle surface. -->
@@ -6235,25 +6235,12 @@ function terminalMotionContext(k){
   smooth:motionSmooth,fadeCycle:motionFadeCycle,f:osc(t*.7),v:cyc(t*.19)};
 }
 
-// === Canonical reviewed terminal glyph artwork ===
-// This dispatcher composes identity-specific scenes from the semantic models
-// and shared painter. Keep a case here only when its meaning needs a distinct
-// composition; avoid separate per-identity rendering engines.
-// Cases follow REVIEWED_TERMINAL_IDENTITIES in graph leaf order; related valence cases share one block.
-// Within each case, keep semantic intent, model/coordinates, motion, projected painting
-// and labels in that sequence as dependencies permit. Shared models stay above the dispatcher.
-function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
- if(!REVIEWED_TERMINAL_IDENTITIES.includes(k))return false;
- const {t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v}=terminalMotionContext(k);
- const c=displayConceptColour(k);
- const art=terminalSpatialPainter(at,r,hostCamera,paint,c);
- const {line:spatialLine,node:spatialNode,loop:spatialLoop,face:spatialFace,
-  project:spatial,farToNear:spatialFarToNear,path:beamPath,shell,arrow,box}=art;
- const {spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=
-  terminalCompositionHelpers(art,c,r,detail);
+// Core concepts and modal identities.
+// Returns true when the identity is owned by this family.
+function paintTerminalConcepts(state){
+ const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ switch(k){
 
- paint.save();
- try{switch(k){
   case 'Be':{
    // Current and ideal are distinct positions in one shared 3D frame.
    // The connecting distance is the discrepancy; camera rotation reveals
@@ -6390,6 +6377,16 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
    }
    lab([0,.79],'Stable principle · changing choices');break;}
 
+  default:return false;
+ }
+ return true;
+}
+
+// Experience, embodiment and social identities.
+// Returns true when the identity is owned by this family.
+function paintTerminalExperience(state){
+ const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ switch(k){
   case 'Pleasant': case 'Unpleasant': case 'Neutral':{
    const a=[-.75,0,-.38],m=[0,0,0],b=[.75,0,.38],
     lo=valencePolarityColour('unpleasant'),hi=valencePolarityColour('pleasant'),mid=valencePolarityColour('neutral');
@@ -6497,6 +6494,16 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
    break;
   }
 
+  default:return false;
+ }
+ return true;
+}
+
+// Action, repetition, orientation and defence.
+// Returns true when the identity is owned by this family.
+function paintTerminalActions(state){
+ const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ switch(k){
   case 'Planning': {
     const {distances,spatialPoints:points}=actionRouteModel();
     const phase=reduced?.82:cyc(t*.15),progress=unit(phase/.82);
@@ -6613,7 +6620,32 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     if(f.name==='Guarding'){const reach=.12+.04*f.guard;const path=Array.from({length:9},(_,i)=>{const a=-1.19+i*2.38/8;return local(x+reach*Math.cos(a),y+reach*Math.sin(a));});beamPath(path,.35+.55*f.guard,1.4);}
     if(detail>.65&&r>=70){const q=art.project(local(.05,-.17));text(f.name,q.x,q.y,Math.max(8,Math.min(11,r*.085)),c,600);}
    });break;}
- }}finally{paint.restore();}
+  default:return false;
+ }
+ return true;
+}
+
+// === Canonical reviewed terminal glyph artwork ===
+// This dispatcher composes identity-specific scenes from the semantic models
+// and shared painter. Keep a case here only when its meaning needs a distinct
+// composition; avoid separate per-identity rendering engines.
+// Cases follow REVIEWED_TERMINAL_IDENTITIES in graph leaf order; related valence cases share one block.
+// Within each case, keep semantic intent, model/coordinates, motion, projected painting
+// and labels in that sequence as dependencies permit. Shared models stay above the dispatcher.
+function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
+ if(!REVIEWED_TERMINAL_IDENTITIES.includes(k))return false;
+ const {t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v}=terminalMotionContext(k);
+ const c=displayConceptColour(k);
+ const art=terminalSpatialPainter(at,r,hostCamera,paint,c);
+ const {line:spatialLine,node:spatialNode,loop:spatialLoop,face:spatialFace,
+  project:spatial,farToNear:spatialFarToNear,path:beamPath,shell,arrow,box}=art;
+ const {spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=
+  terminalCompositionHelpers(art,c,r,detail);
+
+ paint.save();
+ const state={k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives};
+ try{
+  if(!paintTerminalConcepts(state)&&!paintTerminalExperience(state))paintTerminalActions(state); }finally{paint.restore();}
  return true;
 }
 // The 27 canonical identities are handled above. This generic fallback
