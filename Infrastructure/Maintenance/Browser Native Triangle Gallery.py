@@ -29,6 +29,13 @@ with sync_playwright() as p:
     page.goto(BASE + "Triangle%20Gallery.html", wait_until="domcontentloaded")
     page.wait_for_function("typeof window.gallerySetFilter === 'function' && document.querySelectorAll('.card').length === 71")
     page.wait_for_function("document.querySelectorAll('.card iframe').length >= 3")
+# Wait for the Gallery page to carry the same qualified revision as the live
+# component release, not merely for the release receipt to update first.
+page.wait_for_function("""revision => {
+ const frames=[...document.querySelectorAll('.card iframe')];
+ return frames.length>=3 && frames.slice(0,3).every(f =>
+   new URL(f.src).searchParams.get('revision') === revision);
+}""", arg=REVISION, timeout=60000)
     def painted(frame):
         frame.wait_for_url("**/Triangles/component.html?*", wait_until="domcontentloaded")
         assert urlsplit(frame.url).path == "/Personal-Tools/Triangles/component.html"
