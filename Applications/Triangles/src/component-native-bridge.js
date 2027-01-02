@@ -65,10 +65,12 @@
     update();
     if(isolatedMode)isolated=installTriangleIsolatedView({kind,space,name:kind==='glyph'?space:name,record:isolatedRecord});
   }
+  // The bridge handles protocol messages; the isolated view owns native painting.
   function receive(event) {
     if (disposed || event.source !== window.parent) return;
     const message = event.data;
     if (!message || message.protocol !== PROTOCOL || message.token !== token) return;
+    if (!['setState','play','pause','seek','step','resize'].includes(message.method)) return;
     const payload = message.payload || {};
     try {
       switch (message.method) {
@@ -105,6 +107,8 @@
         message: String(error && error.message || error)}, '*');
     }
   }
+  // Identity setup is atomic from the transport's perspective: no ready message
+  // is emitted until a valid native component has been initialized.
   try { applyIdentity(); }
   catch (error) {
     window.parent.postMessage({protocol: PROTOCOL, token, type: 'error',

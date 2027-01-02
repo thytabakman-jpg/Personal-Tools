@@ -38,6 +38,14 @@ The Gallery Interface owns presentation order in `recs`: foundational shapes, PA
 **Library navigation and compatibility:** The Library uses direct category links to the Gallery rather than an embedded object view. Verify Library-to-Gallery navigation, Gallery-to-Library return navigation and standalone mobile Gallery after publication. The unused compatibility file [`Triangle Animated Gallery.js`](../../docs/App/Triangle%20Animated%20Gallery.js) is not an active entry point; retain it until consumers are traced. Gallery presentation CSS does not modify the qualified `docs/Triangles/gallery.html` or `release.json`.
 
 
+## Gallery source navigation
+
+- `Triangle Gallery Interface.js`: `galleryConceptOrder` and `recs` own catalogue order; `createGalleryCard` owns card DOM, controls and observer registration; `syncInspector` and `openInspector` own the enlarged view; `tick` owns shared animation scheduling. It does not paint native geometry.
+- `../Triangles/src/component-gallery-adapter.js`: `nativeId`, `mount`, `render` and `dispose` translate records to native component instances.
+- `../Triangles/src/component-native-bridge.js`: `applyIdentity` validates component IDs; `receive` owns the transport protocol.
+- `../Triangles/src/component-isolated-view.js`: `paintComponent` selects the canonical painter, `paint` owns the isolated canvas lifecycle, and `setState`/`seek`/`step` own external controls.
+- `../Triangles/src/components/runtime/semantic-geometry.js`: `semanticRendererFor` selects the canonical semantic painter; `drawAny` invokes it. Semantic geometry remains in this runtime module.
+
 ## Native object identity and failure handling
 
 The Gallery Interface owns record ordering and filters, not geometry. The gallery adapter maps each record to a native component ID; the native bridge validates its identity before initializing the isolated view. The isolated view dispatches to the canonical native painter. Unknown stages, malformed identities and unsupported component kinds fail explicitly rather than rendering a substitute triangle. A successful GitHub Pages deployment verifies publication, not the visual correctness of every Shapes & Layers card. Review the card and inspector for each native identity before declaring visual qualification.

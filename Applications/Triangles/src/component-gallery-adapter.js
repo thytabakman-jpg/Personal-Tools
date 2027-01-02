@@ -24,6 +24,7 @@
     }
   }
   // === Mount and state forwarding (component-transport.js) ===
+  // Each host gets one transport instance; revision and identity changes remount it.
   function mount(host,record,options){
     const id=nativeId(record);
     const controller=root.TriangleComponentTransport.mount({element:host,componentId:id,
@@ -38,7 +39,8 @@
       const error=controller.getError();
       if(error)throw Error(error);
       if(!controller.isReady())return;
-      const state={yaw:r.yaw||0,pitch:r.pitch||0,roll:r.roll||0,zoom:r.zoom||1,panX:r.panX||0,panY:r.panY||0};
+      const finite=(value,fallback)=>Number.isFinite(value)?value:fallback;
+      const state={yaw:finite(r.yaw,0),pitch:finite(r.pitch,0),roll:finite(r.roll,0),zoom:finite(r.zoom,1),panX:finite(r.panX,0),panY:finite(r.panY,0)};
       const key=JSON.stringify(state);
       if(key!==lastState){controller.setState(state);lastState=key;}
       // Use the existing gallery's shared timeline, including global speed,
@@ -58,6 +60,11 @@
     if(!view){view=mount(host,record,options);views.set(host,view);}
     view.render(record,time);
   }
-  function dispose(host){const view=views.get(host);if(view){view.dispose();views.delete(host);}}
+  function dispose(host){
+    const view=views.get(host);
+    if(!view)return;
+    view.dispose();
+    views.delete(host);
+  }
   root.NativeTriangleGallery=Object.freeze({nativeId,mount,render,dispose});
 })(window);

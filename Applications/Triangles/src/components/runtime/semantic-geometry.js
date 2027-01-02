@@ -986,10 +986,13 @@ function semanticScene(k, camera, opts = {}) {
     }
     return pts;
 }
-function drawAny(k, camera, opts = {}) {
-    // Never silently render an unrelated default scene for an unknown identity.
-    if (!Object.hasOwn(data,k)) throw Error('Unknown semantic scene: '+k);
+// Final semantic dispatch boundary. Do not add gallery-specific fallbacks here.
+function semanticRendererFor(k) {
+    if (!Object.hasOwn(data, k)) throw Error('Unknown semantic scene: '+k);
+    // Feelings triangle mode uses the ordinary scene geometry deliberately.
     return semanticSpace(k) && !(k === 'Feelings' && feelingsMode === 'triangle')
-        ? semanticScene(k, camera, opts)
-        : drawScene(k, camera, opts);
+        ? semanticScene : drawScene;
+}
+function drawAny(k, camera, opts = {}) {
+    return semanticRendererFor(k)(k, camera, opts);
 }
