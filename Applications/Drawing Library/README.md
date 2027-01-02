@@ -2,12 +2,12 @@
 
 **For agents entering through this document:**
 
-This folder owns the editable Drawing Library site build entry point. The canonical educational SVGs remain in [docs/Drawings](../../docs/Drawings/) and [docs/Feedback](../../docs/Feedback/); canonical Library runtime and catalogue files still reside directly in [docs](../../docs/README.md) until their consumers and generated mirrors have been fully traced.
+This folder owns the editable Drawing Library site build entry point. The canonical educational SVGs remain in [docs/Drawings](../../docs/Drawings/) and [docs/Feedback](../../docs/Feedback/). Library runtime files live in [src/](src/), catalogue and mapping data in [catalogues/](catalogues/), and templates in [templates/](templates/).
 
 - [Build Library Site.py](Build%20Library%20Site.py) builds the complete site into a new isolated output directory. It does not modify canonical artwork or the source checkout.
 - [docs/Build Library Site.py](../../docs/Build%20Library%20Site.py) is a compatibility command wrapper for existing workflows, tests and local commands; it is not a second editable builder.
 - [Publish Drawing Library](../../.github/workflows/publish-drawing-library.yml) retains the existing public URLs and publication pipeline.
-- The read-only [Inventory Library tool](tools/Inventory%20Library%20v1.py) is now application-owned; the former `docs/Inventory Library v1.py` command remains a compatibility entry point. Other development tools have not yet moved.
+- The ten canonical [development and maintenance tools](tools/) are application-owned; their historical `docs/` command paths remain compatibility entry points.
 - [Machine-readable source ownership](source-ownership.json) records current canonical locations, published URL contracts, proposed destinations and migration status. Its pending entries are a plan, not permission to edit future paths or evidence of a completed move.
 - [Living architecture plan](../../Infrastructure/Visual%20Operations/Visual%20Sites%20Architecture%20Living%20Plan.md) records the remaining source grouping and release-isolation work.
 
@@ -19,13 +19,13 @@ Use `python3 "docs/Build Library Site.py" --output _library-stage` from reposito
 
 ### Source ownership and publication boundary
 
-The Library runtime and catalogue originals still live at the root of `docs/` because `docs/Prepare Library v1.py`, `docs/Check Library v1.py`, `docs/Regression Library v1.py`, the pre-commit hook and the mirror synchroniser resolve those original paths directly. Moving only the files, without changing those consumers and the staged-site contract atomically, would create competing authorities or break preparation. The published `App/`, `Catalogues/` and `Mappings/` paths are generated compatibility copies, not editable originals.
+The Library runtime and catalogue originals live in [src/](src/) and [catalogues/](catalogues/). The builder stages the established root URLs and generates the published `App/`, `Catalogues/` and `Mappings/` compatibility paths; those outputs are not editable originals. Historical `docs/` command paths remain compatibility entry points.
 
 The Gallery is a **separate qualified consumer**, not Library source. The builder first validates the current Triangle release receipt, exact artifact hashes and Gallery template. If the candidate fails, it reconstructs the last qualified Gallery from the immutable Git commit `9ba60cee68adf50800ea97732950cc68a55a718c`, validates that historical receipt and template using the same Gallery builder, and copies the historical presentation CSS with the historical Gallery HTML. A missing, corrupt or unqualified fallback aborts the publication. The [canonical-source workflow](../../.github/workflows/verify-library-sources.yml) includes a deliberate invalid-template rejection fixture. This prevents unrelated Gallery source changes from blocking a Library-only site build without permitting unqualified Gallery output. A future qualified Gallery release can update the fallback pin after qualification and live readback.
 
 ## Development tools (Step 3)
 
-All canonical Drawing Library development scripts, including the artwork index generator, are owned by [`tools/`](tools/). The established `docs/*.py` and `docs/Artwork Index/Refresh Index.py` command paths remain compatibility entry points for existing workflows and isolated site staging. The builder is owned separately by `Build Library Site.py`. These tools still operate on the current canonical `docs/` runtime, catalogue, template and artwork sources until their respective migrations.
+All canonical Drawing Library development scripts, including the artwork index generator, are owned by [`tools/`](tools/). The established `docs/*.py` and `docs/Artwork Index/Refresh Index.py` command paths remain compatibility entry points for existing workflows and isolated site staging. The builder is owned separately by `Build Library Site.py`. These tools operate on the application-owned runtime, catalogues and templates and the canonical artwork in `docs/`.
 
 ## Step 4: runtime and catalogue source ownership
 
