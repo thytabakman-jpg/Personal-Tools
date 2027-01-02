@@ -1,5 +1,7 @@
 # Triangles component ownership
 
+**For agents entering through this document:** Choose the subsystem below, then trace its manifest order and consumers before changing code.
+
 This directory contains the editable, manifest-assembled components of the standalone Triangles application. The authoritative assembly and load order is [../manifest.json](../manifest.json). The application entry point and release boundaries are documented in [../../README.md](../../README.md).
 
 ## Where to make a change
@@ -12,7 +14,7 @@ This directory contains the editable, manifest-assembled components of the stand
 | [map/](map/) | Map camera, occupancy, map view and transitions | Main terminal-object camera |
 | [styles/](styles/) | CSS presentation | Canvas-drawn geometry |
 
-For runtime file-by-file ownership, common failure routes and the 13 manifest-listed inputs, use the [runtime README](runtime/README.md). This map is scoped to the runtime and does not replace the application release procedure.
+For runtime file-by-file ownership, common failure routes and the main runtime responsibilities, use the [runtime README](runtime/README.md). This map is scoped to the runtime and does not replace the application release procedure.
 
 The bundle prefix/suffix files at this level are assembly boundaries. Keep them at the root unless the build contract is deliberately changed and verified.
 
@@ -39,3 +41,4 @@ The bundle prefix/suffix files at this level are assembly boundaries. Keep them 
 - [Runtime](runtime/README.md) and [runtime agent boundaries](runtime/AGENTS.md): 3D object drawing and scene presentation.
 - [Education](education/README.md) and [education agent boundaries](education/AGENTS.md): learning views and curriculum.
 - [Map](map/README.md): map camera, presentation and occupancy.
+- Styles: [base.css](styles/base.css) owns shared styling; [companion.css](styles/companion.css), [motion-map.css](styles/motion-map.css) and [presentation.css](styles/presentation.css) own their named views. CSS assembly order is in the [manifest](../manifest.json).
