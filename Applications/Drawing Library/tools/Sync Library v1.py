@@ -16,6 +16,7 @@ import sys
 ROOT = pathlib.Path(os.environ.get('DRAWING_LIBRARY_DOCS_ROOT', str(pathlib.Path(__file__).resolve().parents[3] / 'docs'))).resolve()
 MIRRORS = {
     "Library App v1.js": "App/Library App v1.js",
+    "Library Sidebar v1.js": "App/Library Sidebar v1.js",
     "Library Identity Registry v1.js": "App/Library Identity Registry v1.js",
     "Library Styles v1.css": "App/Library Styles v1.css",
     "Library Catalogue v1.js": "Catalogues/Library Catalogue v1.js",
