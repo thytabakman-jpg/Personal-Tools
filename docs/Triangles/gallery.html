@@ -4,6 +4,13 @@
   Template used by Build Triangle Gallery.py to produce the public
   3D Object Gallery for My Drawing Library.
 
+  Organisation:
+  - Styles, page structure, and inspector markup appear first.
+  - The script defines catalogue and state, cards and filters, inspector controls,
+    then the animation loop. Native painting is supplied by the Triangles component.
+  - build_native_gallery_preview.py replaces specific markup and script snippets.
+    Update that builder and its template blob when changing those boundaries.
+
   Build placeholders (must be preserved exactly):
   - PUBLIC_TRIANGLE_RENDERER marker  ← injected renderer code
   - SOURCE_DIGEST marker            ← SHA-256 of the injected renderer
@@ -291,13 +298,104 @@ nav button {
 </style>
 <!-- === Gallery document sections: styles, filters, inspector, renderer, frame loop === -->
 <!-- === Header & Toolbar === -->
-<header><h1>Triangle Objects</h1><div class="toolbar"><input id="query" type="search" placeholder="Search objects" aria-label="Search objects"><label class="review-only">Review status <select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option><option value="none">Unmarked</option><option value="good">Looks good</option><option value="fix">Needs fixing</option><option value="hide">Hidden from review</option></select></label><button id="reviewMode" aria-pressed="false">Review tools</button><button id="motionToggle" aria-pressed="true">Pause all</button><select id="globalSpeed" aria-label="Gallery animation speed"><option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><button id="exportReview" class="review-only">Export review</button></div><nav id="filters" aria-label="Object categories"></nav></header>
+<header>
+<h1>Triangle Objects</h1>
+<div class="toolbar">
+<input id="query" type="search" placeholder="Search objects" aria-label="Search objects">
+<label class="review-only">Review status <select id="statusFilter" aria-label="Filter by status">
+<option value="">All statuses</option>
+<option value="none">Unmarked</option>
+<option value="good">Looks good</option>
+<option value="fix">Needs fixing</option>
+<option value="hide">Hidden from review</option>
+</select>
+</label>
+<button id="reviewMode" aria-pressed="false">Review tools</button>
+<button id="motionToggle" aria-pressed="true">Pause all</button>
+<select id="globalSpeed" aria-label="Gallery animation speed">
+<option value="0.1">0.1×</option>
+<option value="0.25">0.25×</option>
+<option value="0.5">0.5×</option>
+<option value="1" selected>1×</option>
+<option value="2">2×</option>
+</select>
+<button id="exportReview" class="review-only">Export review</button>
+</div>
+<nav id="filters" aria-label="Object categories">
+</nav>
+</header>
 <!-- === Main Gallery Grid === -->
-<main><p class="meta">Select an object to inspect it. Drag to rotate; use Inspect for a larger view and animation controls.</p><p class="meta" id="count" role="status" aria-live="polite"></p><div class="grid" id="grid"></div></main>
+<main>
+<p class="meta">Select an object to inspect it. Drag to rotate; use Inspect for a larger view and animation controls.</p>
+<p class="meta" id="count" role="status" aria-live="polite">
+</p>
+<div class="grid" id="grid">
+</div>
+</main>
 <!-- === Inspector Dialog === -->
-<dialog id="inspector"><div class="inspector-head"><div><h2 id="inspectTitle"></h2><p class="meta" id="inspectSubtitle"></p></div><button id="closeInspector">Close</button></div><div class="inspector-view" id="inspectCanvas" tabindex="0" aria-label="Interactive object viewport"></div><div class="inspector-controls"><div class="toolbar wide"><button id="prevObject">Previous</button><button id="nextObject">Next</button><button id="inspectPause">Pause</button><button id="restartObject">Restart</button><button id="framePrev">−1 frame</button><button id="frameNext">+1 frame</button><button id="resetView">Reset view</button><button id="fullScreen">Full screen</button></div><label>Zoom <input id="zoomControl" type="range" min="0.5" max="2.5" value="1" step="0.05"></label><label>Animation speed<select id="inspectSpeed"><option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option></select></label><label id="yawLabel">Camera rotation<input id="yawControl" type="range" min="-3.14159" max="3.14159" value="0" step="0.01"></label><label id="pitchLabel">Camera tilt<input id="pitchControl" type="range" min="-3.14159" max="3.14159" value="0" step="0.01"></label><label>Camera roll<input id="rollControl" type="range" min="-3.14159" max="3.14159" value="0" step="0.01"></label><label>Pan horizontal<input id="panXControl" type="range" min="-90" max="90" value="0" step="1"></label><label>Pan vertical<input id="panYControl" type="range" min="-65" max="65" value="0" step="1"></label><label class="wide">Motion time <span id="timeReadout"></span><input id="timeControl" type="range" min="0" max="30" step="0.033333" value="0"></label><label class="review-only">Status<select id="inspectStatus"><option value="none">Unmarked</option><option value="good">Looks good</option><option value="fix">Needs fixing</option><option value="hide">Hidden from review</option></select></label><label class="wide review-only">Repair or editing notes<textarea id="inspectNotes" placeholder="Describe the change you want for this object"></textarea></label><p class="note wide">Drag to rotate any object; on touch, open Inspect for unrestricted rotation. Shift-drag to pan, scroll to zoom, arrows to rotate, Q/E to roll, +/− to zoom, Space to pause. Terminal objects use the native spatial camera; relationship artwork retains its own teaching geometry. Camera controls and notes affect this preview; source artwork remains unchanged.</p></div><div class="inspector-meta" id="sourceInfo"></div></dialog>
+<dialog id="inspector">
+<div class="inspector-head">
+<div>
+<h2 id="inspectTitle">
+</h2>
+<p class="meta" id="inspectSubtitle">
+</p>
+</div>
+<button id="closeInspector">Close</button>
+</div>
+<div class="inspector-view" id="inspectCanvas" tabindex="0" aria-label="Interactive object viewport"></div>
+<div class="inspector-controls">
+<div class="toolbar wide">
+<button id="prevObject">Previous</button>
+<button id="nextObject">Next</button>
+<button id="inspectPause">Pause</button>
+<button id="restartObject">Restart</button>
+<button id="framePrev">−1 frame</button>
+<button id="frameNext">+1 frame</button>
+<button id="resetView">Reset view</button>
+<button id="fullScreen">Full screen</button>
+</div>
+<label>Zoom <input id="zoomControl" type="range" min="0.5" max="2.5" value="1" step="0.05">
+</label>
+<label>Animation speed<select id="inspectSpeed">
+<option value="0.1">0.1×</option>
+<option value="0.25">0.25×</option>
+<option value="0.5">0.5×</option>
+<option value="1">1×</option>
+<option value="2">2×</option>
+</select>
+</label>
+<label id="yawLabel">Camera rotation<input id="yawControl" type="range" min="-3.14159" max="3.14159" value="0" step="0.01">
+</label>
+<label id="pitchLabel">Camera tilt<input id="pitchControl" type="range" min="-3.14159" max="3.14159" value="0" step="0.01">
+</label>
+<label>Camera roll<input id="rollControl" type="range" min="-3.14159" max="3.14159" value="0" step="0.01">
+</label>
+<label>Pan horizontal<input id="panXControl" type="range" min="-90" max="90" value="0" step="1">
+</label>
+<label>Pan vertical<input id="panYControl" type="range" min="-65" max="65" value="0" step="1">
+</label>
+<label class="wide">Motion time <span id="timeReadout">
+</span>
+<input id="timeControl" type="range" min="0" max="30" step="0.033333" value="0">
+</label>
+<label class="review-only">Status<select id="inspectStatus">
+<option value="none">Unmarked</option>
+<option value="good">Looks good</option>
+<option value="fix">Needs fixing</option>
+<option value="hide">Hidden from review</option>
+</select>
+</label>
+<label class="wide review-only">Repair or editing notes<textarea id="inspectNotes" placeholder="Describe the change you want for this object">
+</textarea>
+</label>
+<p class="note wide">Drag to rotate any object; on touch, open Inspect for unrestricted rotation. Shift-drag to pan, scroll to zoom, arrows to rotate, Q/E to roll, +/− to zoom, Space to pause. Terminal objects use the native spatial camera; relationship artwork retains its own teaching geometry. Camera controls and notes affect this preview; source artwork remains unchanged.</p>
+</div>
+<div class="inspector-meta" id="sourceInfo">
+</div>
+</dialog>
 <!-- === Footer === -->
-<footer>Source-derived gallery. Review choices stay in this browser and can be exported. Native transition playback remains pending. <span id="buildIdentity">Native Triangle renderer: a9fb7079229eae397eb487b48e7cf1946f016c4a</span></footer>
+<footer>Source-derived gallery. Review choices stay in this browser and can be exported. Native transition playback remains pending. <span id="buildIdentity">Native Triangle renderer: 139cee6ebae7ff78f3019ec859b3adccd30cfded</span></footer>
 <script>
 'use strict';
 // === Constants & Initial State ===
@@ -309,7 +407,7 @@ const TERMINAL_MOTION_SCALE={"Be":true,"Do":true,"Reason":true,"Actuality":true,
 const RELATION_GLYPH_PATHS={"Discrepancy":true,"Unfulfilled desire":true,"Tension":true,"Affective agency":true,"Activated agency":true,"Affective activation":true,"Readjustment":true,"Automatic responding":true,"Modulation":true,"Normative agency":true,"Justification":true,"Grounding":true,"Contingency":true,"Constraint":true,"Necessary truth":true,"Goal formation":true,"Self-concordance":true,"Preference":true,"Ambivalence":true,"Negative contrast":true,"Positive contrast":true,"Mastery":true,"Influence":true,"Interpersonal agency":true,"Autonomic regulation":true,"Interoception":true,"Conscious activation":true,"Strategizing":true,"Implementation":true,"Volition":true,"Consistent practice":true,"Habit formation":true,"Triggering":true,"Opportunity recognition":true,"Competition":true,"Threat detection":true};
 const thoughtsVisual={"relationLabels":{"Discrepancy":"Normative relation","Unfulfilled desire":"Attainment","Tension":"Alignment"}};
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sourceRevision":"a9fb7079229eae397eb487b48e7cf1946f016c4a"};
+const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sourceRevision":"139cee6ebae7ff78f3019ec859b3adccd30cfded"};
 /* Triangle component viewer transport, independent of the production stage.
  * The renderer page uses the canonical standalone Triangles runtime in
  * Applications/Triangles/src/components/, assembled by src/manifest.json.
@@ -466,7 +564,10 @@ const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sou
 })(window);
 
 // === Category & Record Definitions ===
-const categories=['All','Shapes & Layers','Terminal Objects','Lines & Artwork','Ends','Labels & Colours','Transitions'];
+const categories = [
+  'All', 'Shapes & Layers', 'Terminal Objects', 'Lines & Artwork',
+  'Ends', 'Labels & Colours', 'Transitions'
+];
 const recs=[
  {name:'Psychology',kind:'triangle',key:'root',cats:['Shapes & Layers','Labels & Colours']},
  {name:'Thoughts',kind:'triangle',key:'Thoughts',cats:['Shapes & Layers','Labels & Colours']},
@@ -480,8 +581,16 @@ const recs=[
 const visible=new Set(),cards=[],grid=document.querySelector('#grid'),nav=document.querySelector('#filters'),query=document.querySelector('#query');
 const $=id=>document.getElementById(id);
 const statusOptions=[['none','Unmarked'],['good','Looks good'],['fix','Needs fixing'],['hide','Hidden from review']];
-const kindNames={triangle:'Native triangle geometry',gyro:'Native gyroscope',tetra:'Native four-peer research group',pad:'Native three-axis geometry',axis:'Native axis artwork',glyph:'Native animated spatial terminal artwork',relation:'Native animated relationship artwork · planar artwork'};
-// === Utility Functions ===
+const kindNames = {
+  triangle: 'Native triangle geometry',
+  gyro: 'Native gyroscope',
+  tetra: 'Native four-peer research group',
+  pad: 'Native three-axis geometry',
+  axis: 'Native axis artwork',
+  glyph: 'Native animated spatial terminal artwork',
+  relation: 'Native animated relationship artwork · planar artwork'
+};
+// === Camera input and record defaults ===
 const wrapAngle=a=>Math.atan2(Math.sin(a),Math.cos(a));
 function orbit(r,dx,dy){r.yaw=wrapAngle(r.yaw+dx);r.pitch=wrapAngle(r.pitch+dy)}
 function rotateKey(r,key){
@@ -492,7 +601,10 @@ function rotateKey(r,key){
  return true;
 }
 const sourceName=r=>r.kind==='gyro'||r.kind==='tetra'?'semantic-geometry.js':r.kind==='pad'||r.kind==='axis'?'pad.js':'geometry.js';
-const defaults=()=>({yaw:0,pitch:0,roll:0,zoom:1,panX:0,panY:0,speed:1,time:0,paused:false});
+const defaults = () => ({
+  yaw: 0, pitch: 0, roll: 0, zoom: 1, panX: 0, panY: 0,
+  speed: 1, time: 0, paused: false
+});
 let reviewMode=new URLSearchParams(location.search).get('review')==='1';document.body.classList.toggle('review-mode',reviewMode);$('reviewMode').setAttribute('aria-pressed',String(reviewMode));$('reviewMode').textContent=reviewMode?'Exit review':'Review tools';
 let filter=new URLSearchParams(location.search).get('category')||'All';if(!categories.includes(filter))filter='All';let playing=true,globalRate=1,selected=null,review={};
 try{review=JSON.parse(localStorage.getItem('triangle-object-gallery-review-v2')||'{}')||{}}catch(e){}
@@ -502,7 +614,7 @@ const makeButton=(name,fn)=>{const b=document.createElement('button');b.textCont
 function statusSelect(value,fn){const el=document.createElement('select');for(const [v,name] of statusOptions){const option=document.createElement('option');option.value=v;option.textContent=name;el.append(option)}el.value=value;el.setAttribute('aria-label','Object review status');el.onchange=()=>fn(el.value);return el}
 function reviewStatus(r,value){r.status=value;review[r.id]={status:value,notes:r.notes};r.card.dataset.status=value;r.statusSelect.value=value;if(selected===r)$('inspectStatus').value=value;persist();update()}
 function syncCard(r){r.pauseButton.textContent=r.paused?'Play':'Pause';r.pauseButton.setAttribute('aria-pressed',String(!r.paused));r.statusSelect.value=r.status;r.card.dataset.status=r.status;r.noteLine.textContent=r.notes?'Review note saved':''}
-// === Card Creation ===
+// === Cards: create controls and attach pointer and keyboard input ===
 for(const r of recs){
  Object.assign(r,defaults());
  r.id=r.kind+':'+(r.edge?r.space+':'+r.edge.a+':'+r.edge.b:r.key||r.name);
@@ -532,7 +644,7 @@ function update(){
  for(const b of nav.children)b.setAttribute('aria-pressed',String(b.textContent===filter));
  $('count').textContent=n?n+' objects · '+(playing?'continuous motion':'motion paused'):filter==='Transitions'?'Native transition playback is not yet available.':'No matching objects.';
 }
-// === Event Handling & Controls ===
+// === Filters, playback controls, and review export ===
 query.addEventListener('input',()=>{update();syncUrl()});$('statusFilter').onchange=update;
 $('motionToggle').onclick=()=>{playing=!playing;$('motionToggle').textContent=playing?'Pause all':'Play all';$('motionToggle').setAttribute('aria-pressed',String(playing));update()};
 $('globalSpeed').onchange=()=>globalRate=Number($('globalSpeed').value);
@@ -540,7 +652,7 @@ $('exportReview').onclick=()=>{const payload={version:2,records:cards.filter(r=>
 query.value=new URLSearchParams(location.search).get('q')||'';
 window.gallerySetFilter=(category,search,status)=>{if(categories.includes(category))filter=category;query.value=search||'';$('statusFilter').value=({ok:'good',del:'hide',fix:'fix',none:'none'})[status]||'';update();syncUrl()};update();
 const dialog=$('inspector'),inspectCanvas=$('inspectCanvas'),inspectCtx=null;let inspectorOpener=null;
-// === Inspector Logic ===
+// === Inspector: selection, timeline, camera, and review controls ===
 function syncInspector(){
  if(!selected)return;const r=selected;
  $('inspectTitle').textContent=r.name;$('inspectSubtitle').textContent=kindNames[r.kind];
@@ -593,6 +705,6 @@ function tick(now){
  }
  requestAnimationFrame(tick);
 }
-// === Initialisation ===
+// === Start the shared animation loop ===
 requestAnimationFrame(tick);
 </script></html>
