@@ -23,6 +23,7 @@ const galleryConceptOrder = (() => {
  return new Map(ordered.map((id,index)=>[id,index]));
 })();
 const galleryRank = name => galleryConceptOrder.get(name) ?? Number.MAX_SAFE_INTEGER;
+// Ordering changes presentation only. Each record retains its own renderer identity.
 const galleryTerminals = [...terminalIdentities].sort((a,b)=>
  galleryRank(a)-galleryRank(b) || a.localeCompare(b));
 const galleryRelationships = Object.entries(data)
@@ -157,7 +158,10 @@ inspectCanvas.addEventListener('keydown',e=>{if(!selected)return;const r=selecte
 // drawInspector(): renders the selected object in the enlarged inspector.
 // tick(now): advances animation and refreshes visible previews.
 // The canonical renderer is injected by build_native_gallery_preview.py.
-function draw(r,t){NativeTriangleGallery.render(r,t,nativeOptions);}
+function draw(r,t){
+ if(!r || !r.kind || !r.canvas)throw Error('Gallery renderer requires a complete record');
+ NativeTriangleGallery.render(r,t,nativeOptions);
+}
 function drawCard(r){draw(r,r.time)}
 function drawInspector(){if(!selected||!dialog.open)return;draw({...selected,canvas:inspectCanvas},selected.time)}
 let last=0,previous=null;window.galleryStats={frames:0,errors:[]};
