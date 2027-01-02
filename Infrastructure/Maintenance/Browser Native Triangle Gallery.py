@@ -48,6 +48,10 @@ page.wait_for_function("""revision => {
     for i in range(3):
         frame = frames.nth(i).element_handle().content_frame()
         painted(frame)
+    # Verify object identity at the transport boundary, not just iframe count.
+    # The same identity in every frame is a release-blocking Gallery defect.
+    identities = [parse_qs(urlsplit(frames.nth(i).get_attribute("src")).query).get("componentId", []) for i in range(3)]
+    assert len({tuple(identity) for identity in identities}) == 3, f"Gallery reused one component identity: {identities}"
     page.evaluate("window.gallerySetFilter('Terminal Objects','Necessity','')")
     card = page.locator(".card:not([hidden])").filter(has_text="Necessity").first
     card.get_by_role("button",name="Inspect").click()
