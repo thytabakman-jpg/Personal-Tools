@@ -1,55 +1,30 @@
-/* AI navigation: reviewed terminal-object lifecycle
- * TERMINAL_MOTION_SCALE / defenceMotionFrame: semantic pacing.
- * Pure semantic models: modalAlternativesModel, necessityContextsModel,
- * actionRouteModel, orientApproachModel.
- * REVIEWED_TERMINAL_IDENTITIES: canonical audit/dispatch inventory.
- * terminalSpatialPainter: shared world-space XYZ primitives, projected using
- * the host camera. terminalCompositionHelpers: shared scene composition.
- * reviewedTerminalGlyph: identity-specific authored motion and painting.
- * terminalGlyph: compatibility fallback for identities not reviewed here.
+/* Canonical terminal artwork | AI navigation and ownership
  *
- * Identity edit checklist: meaning -> world-space model -> motion -> geometry
- * -> label -> small/expanded rendering. Reuse the existing camera and registry.
- * Do not duplicate this painter in the Gallery adapter or isolated view.
- */
-/*
- * terminal-objects.js | Canonical terminal artwork and spatial primitives.
- * Loaded after geometry.js in src/manifest.json; shares the native
- * Canvas, projection, camera and motion runtime. No second renderer.
+ * Owner: 27 reviewed terminal identities, their pure semantic models,
+ * motion choreography, reusable XYZ painting primitives and compositions.
+ * Consumer: geometry.js supplies the host camera and projection; the Gallery
+ * adapter and isolated view reuse this renderer rather than duplicating it.
+ * Loaded after geometry.js by src/manifest.json.
  *
- * FILE GOAL AND BOUNDARY
- * - Own the canonical terminal concept models, 27 glyph compositions,
- *   their local motion choreography and the reusable terminal paint primitives.
- * - Consume the host's camera, Canvas and motion helpers; do not own the
- *   camera, navigation, gallery integration, publication or graph taxonomy.
- * - Preserve one source for standalone Triangles and Gallery. Unknown
- *   identities retain the existing compatibility fallback.
- * - Preserve a light holographic visual language: depth conveys meaning;
- *   opaque volume is not the default or a proxy for pedagogical quality.
+ * SEARCH ROUTES (in source order)
+ * 1. TERMINAL_MOTION_SCALE / DEFENCE_RESPONSES / defenceMotionFrame
+ *    -> identity pacing and illustrative defence motion.
+ * 2. terminalProgress / modalAlternativesModel / necessityContextsModel /
+ *    actionRouteModel / orientApproachModel -> camera-free concept models.
+ * 3. REVIEWED_TERMINAL_IDENTITIES -> canonical inventory (27).
+ * 4. terminalSpatialPainter -> shared XYZ faces, paths, projection and depth.
+ * 5. terminalCompositionHelpers -> concept-specific authored compositions.
+ * 6. reviewedTerminalGlyph -> identity dispatch; terminalGlyph -> fallback.
  *
- * FILE-LEVEL SUCCESS
- * - One discoverable identity registry, one shared painter, and concept
- *   models that remain testable without Canvas or camera state.
- * - Clear ownership and no duplicated host runtime or generated output.
- * - Readable small and expanded presentations, with meaningful static
- *   states when motion is reduced.
- *
- * AI NAVIGATION (search symbols, not line numbers)
- * 1. TERMINAL_MOTION_SCALE -> DEFENCE_RESPONSES -> defenceMotionFrame:
- *    pacing and the six illustrative defence responses.
- * 2. modalAlternativesModel -> necessityContextsModel -> actionRouteModel
- *    -> orientApproachModel: concept-level geometry and distinctions.
- * 3. REVIEWED_TERMINAL_IDENTITIES -> terminalSpatialPainter:
- *    reviewed identity inventory and shared XYZ faces, paths and surfaces.
- * 4. reviewedTerminalGlyph: identity-specific artwork and movement.
- * 5. terminalGlyph: compatibility fallback for unreviewed identities.
- *
- * EDITING AND VERIFICATION
- * - Keep semantic models separate from Canvas and camera projection.
- * - Preserve Possibility versus Choice commitment and Necessity invariance.
- * - Preserve camera parity, reduced motion, small-radius legibility and
- *   standalone/Gallery/OBS behaviour; verify visuals, not XYZ data alone.
- * - Integration and release procedure: Applications/Triangles/README.md.
+ * CHANGE CONTRACT
+ * - Edit meaning -> world-space model -> motion -> geometry -> label ->
+ *   small and expanded rendering; keep pure models Canvas-independent.
+ * - Preserve Possibility/Choice commitment, Necessity invariance, reduced
+ *   motion, camera parity and the light holographic visual language.
+ * - Do not move camera, graph taxonomy, navigation, Gallery integration,
+ *   publishing or Study Guide compatibility into this file.
+ * - Verify standalone, Gallery and OBS rendering, not only XYZ data.
+ * - Integration/release instructions: Applications/Triangles/README.md.
  */
 // === Motion profiles and defence choreography ===
 // All 27 canonical terminal identities are reviewed by this module.
