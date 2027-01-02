@@ -41,7 +41,7 @@ class ObjectDefinitionOwnershipTests(unittest.TestCase):
                        "terminalArcDistances", "actionSpatialPoint",
                        "objectSpatialPainter"):
             self.assertIn(symbol, self.geometry)
-            self.assertNotRegex(self.terminal, r"(?m)^(?:const|function)\\s+" + symbol + r"\\b")
+            self.assertNotRegex(self.terminal, r"(?m)^(?:const|function)\s+" + symbol + r"\b")
 
     def test_one_terminal_contract_owner(self):
         for name in ("REVIEWED_TERMINAL_IDENTITIES", "TERMINAL_OBJECT_CONTRACTS"):
@@ -72,22 +72,22 @@ class ObjectDefinitionOwnershipTests(unittest.TestCase):
         self.assertIn("function object3DDefinition(identity)", self.definitions)
 
     def test_all_graph_objects_have_one_canonical_contract(self):
-        graph = re.search(r"const data\\s*=\\s*(\\{[\\s\\S]*?\\n\\});", self.graph)
+        graph = re.search(r"const data\s*=\s*(\{[\s\S]*?\n\});", self.graph)
         self.assertIsNotNone(graph)
         data = json.loads(graph.group(1))
         identities = set(data)
         for record in data.values():
             identities.update(record.get("nodes", []))
         terminal = re.search(
-            r"const TERMINAL_OBJECT_CONTRACTS=Object.freeze\\(\\{([\\s\\S]*?)\\}\\);\\s*const SEMANTIC_3D_OBJECT_CONTRACTS",
+            r"const TERMINAL_OBJECT_CONTRACTS=Object.freeze\(\{([\s\S]*?)\}\);\s*const SEMANTIC_3D_OBJECT_CONTRACTS",
             self.definitions)
         semantic = re.search(
-            r"const SEMANTIC_3D_OBJECT_CONTRACTS=Object.freeze\\(\\{([\\s\\S]*?)\\}\\);\\s*const OBJECT_3D_DEFINITIONS",
+            r"const SEMANTIC_3D_OBJECT_CONTRACTS=Object.freeze\(\{([\s\S]*?)\}\);\s*const OBJECT_3D_DEFINITIONS",
             self.definitions)
         self.assertIsNotNone(terminal)
         self.assertIsNotNone(semantic)
-        terminal_keys = re.findall(r"^\\s*'([^']+)'\\s*:Object\\.freeze\\(", terminal.group(1), re.M)
-        semantic_keys = re.findall(r"^\\s*([A-Za-z]+):Object\\.freeze\\(", semantic.group(1), re.M)
+        terminal_keys = re.findall(r"^\s*'([^']+)'\s*:Object\.freeze\(", terminal.group(1), re.M)
+        semantic_keys = re.findall(r"^\s*([A-Za-z]+):Object\.freeze\(", semantic.group(1), re.M)
         all_keys = terminal_keys + semantic_keys
         self.assertEqual(len(all_keys), len(set(all_keys)))
         self.assertEqual(set(all_keys), identities)
