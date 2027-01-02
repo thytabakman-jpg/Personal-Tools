@@ -54,3 +54,31 @@ const SEMANTIC_3D_OBJECT_CONTRACTS=Object.freeze({
 });
 const OBJECT_3D_DEFINITIONS=Object.freeze({...TERMINAL_OBJECT_CONTRACTS,...SEMANTIC_3D_OBJECT_CONTRACTS});
 function object3DDefinition(identity){return Object.hasOwn(OBJECT_3D_DEFINITIONS,identity)?OBJECT_3D_DEFINITIONS[identity]:null;}
+
+// Runtime inventory: graph identities and authored scene identities are both
+// included. This is an index, not a second graph or renderer. Graph ancestry,
+// semantic relationships and ordered children stay owned by model/graph.js.
+function object3DInventory(){
+ const identities=new Set(Object.keys(OBJECT_3D_DEFINITIONS));
+ if(typeof data==='object'&&data){
+  for(const [space,record] of Object.entries(data)){
+   if(space!=='root')identities.add(space);
+   for(const child of record?.nodes||[])identities.add(child);
+  }
+ }
+ return Object.freeze([...identities].sort());
+}
+// All authored 3D identities share one lookup entry point. A graph identity
+// without a hand-authored contract remains explicitly marked as unreviewed,
+// rather than receiving an invented semantic invariant or fake geometry.
+function object3DRecord(identity){
+ if(!object3DInventory().includes(identity))return null;
+ const contract=object3DDefinition(identity);
+ return Object.freeze({
+  identity,
+  family:REVIEWED_TERMINAL_IDENTITIES.includes(identity)?'terminal':'semantic',
+  reviewed:Boolean(contract),
+  contract,
+  renderOwner:REVIEWED_TERMINAL_IDENTITIES.includes(identity)?'terminal-objects.js':'semantic-geometry.js'
+ });
+}
