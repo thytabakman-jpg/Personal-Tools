@@ -374,16 +374,19 @@ function terminalPortalRadius(p, zoomFactor = p.sceneCamera?.zoom ?? 1) {
     const baseRadius = sceneScale() * childSize / 100 * (p.f || 1);
     return zoomFactor * Math.max(5, baseRadius);
 }
-function terminalPortal(k,camera){
- if(dimensionalSpaces.has(current())){const lens=affectLensAnchors(current(),origin(camera),camera.zoom).find(q=>q.n===k);if(lens)return {at:lens,r:lens.r};}
- if(current()==='Is'){
-  const point=isGyroAnchor(k,semanticProject('Is',camera,origin(camera),1));
-  if(point)return {at:point,r:terminalPortalRadius(point,camera.zoom)};
- }
- const point=coords(current(),camera).find(p=>p.n===k);
- if(!point)return {at:origin(camera),r:terminalPortalRadius({},camera.zoom)};
- const at=semanticAnchor(point);
- return {at,r:terminalPortalRadius(point)};
+function terminalPortal(k, camera) {
+    if (dimensionalSpaces.has(current())) {
+        const lens = affectLensAnchors(current(), origin(camera), camera.zoom).find(q => q.n === k);
+        if (lens) return {at: lens, r: lens.r};
+    }
+    if (current() === 'Is') {
+        const point = isGyroAnchor(k, semanticProject('Is', camera, origin(camera), 1));
+        if (point) return {at: point, r: terminalPortalRadius(point, camera.zoom)};
+    }
+    const point = coords(current(), camera).find(p => p.n === k);
+    if (!point) return {at: origin(camera), r: terminalPortalRadius({}, camera.zoom)};
+    const at = semanticAnchor(point);
+    return {at, r: terminalPortalRadius(point)};
 }
 function terminalDiveFrame(portal,base,dest,fullRadius,p){
  const radius=portal.r+(fullRadius-portal.r)*p;
@@ -911,3 +914,4 @@ function drawCurrent(interactive=true){
  if(graphLeaf(selected)){drawLeafDive(selected,interactive);return;}
  drawAny(current(),view(),{interactive});if(interactive)drawReturnContext();
 }
+

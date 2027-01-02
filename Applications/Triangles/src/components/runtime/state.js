@@ -57,7 +57,12 @@ function resetMotionPhases(resetChild=false){
 // === Factory defaults and configurable motion ===
 const DEFAULT_SPEED = 8, DEFAULT_TUMBLE = 3, DEFAULT_DURATION = 1500, DEFAULT_CHILD_ROTATION = 22;
 const APPROVED_CHILD_GEOMETRY = Object.freeze({ size: 12, inset: 10.5 });
-let rotationSpeed = DEFAULT_SPEED, tumbleSpeed = DEFAULT_TUMBLE, entryDuration = DEFAULT_DURATION, geometryMode = "perpendicular", childRotation = DEFAULT_CHILD_ROTATION, childSize = APPROVED_CHILD_GEOMETRY.size, childInset = APPROVED_CHILD_GEOMETRY.inset, childGlow = 0, childSurface = 0, childPhase = 0, parentSpinAngle = 0, parentRockPhase = 0, parentTumbleAngle = 20 * Math.PI / 180;
+let rotationSpeed = DEFAULT_SPEED, tumbleSpeed = DEFAULT_TUMBLE;
+let entryDuration = DEFAULT_DURATION, geometryMode = "perpendicular";
+let childRotation = DEFAULT_CHILD_ROTATION;
+let childSize = APPROVED_CHILD_GEOMETRY.size, childInset = APPROVED_CHILD_GEOMETRY.inset;
+let childGlow = 0, childSurface = 0, childPhase = 0;
+let parentSpinAngle = 0, parentRockPhase = 0, parentTumbleAngle = 20 * Math.PI / 180;
 // === Shared mathematical utilities ===
 // These pure helpers are consumed across geometry, PAD and animation.
 const clamp = (a, l, h) => Math.min(h, Math.max(l, a));
@@ -97,10 +102,10 @@ function motionBlendAngle(from,to,u,referenceDelta=null){
     if(referenceDelta!==null)delta+=2*Math.PI*Math.round((referenceDelta-delta)/(2*Math.PI));
     return from+delta*motionUnit(u);
 }
-function motionTransitionProgress(motion,now=performance.now()){
-    if(!motion)return 1;
-    const duration=motion.duration??entryDuration;
-    return duration<=0?1:motionUnit((now-motion.start)/duration);
+function motionTransitionProgress(motion, now = performance.now()) {
+    if (!motion) return 1;
+    const duration = motion.duration ?? entryDuration;
+    return duration <= 0 ? 1 : motionUnit((now - motion.start) / duration);
 }
 // Every containment renderer consumes the same reversible, endpoint-exact
 // timeline. Reversing direction samples the same geometry and phase role.
@@ -187,5 +192,6 @@ function saveSettings() {
 // Read live mutable state rather than caching the selected path or camera.
 const current = () => path[path.length - 1];
 const view = () => ({ yaw, pitch, zoom, xray, panX, panY });
+
 
 
