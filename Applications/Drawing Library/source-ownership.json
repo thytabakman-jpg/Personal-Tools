@@ -76,7 +76,9 @@
       "exceptions": [
         "Build Library Site.py (compatibility wrapper)",
         "Inventory Library v1.py (compatibility wrapper; canonical tool in Applications/Drawing Library/tools/)",
-        "Audit Dependencies v1.py (compatibility wrapper; canonical tool in Applications/Drawing Library/tools/)"
+        "Audit Dependencies v1.py (compatibility wrapper; canonical tool in Applications/Drawing Library/tools/)",
+        "Card Links v1.py (compatibility wrapper; canonical tool in Applications/Drawing Library/tools/)",
+        "Regression Library v1.py (compatibility wrapper; canonical tool in Applications/Drawing Library/tools/)"
       ],
       "source_role": "canonical source preparation and validation scripts, except builder wrapper",
       "published_paths": [
@@ -86,7 +88,9 @@
       "migration_status": "in-progress",
       "migrated_files": [
         "Applications/Drawing Library/tools/Inventory Library v1.py",
-        "Applications/Drawing Library/tools/Audit Dependencies v1.py"
+        "Applications/Drawing Library/tools/Audit Dependencies v1.py",
+        "Applications/Drawing Library/tools/Card Links v1.py",
+        "Applications/Drawing Library/tools/Regression Library v1.py"
       ]
     },
     {
