@@ -53,7 +53,7 @@ class ObjectDefinitionOwnershipTests(unittest.TestCase):
             r"const REVIEWED_TERMINAL_IDENTITIES=Object.freeze\(\[([\s\S]*?)\]\);",
             self.definitions)
         contracts = re.search(
-            r"const TERMINAL_OBJECT_CONTRACTS=Object.freeze\(\{([\s\S]*?)\}\);",
+            r"const TERMINAL_OBJECT_CONTRACTS=Object.freeze\(\{([\s\S]*?)\}\);\s*const SEMANTIC_3D_OBJECT_CONTRACTS",
             self.definitions)
         self.assertIsNotNone(inventory)
         self.assertIsNotNone(contracts)
