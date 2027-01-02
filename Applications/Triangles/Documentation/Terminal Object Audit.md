@@ -1,6 +1,6 @@
 # Terminal Object Architecture and Pedagogy
 
-**Purpose:** Explain how terminal glyphs are authored and how to assess whether their geometry, motion and interaction teach the underlying concepts. Earlier flatness findings are not evidence of the current rendered quality; inspect the latest named artwork and rendered output before assigning a visual defect. For build, publishing and live verification, use the [Triangles README](../README.md). This file is a technical reference, **not** a second release checklist.
+**Purpose:** Explain how terminal glyphs are authored and how to assess whether their geometry, motion and interaction teach the underlying concepts. Inspect the latest named artwork and rendered output before assigning a visual defect. For build, publishing and live verification, use the [Triangles README](../README.md). This file is a technical reference, **not** a second release checklist.
 
 **Direct code route (search these exact symbols):** [`cameraVector()`](../src/components/runtime/geometry.js) rotates 3D coordinates → [`projectCameraVector()`](../src/components/runtime/geometry.js) projects at a caller-owned anchor and scale → [`project()`](../src/components/runtime/geometry.js) supplies viewport anchoring → [`paintTerminalObject()`](../src/components/runtime/object-definitions.js) selects the named artwork → [`reviewedTerminalGlyph()`](../src/components/runtime/object-rendering.js) supplies shared terminal composition → [`terminalGlyph()`](../src/components/runtime/object-rendering.js) provides the caller/fallback boundary → [`NativeTriangleGallery.mount()`](../src/component-gallery-adapter.js) forwards Gallery state. The [Triangles README](../README.md) owns the release process.
 
@@ -75,16 +75,12 @@ The zero-dependency terminal contract test covers invalid geometry, strict
 distance ordering, endpoint clamping and finite intermediate samples. This
 tests mathematical integrity, not visual or live publication quality.
 
-## Stage 4: individual source review, all 27 identities
+## Reviewed identity geometry and conceptual invariants
 
-This is a **source-level review**, not a claim that 27 objects have passed
-visual inspection in a browser or OBS. Each identity was traced to its
-existing family case and checked for its distinct conceptual/geometry
-intent. The executable contract test verifies exactly one reviewed case
-per identity. No generic artwork substitutions are permitted.
+This table is a source-navigation and meaning reference, not a current visual-quality grade. Inspect each named artwork file and its rendered views before diagnosing a defect.
 
-| Identity | Owner | Individual geometry/concept review | Outcome |
-|---|---|---|---|
+| Identity | Family | Geometry or conceptual focus | Invariant to verify |
+| --- | --- | --- | --- |
 | Be | Concepts | Current/ideal anchor separation; ring depth | Retain two anchors and discrepancy |
 | Do | Concepts | Gate, actor and directed route | Retain gate between actor and outcome |
 | Reason | Concepts | Two premises converge into conclusion | Retain premise colour and distinctness |
@@ -100,7 +96,7 @@ per identity. No generic artwork substitutions are permitted.
 | Self | Experience | Focal agent with peripheral directions | Retain self-reference |
 | Situation | Experience | Actor, barrier, detour and outcome | Retain obstacle and detour |
 | Others | Experience | Two agents with reciprocal routes | Retain plural reciprocity |
-| Neural | Experience | Connected neuron and bent axon | Sheath alignment repaired in prior Stage 4 commit |
+| Neural | Experience | Connected neuron and bent axon | Myelin sheath follows the bent axon |
 | Bodily | Experience | Five spatial physiological channels | Clamp negative/inverted radial excursions |
 | Felt | Experience | Subjective intensity within awareness | Retain distinct subjective field |
 | Choice | Experience | Modal fork with one committed option | Retain distinction from Possibility |
@@ -113,30 +109,9 @@ per identity. No generic artwork substitutions are permitted.
 | Approach | Actions | Agent travels toward stimulus | Retain moving agent |
 | Defence | Actions | Six organism-threat responses | Retain six distinct stable poses |
 
-**Cross-object checks:** All 27 have one case owner; Pleasant, Unpleasant
-and Neutral share one authored valence case without losing their individual
-identities. Shared XYZ arc length and modal/context/defence models have
-contract tests. The Desire motion cleanup avoids a redundant wrap of an
-already normalised phase. The Bodily channel radius is now bounded away
-from negative/inverted radial geometry. Neural myelin follows its bent
-axon from the preceding repair.
+The 27 reviewed identities have distinct dispatch entries. Pleasant, Unpleasant and Neutral share a valence painter while retaining separate identities. Contract tests cover selected geometry and identity invariants; they do not certify rendered appearance, Gallery parity or OBS output.
 
-**Not yet visually certified:** rotated native-camera views, miniature
-legibility, expanded views, reduced-motion screenshots, Gallery parity and
-OBS for every identity. These require actual rendered visual inspection,
-not a source-level assertion. Treat any visual grade as pending until
-those checks are performed.
-
-## Individual geometry repair: Neural
-
-The Neural identity retains its authored dendrites, soma, hillock, axon,
-myelin and terminals. Myelin boundaries are authored as X positions along
-the axon. The renderer now interpolates each boundary on its actual XYZ
-polyline segment and retains intermediate axon bends inside each sheath.
-The prior mapping treated X positions as fractions of cumulative arc
-length, shifting internodes away from the intended anatomical positions.
-The action-potential pulse still uses true XYZ arc length, independently
-of sheath placement. No other identity's artwork was altered.
+**Neural geometry:** [neural-object.js](../src/components/runtime/neural-object.js) draws dendrites, soma, axon, myelin and terminals. Sheath boundaries are interpolated along the bent XYZ axon using authored X positions; the action-potential pulse uses XYZ arc length. Inspect the actual rendered object before assessing anatomical legibility.
 
 ## Identity and artwork navigation
 
