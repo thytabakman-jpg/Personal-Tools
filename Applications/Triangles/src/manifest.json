@@ -24,6 +24,8 @@
     "components/runtime/object-hit.js",
     "components/education/object-detail.js",
     "components/runtime/geometry.js",
+    "components/runtime/object-definitions.js",
+    "components/runtime/object-geometry.js",
     "components/runtime/terminal-objects.js",
     "components/runtime/labels.js",
     "components/runtime/pad.js",
