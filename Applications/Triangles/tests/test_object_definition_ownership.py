@@ -82,6 +82,8 @@ class ObjectDefinitionOwnershipTests(unittest.TestCase):
         self.assertNotIn("function terminalSpatialPainter(", self.terminal)
         self.assertNotIn("function objectSpatialPainter(", self.terminal)
         self.assertIn("objectSpatialPainter(", self.terminal)
+        self.assertIn("objectSpatialPainter(", self.semantic)
+        self.assertNotIn("terminalSpatialPainter(", self.semantic)
 
     def test_visual_dispatch_unchanged_during_contract_migration(self):
         self.assertIn("function reviewedTerminalGlyph(", self.terminal)
