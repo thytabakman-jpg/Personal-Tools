@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from release_source import S, source_revision
 
-TEMPLATE_BLOB = "583a0a09f0536c82d82c2434f69759359af04d61"
+TEMPLATE_BLOB = "a066d5d61c606d389af534bae5f4a3f361144703"
 
 
 def replace_once(text, old, new):
@@ -61,6 +61,12 @@ def build(template):
     template = replace_once(template, "if(!show)visible.delete(r);", "if(!show){visible.delete(r);NativeTriangleGallery.dispose(r.canvas);}")
     template = replace_once(template, "dialog.addEventListener('close',()=>{selected=null;if(inspectorOpener?.isConnected)inspectorOpener.focus();inspectorOpener=null});",
                            "dialog.addEventListener('close',()=>{NativeTriangleGallery.dispose(inspectCanvas);selected=null;if(inspectorOpener?.isConnected)inspectorOpener.focus();inspectorOpener=null});")
+    # Embed the shared Gallery base styles so the qualified page stays self-contained.
+    style_path = HERE.parent.parent / "Triangle Gallery" / "Triangle Gallery Base.css"
+    base_styles = style_path.read_text(encoding="utf-8").replace("\r\n", "\n")
+    if not base_styles.strip() or re.search(r"</style", base_styles, re.I):
+        raise ValueError("Invalid Gallery base stylesheet")
+    template = replace_once(template, "\n/*__GALLERY_BASE_STYLES__*/\n", base_styles)
     template = replace_once(template, "</style>", ".viewport,.inspector-view{position:relative;aspect-ratio:4/3;overflow:hidden}.inspector-view{height:min(46vh,540px)}\n</style>")
     start = template.index("function draw(r,t){")
     end = template.index("\nfunction drawCard(r)", start)
