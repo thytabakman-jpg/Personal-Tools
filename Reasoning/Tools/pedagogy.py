@@ -1400,20 +1400,23 @@ def review_svg_revision(*, source, basis, baseline=None, protected=(), roles=Non
 def review_task(*, basis, kind, full=True, reviews=None, svg=None,
                 text=None, prose_options=None, names=None, name_options=None,
                 palette=None, learning=None, collection=None, evidence_provider=None,
-                journey=None, distinctions=None):
+                journey=None, distinctions=None, scene=None):
     """Task-oriented entry point; dispatch applicable native checks, not just a guide.
 
     Full mode exposes the entire atlas for dispositions. A host can provide
     missing revision-bound inputs through evidence_provider(needs, basis).
     Missing measurements, labels or semantic decisions are never fabricated.
     """
-    if not _nonblank(basis) or kind not in ('svg','prose','lesson','collection','mixed') or type(full) is not bool:
+    if not _nonblank(basis) or kind not in ('svg','prose','lesson','collection','mixed','rendered_scene') or type(full) is not bool:
         raise ValueError('INVALID_PEDAGOGY_TASK')
     visual=kind in ('svg','mixed') or svg is not None
+    rendered=kind == 'rendered_scene'
     language=kind in ('prose','lesson','mixed') or text is not None or visual
     needs=[]
     if visual:
         needs.extend(('svg_source','render_frames','palette_roles','protected_elements'))
+    if rendered:
+        needs.extend(('scene_frames','scene_metrics','scene_identity'))
     if language:
         needs.extend(('reader_text','concept_names'))
     if kind in ('lesson','mixed'):
@@ -1437,6 +1440,7 @@ def review_task(*, basis, kind, full=True, reviews=None, svg=None,
     collection=collection if collection is not None else supplied.get('collection')
     journey=journey if journey is not None else supplied.get('journey')
     distinctions=distinctions if distinctions is not None else supplied.get('distinctions')
+    scene=scene if scene is not None else supplied.get('scene')
     results={}
     missing=[]
     if journey is not None:
@@ -1453,6 +1457,16 @@ def review_task(*, basis, kind, full=True, reviews=None, svg=None,
             missing.append('learning_collection')
         else:
             results['collection']=review_learning_collection(**collection)
+    if rendered:
+        if scene is None:
+            missing.append('scene_frames')
+        else:
+            from Tools.show_me_the_math import assess_render_trace
+            if not isinstance(scene, dict) or not all(k in scene for k in ('expected','observations','upper_bounds')):
+                raise ValueError('INVALID_SCENE_EVIDENCE')
+            results['scene_trace']=assess_render_trace(basis=basis, **scene)
+            if results['scene_trace']['status']=='OPEN':
+                missing.append('scene_measurements')
     if visual:
         if svg is None:
             missing.append('svg_source')
@@ -1488,8 +1502,8 @@ def review_task(*, basis, kind, full=True, reviews=None, svg=None,
     return {'basis':basis,'kind':kind,'full':full,'coverage':coverage,
             'results':results,'missing_evidence':tuple(missing),
             'collaboration_needs':tuple(n for n,active in (
-                ('mathematics',visual),('language',language),('naming',language),
-                ('structure',visual or kind in ('lesson','collection','mixed')),
+                ('mathematics',visual or rendered),('language',language),('naming',language),
+                ('structure',visual or rendered or kind in ('lesson','collection','mixed')),
                 ('repair',any(r.get('status')=='FAIL' for r in results.values() if isinstance(r,dict))),
                 ('proof',full),('improvement',full)) if active),
             'status':'OPEN' if missing or coverage['pending'] or any(
