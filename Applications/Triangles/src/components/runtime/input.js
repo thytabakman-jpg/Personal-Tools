@@ -23,6 +23,8 @@
 /* ===== runtime/input.js ===== */
 // === Stage controls and UI synchronization ===
 // Common toolbar and hint projection; the active representation owns no competing label.
+// Motion controls here update shared state; animation.js advances the phases
+// and geometry.js projects the result. Pointer dragging updates yaw and pitch.
 function stageMotionHint(space) {
     if (space === 'Feelings') return 'Tap an axis to dive in';
     if (!dimensionalSpaces.has(space)) return 'Tap to enter · drag to rotate · pinch or scroll to zoom';

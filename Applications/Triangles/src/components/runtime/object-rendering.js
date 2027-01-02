@@ -1,11 +1,17 @@
 /* Shared object composition and terminal rendering. Individual artwork and
  * identity dispatch live in their named files and object-definitions.js. */
+// === Shared artwork helpers and route painting ===
 function terminalCompositionHelpers(art,c,r,detail){
  const {line:spatialLine,node:spatialNode,loop:spatialLoop,
   farToNear:spatialFarToNear,path:beamPath,shell}=art;
  const unit=motionUnit;
  const spatialPath=(points,opacity=.75,w=1,close=false)=>beamPath(points,opacity,w,c,close);
- const lab=(a,s,col=c)=>{if(detail>.65&&r>=42){const q=art.overlay(a);text(s,q.x,q.y,Math.min(W<500?11:14,Math.max(8,r*.14)),col,600);}};
+ const lab=(a,s,col=c)=>{
+  if(detail>.65&&r>=42){
+   const q=art.overlay(a);
+   text(s,q.x,q.y,Math.min(W<500?11:14,Math.max(8,r*.14)),col,600);
+  }
+ };
  const seek=(pts,u,col=c,size=.09,opacity=1)=>{
   spatialNode(actionSpatialPoint(pts,terminalArcDistances(pts),u),size,opacity,col);
  };
@@ -52,6 +58,8 @@ function terminalCompositionHelpers(art,c,r,detail){
 }
 // Shared animation clock and easing aliases for all reviewed terminal identities.
 // This is timing only; geometry and canonical identity selection stay separate.
+// Motion route: animation.js advances isGyroPhase; state.js defines the shared
+// easing functions; object-geometry.js defines per-identity motion scales.
 function terminalMotionContext(k){
  // Reduced motion freezes the shared clock; identity scenes may select a stable pose.
  const t=reduced?1.75:isGyroPhase*3*(TERMINAL_MOTION_SCALE[k]||1);
@@ -61,6 +69,7 @@ function terminalMotionContext(k){
 }
 
 // Build the shared paint state; canonical artwork dispatch lives in object-definitions.js.
+// === Build the shared context and dispatch the selected artwork ===
 function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  if(!REVIEWED_TERMINAL_IDENTITIES.includes(k))return false;
  const {t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v}=terminalMotionContext(k);
@@ -72,9 +81,17 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   terminalCompositionHelpers(art,c,r,detail);
 
  paint.save();
- const state={k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives};
+ const state={
+  k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,
+  spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,
+  beamPath,shell,arrow,box,spatialPath,lab,seek,agent,
+  actionSpatialRoutePaint,drawModalAlternatives
+ };
  try{
-  paintTerminalObject(state); }finally{paint.restore();}
+  paintTerminalObject(state);
+ }finally{
+  paint.restore();
+ }
  return true;
 }
 // The 27 canonical identities are handled above. This generic fallback

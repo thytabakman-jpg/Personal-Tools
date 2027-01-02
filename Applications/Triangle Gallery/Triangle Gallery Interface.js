@@ -29,6 +29,9 @@ const kindNames = {
   glyph: 'Native animated spatial terminal artwork',
   relation: 'Native animated relationship artwork · planar artwork'
 };
+// Movement route: orbit and inspector controls update each record; tick
+// advances its time; draw passes both to the native Gallery adapter. The
+// isolated view maps playback time to the runtime phases for that instance.
 // === Camera input and record defaults ===
 // Inspector controls share one explicit mapping for both state-to-UI and UI-to-state.
 // Add a camera or speed control here only after defining its HTML ID and record key.
@@ -137,7 +140,14 @@ function syncInspector(){
  refreshTime();
 }
 // === Inspector timeline and transport-facing camera controls ===
-function refreshTime(){if(!selected)return;const t=selected.time;const range=$('timeControl');range.max=String(Math.max(30,Math.ceil(t/30)*30));range.value=String(t);$('timeReadout').textContent=t.toFixed(2)+' s'}
+function refreshTime(){
+ if(!selected)return;
+ const t=selected.time;
+ const range=$('timeControl');
+ range.max=String(Math.max(30,Math.ceil(t/30)*30));
+ range.value=String(t);
+ $('timeReadout').textContent=t.toFixed(2)+' s';
+}
 function openInspector(r){if(!dialog.open)inspectorOpener=document.activeElement;selected=r;syncInspector();if(!dialog.open)dialog.showModal();drawInspector();inspectCanvas.focus()}
 $('closeInspector').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{NativeTriangleGallery.dispose(inspectCanvas);selected=null;if(inspectorOpener?.isConnected)inspectorOpener.focus();inspectorOpener=null});
 function stepObject(direction){const list=cards.filter(r=>!r.card.hidden);if(!list.length)return;let i=list.indexOf(selected);if(i<0)i=direction>0?-1:0;openInspector(list[(i+direction+list.length)%list.length])}
@@ -145,7 +155,15 @@ $('prevObject').onclick=()=>stepObject(-1);$('nextObject').onclick=()=>stepObjec
 function pauseSelected(){if(!selected)return;selected.paused=!selected.paused;syncCard(selected);syncInspector()}
 $('inspectPause').onclick=pauseSelected;
 $('restartObject').onclick=()=>{if(selected){selected.time=0;refreshTime();drawInspector();drawCard(selected)}};
-function stepFrame(n){if(!selected)return;selected.paused=true;selected.time=Math.max(0,selected.time+n/30);syncCard(selected);syncInspector();drawInspector();drawCard(selected)}
+function stepFrame(n){
+ if(!selected)return;
+ selected.paused=true;
+ selected.time=Math.max(0,selected.time+n/30);
+ syncCard(selected);
+ syncInspector();
+ drawInspector();
+ drawCard(selected);
+}
 $('framePrev').onclick=()=>stepFrame(-1);$('frameNext').onclick=()=>stepFrame(1);
 $('resetView').onclick=()=>{if(!selected)return;for(const k of ['yaw','pitch','roll','zoom','panX','panY'])selected[k]=defaults()[k];syncInspector();drawInspector();drawCard(selected)};
 $('fullScreen').onclick=()=>{if(document.fullscreenElement){document.exitFullscreen?.()}else if(inspectCanvas.requestFullscreen){inspectCanvas.requestFullscreen().catch(()=>{})}};

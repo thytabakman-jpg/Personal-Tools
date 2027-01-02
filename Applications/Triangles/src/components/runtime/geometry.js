@@ -107,6 +107,8 @@ function resize() {
 }
 new ResizeObserver(resize).observe(C);
 resize();
+// Movement route: animation.js advances parent angles stored in state.js;
+// this function applies them before the view camera and projection.
 function cameraVector(v, camera) {
     // Same rigid rotations for every geometry, with the established camera handedness.
     let q=motionRotateVector(v,[1,0,0],parentTumbleAngle);

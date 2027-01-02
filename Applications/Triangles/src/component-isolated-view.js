@@ -29,6 +29,8 @@ function installTriangleIsolatedView(spec) {
   isGyroRings=radius=>canonicalRings(radius).map(r=>({...r,tilt:r.tilt+orbitPitch,yaw:r.yaw+yaw}));
   // === Timeline and shared phase bindings (components/runtime/animation.js) ===
   // Every isolated iframe owns its runtime globals; no gallery card shares this state.
+  // Seek reconstructs these runtime phases from absolute time. Keep them in
+  // step with advanceScenePhases in runtime/animation.js when changing motion.
   function applyTime(){
     const t=time;
     padPhase=t*AFFECT_DEMO_SPEED;
@@ -43,7 +45,10 @@ function installTriangleIsolatedView(spec) {
   }
   // The canonical frame loop still paints each frame; replace only its local
   // phase source so pause, seek and frame stepping cover every motion phase.
-  advanceScenePhases=(dt)=>{if(spin)time+=dt/1000*rate;applyTime();};
+  advanceScenePhases=(dt)=>{
+    if(spin)time+=dt/1000*rate;
+    applyTime();
+  };
   // === Object-specific dispatch helpers; native painters own the geometry ===
   function paintEdge(centre){
     const a={x:W*.12,y:centre.y,n:record.a},b={x:W*.88,y:centre.y,n:record.b};
