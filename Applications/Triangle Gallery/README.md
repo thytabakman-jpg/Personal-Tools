@@ -25,6 +25,12 @@ This directory owns the **editable public Gallery presentation source**, not the
 
 **Source order:** The template and styles follow page order (header, controls, grid/cards, inspector, footer, responsive overrides). The interface owns control behaviour, native host creation and disposal; the adapter owns component transport. For terminal semantics follow the [Terminal Object Audit](../Triangles/Documentation/Terminal%20Object%20Audit.md).
 
+## AI maintenance and responsibility boundaries
+
+For Gallery-only maintenance, inspect `Triangle Gallery Interface.js` in execution order: catalogue and display order, record defaults, card lifecycle, filters and URL state, inspector lifecycle, then animation/paint requests. Its records and saved review IDs are Gallery UI identities, **not** the native renderer's component IDs. `component-gallery-adapter.js` alone converts Gallery records to native IDs and rejects malformed identity fields; `component-transport.js` owns iframe lifecycle and protocol; `component-native-bridge.js` validates and applies received native identity; `component-isolated-view.js` paints the requested isolated component. The shared runtime is the only authority for artwork and geometry. When adding a Gallery record, verify the adapter mapping and bridge-supported identity before publication; do not introduce a fallback to another component.
+
+Refactor a large module only when the extracted concern has a clear independent owner and the existing manifest, build assembly and browser contracts can be retained. Comments, function groups and targeted tests are preferable to a cosmetic file split. Structural grades alone do not establish rendered correctness.
+
 ## Gallery classification contract
 
 The Gallery has **one geometric form per record** and **independent semantic role tags**. This is a classification of native components, not a second renderer or duplicate catalogue.
