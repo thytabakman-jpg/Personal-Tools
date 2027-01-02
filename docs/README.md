@@ -44,7 +44,7 @@ For an artwork request, use the [task router](#task-router-where-to-go-next) to 
 
 **Responsibility:** [Interactive Triangles](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/) is the parent *presentation application*, not the editing source for Study Guide SVGs. [My Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/) is the inspection and review workspace for educational SVG artwork across **all** learning guides, including Triangle Learn, Explore, Compare, Etymology and People SVGs. Those educational SVG categories belong in the Library; they are not redundant with the 3D viewer. [Triangle Gallery](https://thytabakman-jpg.github.io/Personal-Tools/Triangle%20Gallery.html) is an alternate inspection interface for the **same canonical Triangle renderer and artwork** presented by Interactive Triangles, not a separate 3D asset collection. Public Triangle geometry, animation and visual object edits occur in Personal-Tools, then reach both views through a qualified, revision-consistent release. Do not create or preserve inferior 3D recreations as alternate authorities. Audit obsolete Library 3D duplicates and their references before removing them; preserve educational SVGs and saved data. Preserve all three sites and their URLs.
 
-**Sidebar source:** `docs/index.html` owns the sidebar markup; `docs/Library App v1.js` owns behaviour; `docs/Library Styles v1.css` owns presentation. Historical filename aliases and saved-state migration mappings live in `docs/Library Identity Registry v1.js`, loaded before the app and mirrored into `App/` by the existing builder. Preserve category IDs and storage keys.
+**Sidebar source:** `docs/index.html` owns the sidebar markup; `docs/Library App v1.js` owns view definitions and rendering; `docs/Library Sidebar v1.js` owns sidebar interactions; `docs/Library Styles v1.css` owns presentation. Historical filename aliases and saved-state migration mappings live in `docs/Library Identity Registry v1.js`, loaded before the app and mirrored into `App/` by the existing builder. Preserve category IDs and storage keys.
 
 **Navigation:** The Library's Drawing views are for educational SVGs, including Triangle Learn, Explore, Etymology and People. The separate Triangle Gallery sidebar section links to the full Gallery and each of its six native categories: Terminal Objects, Lines & Artwork, Ends, Transitions, Shapes & Layers, and Labels & Colours. The former provisional SVG filters for these six categories are removed; all canonical SVG catalogue records, public URLs and saved review data remain intact. The Gallery builder supplies return navigation to the Library and Interactive Triangles without changing the qualified renderer bytes. Verify the published Library and Gallery routes after each navigation change.
 
@@ -157,3 +157,13 @@ See [Drawing Library publication and verification](Publication%20and%20Verificat
 ### Repeatable dependency and publication verification
 
 See [Drawing Library publication and verification](Publication%20and%20Verification.md#repeatable-dependency-and-publication-verification).
+
+### Sidebar maintenance boundary
+
+- `docs/index.html`: sidebar sections, accessible controls and semantic order; Questions 1–6 appears alongside Drawing views.
+- `docs/Library App v1.js`: canonical view IDs, classification, filtering, workspace rendering and browser-local SVG editing.
+- `docs/Library Sidebar v1.js`: sidebar visibility, mobile swipe, jump search, status buttons, layout/background/theme controls. Initialised after workspace creation.
+- `docs/Library Styles v1.css`: sidebar and workspace styling, including responsive layout.
+- `docs/Library Identity Registry v1.js`: filename migrations and saved-state compatibility. Preserve stable IDs and storage keys.
+
+`docs/App/` remains a generated compatibility mirror. Use the existing builder and verify desktop/mobile navigation, category switching, jump-to-drawing, saved statuses and local SVG edits before publishing.
