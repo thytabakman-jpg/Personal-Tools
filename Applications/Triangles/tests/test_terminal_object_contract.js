@@ -29,6 +29,11 @@ for(const family of ['paintTerminalConcepts','paintTerminalExperience','paintTer
  assert.ok(body.startsWith('function '+family+'(state){'));
  assert.ok(body.slice(0,500).includes('}=state;'));
 }
+// Neural sheath endpoints use the actual X-coordinate on the authored
+// polyline, and intermediate bends remain in the sheath path.
+assert.ok(source.includes('const axonAtX=x=>'));
+assert.ok(source.includes('const sheath=[p,...axon.filter(v=>v[0]>start&&v[0]<end),q]'));
+assert.ok(!source.includes('terminalProgress((x-.07)/(.74-.07))'));
 const identities=Array.from(t.names);
 assert.equal(identities.length,27);
 assert.equal(new Set(identities).size,27);

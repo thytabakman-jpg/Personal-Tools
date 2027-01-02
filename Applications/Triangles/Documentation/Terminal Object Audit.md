@@ -81,6 +81,17 @@ The zero-dependency terminal contract test covers invalid geometry, strict
 distance ordering, endpoint clamping and finite intermediate samples. This
 tests mathematical integrity, not visual or live publication quality.
 
+## Individual geometry repair: Neural
+
+The Neural identity retains its authored dendrites, soma, hillock, axon,
+myelin and terminals. Myelin boundaries are authored as X positions along
+the axon. The renderer now interpolates each boundary on its actual XYZ
+polyline segment and retains intermediate axon bends inside each sheath.
+The prior mapping treated X positions as fractions of cumulative arc
+length, shifting internodes away from the intended anatomical positions.
+The action-potential pulse still uses true XYZ arc length, independently
+of sheath placement. No other identity's artwork was altered.
+
 ## Machine-readable identity comparison index
 
 `TERMINAL_OBJECT_CONTRACTS` in `terminal-objects.js` provides one immutable

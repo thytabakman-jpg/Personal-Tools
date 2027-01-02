@@ -715,10 +715,22 @@ function paintTerminalExperience(state){
    // Separate sheath internodes, with visible unmyelinated Ranvier gaps.
    // Small paired contours imply thickness without false ring connections.
    const axonDistances=terminalArcDistances(axon);
+   // Sheath boundaries are authored as X positions on the axon. Locate
+   // each boundary on its actual XYZ segment rather than treating X as
+   // cumulative arc length (which drifts on a bent axon).
+   const axonAtX=x=>{
+    for(let i=1;i<axon.length;i++){
+     const a=axon[i-1],b=axon[i];
+     if(x>=a[0]&&x<=b[0])return lerp(a,b,(x-a[0])/(b[0]-a[0]));
+    }
+    throw new RangeError('Neural sheath boundary outside axon');
+   };
    for(const [start,end] of [[.08,.22],[.28,.41],[.47,.59]]){
-    const at=x=>actionSpatialPoint(axon,axonDistances,terminalProgress((x-.07)/(.74-.07)));
-    const p=at(start),q=at(end),mid=lerp(p,q,.5);
-    spatialPath([p,mid,q],.95,4.1);
+    const p=axonAtX(start),q=axonAtX(end);
+    // Sample each crossed polyline vertex so the sheath follows the axon
+    // instead of cutting diagonally across its bends.
+    const sheath=[p,...axon.filter(v=>v[0]>start&&v[0]<end),q];
+    spatialPath(sheath,.95,4.1);
     spatialNode(p,.028,.45);spatialNode(q,.028,.45);
    }
    const terminal=[
