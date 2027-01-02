@@ -1,4 +1,13 @@
 
+/*
+ * AI OWNERSHIP MAP: canonical Drawing Library presentation.
+ * Base tokens and global controls: beginning of file.
+ * Artwork cards and SVG previews: middle of file.
+ * Sidebar layout and mobile behaviour: "Collapsible library navigation".
+ * Compact cards: "Dense overview"; final focus/touch rules: "Sidebar".
+ * Generated App/Library Styles v1.css is a build mirror, not editable source.
+ * Preserve cascade ordering when consolidating rules.
+ */
   :root {
     --bg: #0f1923;
     --surface: #152230;
