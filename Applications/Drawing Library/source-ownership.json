@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "thytabakman-jpg/Personal-Tools",
   "scope": "Drawing Library source and GitHub Pages publication",
-  "status": "current-state; migration not completed",
+  "status": "development tools migrated; runtime, catalogues, templates and artwork pending",
   "rules": [
     "Canonical source is edited only at source_path.",
     "Published paths are output contracts, not independent editing authorities.",
@@ -69,7 +69,7 @@
     },
     {
       "id": "library-scripts",
-      "source_path": "docs/",
+      "source_path": "Applications/Drawing Library/tools/",
       "source_patterns": [
         "*.py"
       ],
@@ -78,19 +78,35 @@
         "Inventory Library v1.py (compatibility wrapper; canonical tool in Applications/Drawing Library/tools/)",
         "Audit Dependencies v1.py (compatibility wrapper; canonical tool in Applications/Drawing Library/tools/)",
         "Card Links v1.py (compatibility wrapper; canonical tool in Applications/Drawing Library/tools/)",
-        "Regression Library v1.py (compatibility wrapper; canonical tool in Applications/Drawing Library/tools/)"
+        "Regression Library v1.py (compatibility wrapper; canonical tool in Applications/Drawing Library/tools/)",
+        "Check Artwork Mirror v1.py (compatibility wrapper; canonical implementation in Applications/Drawing Library/tools/)",
+        "Check Library v1.py (compatibility wrapper; canonical implementation in Applications/Drawing Library/tools/)",
+        "Prepare Library v1.py (compatibility wrapper; canonical implementation in Applications/Drawing Library/tools/)",
+        "Sync Artwork v1.py (compatibility wrapper; canonical implementation in Applications/Drawing Library/tools/)",
+        "Sync Library v1.py (compatibility wrapper; canonical implementation in Applications/Drawing Library/tools/)",
+        "Artwork Index/Refresh Index.py (compatibility wrapper; canonical implementation in Applications/Drawing Library/tools/)"
       ],
-      "source_role": "canonical source preparation and validation scripts, except builder wrapper",
+      "source_role": "Canonical Library preparation, sync, validation, indexing and maintenance scripts; docs/ retains compatibility entry points.",
       "published_paths": [
         "Scripts/"
       ],
       "target_source_path": "Applications/Drawing Library/tools/",
-      "migration_status": "in-progress",
+      "migration_status": "migrated-with-compatibility-entrypoints",
       "migrated_files": [
         "Applications/Drawing Library/tools/Inventory Library v1.py",
         "Applications/Drawing Library/tools/Audit Dependencies v1.py",
         "Applications/Drawing Library/tools/Card Links v1.py",
-        "Applications/Drawing Library/tools/Regression Library v1.py"
+        "Applications/Drawing Library/tools/Regression Library v1.py",
+        "Applications/Drawing Library/tools/Check Artwork Mirror v1.py",
+        "Applications/Drawing Library/tools/Check Library v1.py",
+        "Applications/Drawing Library/tools/Prepare Library v1.py",
+        "Applications/Drawing Library/tools/Sync Artwork v1.py",
+        "Applications/Drawing Library/tools/Sync Library v1.py",
+        "Applications/Drawing Library/tools/Refresh Index.py"
+      ],
+      "compatibility_entrypoints": [
+        "docs/*.py",
+        "docs/Artwork Index/Refresh Index.py"
       ]
     },
     {
