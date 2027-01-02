@@ -7,7 +7,6 @@ function paintPlanningObject(state){
     // Dashed 3D segments indicate an anticipated route, not completed action.
     actionSpatialRoutePaint(points,.68,true);
     spatialFarToNear(points,p=>p).forEach(point=>{
-     spatialLoop(point,.105,'yz',.16);
      spatialNode(point,.065,.8);
     });
     const cursor=actionSpatialPoint(points,distances,progress);
