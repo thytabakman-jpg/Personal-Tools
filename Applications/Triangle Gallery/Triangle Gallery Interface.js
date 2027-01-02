@@ -1,6 +1,17 @@
 // Gallery UI source: catalogue and review controls live here. Rendering is
 // mounted through component-gallery-adapter.js; build_native_gallery_preview.py
 // embeds the native transport and catalogue metadata. Geometry lives in Triangles/src/components/runtime.
+//
+// AI maintenance route (in execution order):
+// 1. Constants, graph-derived display order, records and filter classifications.
+// 2. Per-record camera defaults, inspector control mapping and review persistence.
+// 3. Card construction, observer registration and filter/URL synchronisation.
+// 4. Inspector lifecycle, focus restoration and timeline interactions.
+// 5. Card/inspector painting requests and animation clock.
+// Ownership invariants: this file creates review records and DOM controls;
+// component-gallery-adapter.js maps them to native component IDs;
+// component-transport.js owns iframe messages; native renderer owns geometry.
+// A display-order edit must not change a record's identity or renderer dispatch.
 'use strict';
 // === Constants & Initial State ===
 /*__PUBLIC_TRIANGLE_RENDERER__*/
