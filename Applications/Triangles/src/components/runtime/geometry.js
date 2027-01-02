@@ -1,3 +1,12 @@
+/* MOTION PREPARATION / OWNERSHIP (2027-01-02)
+ * Canonical reference: the original Thoughts / Feelings / Behaviours triangle.
+ * Owns cameraVector -> projectCameraVector -> project, viewport framing,
+ * scene assembly and drawing; does not advance animation time or select
+ * object-specific angular velocities. Parent rotations arrive from state.js
+ * via animation.js. Do not add another projector to individual objects.
+ * Before any future consolidation, compare projected vertices, pan/zoom,
+ * portal entry/return, Gallery, OBS and reduced-motion output.
+ */
 /* AI navigation: production renderer ownership map
  * 1. Canvas sizing, native camera, perspective and terminal coordinate contract.
  * 2. Shared hull, alpha occupancy and drawing primitives.
