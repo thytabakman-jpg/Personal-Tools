@@ -35,7 +35,9 @@
       path = pathTo(space); selected = name; selectedRelation = null;
     } else if (kind === 'group' && parts.length===3 && space === 'Ought' && isNativeOughtGroup(name)) {
       path = pathTo(space); selected = name; selectedRelation = null;
-    } else if (kind === 'detail' && parts.length===3 && data[space] && detailInSpace(name, space) && isNativeOughtDetail(detailRecord(name))) {
+    // Detail record IDs are namespaced (for example Ought:G), so the full
+    // suffix after the space is the canonical identity, not one token.
+    } else if (kind === 'detail' && parts.length>=3 && data[space] && detailInSpace(name, space) && isNativeOughtDetail(detailRecord(name))) {
       path = pathTo(space); selected = name; selectedRelation = null;
     } else if (kind === 'edge' && parts.length===4 && data[space]) {
       path = pathTo(space);
