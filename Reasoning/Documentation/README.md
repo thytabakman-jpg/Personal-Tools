@@ -171,3 +171,12 @@ Do not infer retirement of unverified material from historical recovery counts. 
 ### Tool continuity and terminology
 
 [Startup and terminology protocol](Tool%20Continuity.md). Consult verified current release evidence rather than treating historical release receipts as current.
+
+
+## JavaScript source intake (bounded)
+
+The shared `Core/source_intake.py` module classifies source paths and extracts
+explicit relative JavaScript/TypeScript module references. Native Architect
+`static_source_relationships` consumes this evidence for selected sources.
+This is lexical evidence, not parser-complete module resolution or runtime
+verification. See [Source Intake and Render Evidence]( Integration/Source%20Intake%20and%20Render%20Evidence.md). Interactive 3D capture and cross-tool adapters remain open.
