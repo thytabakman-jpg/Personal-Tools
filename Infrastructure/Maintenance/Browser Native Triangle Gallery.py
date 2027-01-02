@@ -26,16 +26,22 @@ with sync_playwright() as p:
     page = browser.new_page(viewport={"width":1440,"height":1000})
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
-    page.goto(BASE + "Triangle%20Gallery.html", wait_until="domcontentloaded")
-    page.wait_for_function("typeof window.gallerySetFilter === 'function' && document.querySelectorAll('.card').length === 71")
-    page.wait_for_function("document.querySelectorAll('.card iframe').length >= 3")
-# Wait for the Gallery page to carry the same qualified revision as the live
-# component release, not merely for the release receipt to update first.
-page.wait_for_function("""revision => {
- const frames=[...document.querySelectorAll('.card iframe')];
- return frames.length>=3 && frames.slice(0,3).every(f =>
-   new URL(f.src).searchParams.get('revision') === revision);
-}""", arg=REVISION, timeout=60000)
+    # Pages can publish the receipt and Gallery HTML at different moments.
+    # Reload the actual page until the iframe revision matches the receipt.
+    for deployment_attempt in range(24):
+        page.goto(BASE + "Triangle%20Gallery.html?release_check=" + str(deployment_attempt), wait_until="domcontentloaded")
+        page.wait_for_function("typeof window.gallerySetFilter === 'function' && document.querySelectorAll('.card').length === 71")
+        page.wait_for_function("document.querySelectorAll('.card iframe').length >= 3")
+        matched = page.evaluate("""revision => {
+          const frames=[...document.querySelectorAll('.card iframe')];
+          return frames.length>=3 && frames.slice(0,3).every(f =>
+            new URL(f.src).searchParams.get('revision') === revision);
+        }""", REVISION)
+        if matched:
+            break
+        time.sleep(5)
+    else:
+        raise AssertionError("Published Gallery HTML is stale relative to qualified Triangle release")
     def painted(frame):
         frame.wait_for_url("**/Triangles/component.html?*", wait_until="domcontentloaded")
         assert urlsplit(frame.url).path == "/Personal-Tools/Triangles/component.html"
