@@ -64,7 +64,7 @@ function rotateKey(r,key){
 const sourceName=r=>r.kind==='glyph'?'object-rendering.js':r.kind==='gyro'||r.kind==='tetra'?'semantic-geometry.js':r.kind==='pad'||r.kind==='axis'?'pad.js':'geometry.js';
 // Record camera state belongs to each card; no shared camera singleton.
 const defaults = () => ({
-  yaw: 0, pitch: 0, roll: 0, zoom: 1, panX: 0, panY: 0,
+  yaw: 0, pitch: 0, roll: 0, zoom: 1.12, panX: 0, panY: 0,
   speed: 1, time: 0, paused: false
 });
 let reviewMode=new URLSearchParams(location.search).get('review')==='1';document.body.classList.toggle('review-mode',reviewMode);$('reviewMode').setAttribute('aria-pressed',String(reviewMode));$('reviewMode').textContent=reviewMode?'Exit review':'Review tools';
