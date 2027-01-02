@@ -18,6 +18,18 @@ For runtime file-by-file ownership, common failure routes and the main runtime r
 
 The bundle prefix/suffix files at this level are assembly boundaries. Keep them at the root unless the build contract is deliberately changed and verified.
 
+## Task routes
+
+| Task | Start here | Also trace |
+| --- | --- | --- |
+| Change an individual 3D object | [Runtime artwork index](runtime/README.md#artwork-ownership-index) | [Object contracts and dispatch](runtime/object-definitions.js), shared rendering and the actual scene consumer |
+| Change identity, ancestry or concept relationships | [Model guide](model/README.md), [detail topology](model/detail-topology.js) | [Runtime inventory](runtime/object-definitions.js) and actual callers |
+| Change camera or scene | [Main geometry](runtime/geometry.js) or [map camera](map/camera.js) | [Runtime boundaries](runtime/README.md#assembly-and-boundaries) and the affected consumer |
+| Change selection or navigation | [Navigation](runtime/navigation.js) and [input](runtime/input.js) | [State](runtime/state.js), [hit testing](runtime/object-hit.js) and [focus rendering](runtime/focus-rendering.js) |
+| Change learning content or activities | [Education guide](education/README.md) | Its referenced model and runtime consumers |
+| Change OBS presentation | [Presentation display](runtime/presentation-display.js) | [Presentation styles](styles/presentation.css) and the actual OBS consumer |
+| Change Gallery rendering or identity | [Gallery adapter](../component-gallery-adapter.js) | [Runtime object dispatch](runtime/object-definitions.js) and the [Gallery guide](../../../Triangle%20Gallery/README.md) |
+
 ## Find and repair
 
 1. Identify the observable defect and its owner above. For a terminal-object visual, begin with [runtime/object-definitions.js](runtime/object-definitions.js) and the named artwork file, then [runtime/geometry.js](runtime/geometry.js), [runtime/semantic-geometry.js](runtime/semantic-geometry.js) and [model/visual-definitions.js](model/visual-definitions.js) as relevant.
