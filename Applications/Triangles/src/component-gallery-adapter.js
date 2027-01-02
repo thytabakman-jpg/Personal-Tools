@@ -3,10 +3,13 @@
  * No dependency on Study Guide HTML or private repository credentials.
  * Canonical geometry: src/components/runtime/geometry.js (cameraVector, project); src/components/runtime/terminal-objects.js (reviewedTerminalGlyph).
  * Navigation: Applications/Triangles/README.md and Documentation/Terminal Object Audit.md.
- * This adapter forwards camera and timeline state; it is not a second glyph renderer.\n * API: nativeId maps identities; mount owns transport; render reuses by host;\n * dispose releases the host. UI controls and native painter geometry live elsewhere.
+ * This adapter forwards camera and timeline state; it is not a second glyph renderer.
+ * API: nativeId maps identities; mount owns transport; render reuses by host;
+ * dispose releases the host. UI controls and native painter geometry live elsewhere.
  */
 (function(root){
   'use strict';
+  // Host identity is the lifecycle key: one isolated transport per DOM viewport.
   const views=new WeakMap();
 
   // === Identity mapping ===
@@ -50,7 +53,8 @@
     return {id,sourceUrl:options.sourceUrl,sourceRevision:options.sourceRevision,controller,render,dispose(){controller.dispose();}};
   }
   // === Render lifecycle and disposal ===
-  // Remount only when identity or qualified source changes; otherwise forward state.\n  // The WeakMap prevents one inspector from stealing another card's controller.
+  // Remount only when identity or qualified source changes; otherwise forward state.
+  // The WeakMap prevents one inspector from stealing another card's controller.
   function render(record,time,options){
     const host=record.canvas,id=nativeId(record);
     if (!(host instanceof HTMLElement)) throw TypeError('Gallery record requires a viewport element');
