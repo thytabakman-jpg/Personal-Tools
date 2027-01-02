@@ -25,6 +25,10 @@ This directory owns the **editable public Gallery presentation source**, not the
 
 **Source order:** The template and styles follow page order (header, controls, grid/cards, inspector, footer, responsive overrides). The interface owns control behaviour, native host creation and disposal; the adapter owns component transport. For terminal semantics follow the [Terminal Object Audit](../Triangles/Documentation/Terminal%20Object%20Audit.md).
 
+## Gallery Order Contract
+
+The Gallery Interface owns presentation order in `recs`: foundational shapes, PAD dimensions, terminal concepts, then relationship artwork. Terminal concepts follow a depth-first traversal of canonical `data[space].nodes` from `root`; unknown identities remain visible at the end, alphabetically. Relationship artwork follows its parent graph space, then label. The graph owns conceptual hierarchy, terminal-objects.js owns artwork, and the Gallery owns display order. Cards, category filters and previous/next inspector navigation all consume the same ordered records. Do not duplicate terminal identity definitions or change graph order solely to adjust gallery presentation.
+
 ## Operating Instructions
 
 **Build and publish:** Run `python3 "docs/Build Library Site.py" --output _library-stage` from repository root, inspect `_library-stage/Triangle Gallery.html` and `_library-stage/Triangle Gallery Presentation.css`, then use the existing [Pages workflow](../../.github/workflows/publish-drawing-library.yml). Check the [Gallery live URL](https://thytabakman-jpg.github.io/Personal-Tools/Triangle%20Gallery.html), object inspection, rotation, mobile layout, Library navigation and OBS/standalone Triangles regressions. Never edit staged output or release receipts to bypass qualification.
