@@ -2161,7 +2161,7 @@ body[data-presentation-display="true"] #dimensionPanel .ought-object-svg { backg
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-standalone-source" content="73f3ef6711d913377451574f61b2a60789a5291c"/>
+<meta name="triangle-standalone-source" content="4dc30bb6daa7167b05550d895ce0a4ea45a12d7d"/>
 </head>
 <body><script>if(new URLSearchParams(location.search).get("obs")==="1")document.body.dataset.obsOutput="true";</script>
   <!-- Set the initial workspace before rendering; OBS retains the Triangle surface. -->
@@ -5252,8 +5252,8 @@ let hit = [], edgeHit = [], hover = null, hoverRelation = null;
 let drag = null, prev = 0, W = 0, H = 0;
 
 // Motion route: input.js changes controls; animation.js advances phases;
-// geometry.js, pad.js and is-object.js consume them. The isolated Gallery
-// timeline maps its own playback time in ../../component-isolated-view.js.
+// geometry.js, pad.js and is-object.js consume them. The Gallery and map
+// use the same phase engine with their own playback controls.
 // === Affect and semantic motion state ===
 // The shared frame loop advances these phases; no independent timers live here.
 let feelingsMode="pad", padPhase=0, affectDemoPaused=false, feelingsGyroSpinAngle=0, feelingsGyroPrecessionAngle=0;
@@ -5302,6 +5302,31 @@ function motionGate(x){return Math.sin(Math.PI*motionUnit(x))**2;}
 function motionMix(a,b,u){return a.map((v,i)=>v+(b[i]-v)*u);}
 function motionFadeCycle(q,enter,hold,exit){return motionSmooth(q/enter)*(1-motionSmooth((q-hold)/(exit-hold)));}
 const SEMANTIC_PHASE_RATE=.31;
+// One phase engine serves the native scene, map and isolated Gallery.
+// Hosts choose which clocks advance; the rates and angle maths remain here.
+function motionAdvancePhases(elapsedSeconds,rotationSeconds,options){
+    if(options.affect) padPhase += elapsedSeconds * AFFECT_DEMO_SPEED;
+    if(options.semantic) isGyroPhase += rotationSeconds * SEMANTIC_PHASE_RATE;
+    if(options.spatial){
+        feelingsGyroSpinAngle = motionAdvanceAngle(feelingsGyroSpinAngle,rotationSeconds,-rotationSpeed*.80);
+        if(options.precession) feelingsGyroPrecessionAngle = (feelingsGyroPrecessionAngle+rotationSeconds*.30)%(2*Math.PI);
+        parentSpinAngle = motionAdvanceAngle(parentSpinAngle,rotationSeconds,rotationSpeed);
+        if(options.rock) parentRockPhase = (parentRockPhase+rotationSeconds*(.25+tumbleSpeed*.10))%(2*Math.PI);
+        parentTumbleAngle = (20+8*motionRock())*Math.PI/180;
+        isGyroPrecession += rotationSeconds*.30;
+    }
+    if(options.child) childPhase = motionAdvanceAngle(childPhase,rotationSeconds,childRotation);
+}
+// Gallery seek reconstructs from zero at current settings; it does not replay
+// a history of speed changes or transitions. Native playback remains incremental.
+function motionSeekTimeline(seconds){
+    resetMotionPhases(true);
+    motionAdvancePhases(seconds,seconds,{affect:true,semantic:true,spatial:true,precession:true,rock:true,child:true});
+}
+function motionSeekDemonstration(seconds){
+    padPhase=0;isGyroPhase=0;
+    motionAdvancePhases(seconds,seconds,{affect:true,semantic:true});
+}
 function motionSeconds(){return reduced?0:isGyroPhase/SEMANTIC_PHASE_RATE;}
 function motionRock(offset=0){return reduced||tumbleSpeed===0?0:Math.sin(parentRockPhase+offset);}
 function motionAdvanceAngle(angle,seconds,degreesPerSecond){return (angle+seconds*degreesPerSecond*Math.PI/180)%(2*Math.PI);}
@@ -6724,7 +6749,7 @@ function paintOughtDetail(key,detailState){
  * Route sampling and shared semantic models use world-space coordinates;
  * no individual object artwork is defined here.
  */
-// Navigation: route sampling -> objectSpatialPainter -> motion parameters ->
+// Navigation: route sampling -> objectSpatialPainter ->
 // pure semantic models. Named artwork is dispatched by object-definitions.js;
 // object-rendering.js passes these helpers and a shared clock to the painter.
 // === Shared dimensions and route sampling ===
@@ -6889,18 +6914,9 @@ function objectSpatialPainter(at,r,hostCamera,paint,c){
   line:spatialLine,node:spatialNode,face:spatialFace,loop:spatialLoop,path,shell,arrow,box,ellipsoid};
 }
 
-// Shared object models and motion parameters.
-// === Per-identity pacing and defence response ===
-const TERMINAL_MOTION_SCALE=Object.freeze({
- Be:1.9,Do:1.35,Reason:1.4,Actuality:2,Possibility:2,Necessity:1.9,
- Desire:1.2,Goal:1.15,Value:1.7,
- Pleasant:1.9,Unpleasant:1.9,Neutral:1.9,
- Self:1.3,Situation:1.65,Others:1.3,
- Neural:1.4,Bodily:1.05,Felt:1.85,
- Choice:1.5,Planning:1.35,Execution:1.35,
- Context:1.9,Repetition:1.7,Automaticity:1.5,
- Orienting:1.5,Approach:1.5,Defence:1.5
-});
+// Shared object models.
+// === Defence response model ===
+
 // Six illustrative biological responses, not additional graph concepts.
 // The shared orbit moves the local reference frames; each response has its
 // own bounded clock and organism/stimulus geometry in that frame.
@@ -7610,10 +7626,22 @@ function terminalCompositionHelpers(art,c,r,detail){
 
  return {spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives};
 }
+// Per-object internal pacing remains distinct from the common rotation controls.
+const TERMINAL_MOTION_SCALE=Object.freeze({
+ Be:1.9,Do:1.35,Reason:1.4,Actuality:2,Possibility:2,Necessity:1.9,
+ Desire:1.2,Goal:1.15,Value:1.7,
+ Pleasant:1.9,Unpleasant:1.9,Neutral:1.9,
+ Self:1.3,Situation:1.65,Others:1.3,
+ Neural:1.4,Bodily:1.05,Felt:1.85,
+ Choice:1.5,Planning:1.35,Execution:1.35,
+ Context:1.9,Repetition:1.7,Automaticity:1.5,
+ Orienting:1.5,Approach:1.5,Defence:1.5
+});
+
 // Shared animation clock and easing aliases for all reviewed terminal identities.
 // This is timing only; geometry and canonical identity selection stay separate.
 // Motion route: animation.js advances isGyroPhase; state.js defines the shared
-// easing functions; object-geometry.js defines per-identity motion scales.
+// easing functions; the pacing table above defines per-identity motion scales.
 function terminalMotionContext(k){
  // Reduced motion freezes the shared clock; identity scenes may select a stable pose.
  const t=reduced?1.75:isGyroPhase*3*(TERMINAL_MOTION_SCALE[k]||1);
@@ -9877,24 +9905,13 @@ function advanceScenePhases(dt, t) {
     const elapsedSeconds = dt / 1000;
     const needsSpatialRotation = !drag && (spin || (!reduced && geometryMode === 'perpendicular'));
     const rotationSeconds = needsSpatialRotation ? elapsedSeconds * travelRotationFactor(t) : 0;
-    if (spin && !drag) {
-        const seconds = rotationSeconds;
-        // Circular spin stays continuous; the second motion is a bounded rock, not an end-over-end tumble.
-        // The affect demo has a slower independent clock. Holding a rating does not freeze
-        // the shared terminal-symbol phase below.
-        if (!reduced && !affectDemoPaused) padPhase += elapsedSeconds * AFFECT_DEMO_SPEED;
-        // Feelings phase advances at 80% of the parent rate. padFrame adds bounded pitch/roll to the whole frame.
-        feelingsGyroSpinAngle = motionAdvanceAngle(feelingsGyroSpinAngle, seconds, -rotationSpeed * .80);
-        if (!reduced) feelingsGyroPrecessionAngle = (feelingsGyroPrecessionAngle + seconds * .30) % (2 * Math.PI);
-        parentSpinAngle = motionAdvanceAngle(parentSpinAngle, seconds, rotationSpeed);
-        if (tumbleSpeed > 0) parentRockPhase = (parentRockPhase + seconds * (.25 + tumbleSpeed * .10)) % (2 * Math.PI);
-        parentTumbleAngle = (20 + 8 * motionRock()) * Math.PI / 180;
-        isGyroPhase += seconds * SEMANTIC_PHASE_RATE;
-        isGyroPrecession += seconds * .30;
-    }
-    if (!reduced && !drag && geometryMode === 'perpendicular') {
-        childPhase = motionAdvanceAngle(childPhase, rotationSeconds, childRotation);
-    }
+    const active = spin && !drag;
+    motionAdvancePhases(elapsedSeconds,rotationSeconds,{
+        affect:active && !reduced && !affectDemoPaused,
+        semantic:active, spatial:active,
+        precession:active && !reduced, rock:active && tumbleSpeed>0,
+        child:!reduced && !drag && geometryMode==='perpendicular'
+    });
 }
 // The stage element is fixed for the lifetime of this renderer; avoid a DOM lookup on every frame.
 const triangleAnimationStage = $('stage');
@@ -15796,8 +15813,7 @@ function mapFrame(t){
  let changed=false;
  if(spin&&!mapDrag&&!reduced){
   mapAngle=motionAdvanceAngle(mapAngle*Math.PI/180,dt/1000,rotationSpeed)*180/Math.PI;
-  isGyroPhase+=dt/1000*SEMANTIC_PHASE_RATE;
-  if(!affectDemoPaused&&document.getElementById('stage').classList.contains('full-map-active'))padPhase+=dt/1000*AFFECT_DEMO_SPEED;
+  motionAdvancePhases(dt/1000,dt/1000,{semantic:true,affect:!affectDemoPaused&&document.getElementById('stage').classList.contains('full-map-active')});
   updateMapRelationGlyphs();changed=true;
  }
  if(mapFocusBegin){
