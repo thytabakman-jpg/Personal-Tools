@@ -21,3 +21,5 @@ explicit relative JavaScript/TypeScript module references. Native Architect
 `static_source_relationships` consumes this evidence for selected sources.
 This is lexical evidence, not parser-complete module resolution or runtime
 verification. See [Source Intake and Render Evidence]( Documentation/Integration/Source%20Intake%20and%20Render%20Evidence.md). Interactive 3D capture and cross-tool adapters remain open.
+
+Native Pedagogy now accepts `review_task(kind="rendered_scene", scene={"expected": ..., "observations": ..., "upper_bounds": ...})` for externally measured render traces. This does not capture frames or establish visual quality. See `Documentation/Integration/Source Intake and Render Evidence.md`.
