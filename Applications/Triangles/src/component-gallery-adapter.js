@@ -53,7 +53,8 @@
     return {id,sourceUrl:options.sourceUrl,sourceRevision:options.sourceRevision,controller,render,dispose(){controller.dispose();}};
   }
   // === Render lifecycle and disposal ===
-  // Remount only when identity or qualified source changes; otherwise forward state.\n  // The WeakMap prevents one inspector from stealing another card's controller.
+  // Remount only when identity or qualified source changes; otherwise forward state.
+  // The WeakMap prevents one inspector from stealing another card's controller.
   function render(record,time,options){
     const host=record.canvas,id=nativeId(record);
     if (!(host instanceof HTMLElement)) throw TypeError('Gallery record requires a viewport element');
