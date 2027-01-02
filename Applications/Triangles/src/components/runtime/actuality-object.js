@@ -1,6 +1,6 @@
 /* Actuality: authored terminal artwork. Uses the shared camera and scene state. */
 function paintActualityObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {spatialNode,spatialLoop,lab}=state;
 
    // Actuality is one realised state, not a menu of alternatives.
    // The enclosing world-space meridians convey a bounded 3D state;

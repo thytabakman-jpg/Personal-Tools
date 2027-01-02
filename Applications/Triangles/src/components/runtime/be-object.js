@@ -1,6 +1,6 @@
 /* Be: authored terminal artwork. Uses the shared camera and scene state. */
 function paintBeObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {f,spatialLine,spatialNode,spatialLoop,spatialPath,lab}=state;
 
    // Current and ideal are distinct positions in one shared 3D frame.
    // The connecting distance is the discrepancy; camera rotation reveals

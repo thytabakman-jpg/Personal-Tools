@@ -1,6 +1,6 @@
 /* Planning: authored terminal artwork. Uses the shared camera and scene state. */
 function paintPlanningObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {t,cyc,unit,gate,spatialNode,spatialLoop,spatialFarToNear,lab,actionSpatialRoutePaint}=state;
 
     const {distances,spatialPoints:points}=actionRouteModel();
     const phase=reduced?.82:cyc(t*.15),progress=unit(phase/.82);

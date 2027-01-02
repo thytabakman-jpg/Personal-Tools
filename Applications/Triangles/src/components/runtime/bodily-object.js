@@ -1,6 +1,6 @@
 /* Bodily: authored terminal artwork. Uses the shared camera and scene state. */
 function paintBodilyObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {c,t,pi,cyc,f,spatialLoop,spatial,beamPath,lab,seek}=state;
 
    // Bodily activation propagates through spatial physiological channels.
    const phase=reduced?.72:cyc(t*.22),amp=.10+.25*f;

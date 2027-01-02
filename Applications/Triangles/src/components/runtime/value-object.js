@@ -1,6 +1,6 @@
 /* Value: authored terminal artwork. Uses the shared camera and scene state. */
 function paintValueObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {c,t,cyc,unit,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatialFarToNear,lab,seek}=state;
 
    // A stable value provides an orientation in a field of possible directions.
    // A faceted 3D compass crystal, not a set of planar rings.

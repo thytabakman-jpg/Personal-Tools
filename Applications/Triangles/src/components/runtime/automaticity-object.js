@@ -1,6 +1,6 @@
 /* Automaticity: authored terminal artwork. Uses the shared camera and scene state. */
 function paintAutomaticityObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {c,t,cyc,unit,spatialNode,spatialLoop,beamPath,arrow,box,lab,seek}=state;
 
    // A cue precedes a rapid learned response. Unlike Repetition, this
    // illustrates one cue-triggered episode, not three recurring actions.

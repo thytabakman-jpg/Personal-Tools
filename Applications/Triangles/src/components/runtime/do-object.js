@@ -1,6 +1,6 @@
 /* Do: authored terminal artwork. Uses the shared camera and scene state. */
 function paintDoObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {c,t,cyc,gate,spatialLoop,beamPath,shell,arrow,box,lab,seek,agent}=state;
 
    // Obligation is a gate between a subject and an action, not a flat arrow.
    const a=[-.73,.17,-.29],gateAt=[-.14,.03,.13],b=[.70,-.14,.38],route=[a,[-.4,.17,-.29],gateAt,b];

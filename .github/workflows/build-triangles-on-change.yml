@@ -39,6 +39,8 @@ jobs:
         with:
           node-version: '22'
       - name: Qualify Triangles and Gallery together
+        env:
+          TRIANGLE_PEDAGOGY_EVIDENCE: ${{ runner.temp }}/triangle-pedagogy.json
         shell: pwsh
         run: |
           python Applications/Triangles/tools/prepare_release.py --output triangle-release-candidate
