@@ -7,6 +7,7 @@ const vm=require('node:vm');
 const runtime=path.resolve(__dirname,'../src/components/runtime');
 const read=name=>fs.readFileSync(path.join(runtime,name),'utf8');
 const source=read('terminal-objects.js');
+const definitions=read('object-definitions.js');
 const artwork=Object.fromEntries(fs.readdirSync(runtime).filter(n=>n.endsWith('-object.js')).map(n=>[n,read(n)]));
 const bundle=[read('object-definitions.js'),read('object-geometry.js'),...Object.values(artwork),source].join('\n');
 const sandbox={Math,motionUnit:u=>Math.max(0,Math.min(1,u)),motionSmooth:u=>{const x=Math.max(0,Math.min(1,u));return x*x*(3-2*x);}};
@@ -29,7 +30,7 @@ const t=sandbox.__terminalTest;
 // same object; a redundant state adapter previously risked recursive calls.
 assert.equal(source.includes('function terminalSceneState('),false);
 for(const family of ['paintTerminalConcepts','paintTerminalExperience','paintTerminalActions']){
- const body=source.slice(source.indexOf('function '+family+'(state){'));
+ const body=definitions.slice(definitions.indexOf('function '+family+'(state){'));
  assert.ok(body.startsWith('function '+family+'(state){'));
  assert.ok(body.slice(0,500).includes('}=state;'));
 }
@@ -38,10 +39,10 @@ for(const family of ['paintTerminalConcepts','paintTerminalExperience','paintTer
 assert.ok(artwork['neural-object.js'].includes('const axonAtX=x=>'));
 assert.ok(artwork['neural-object.js'].includes('const sheath=[p,...axon.filter(v=>v[0]>start&&v[0]<end),q]'));
 assert.ok(!artwork['neural-object.js'].includes('terminalProgress((x-.07)/(.74-.07))'));
-// Stage 4: inspect every identity's source owner and enforce a one-to-one
+// Inspect every identity's source owner and enforce a one-to-one
 // reviewed dispatch. Every terminal identity has its own case.
 const reviewedCaseCounts=new Map();
-const reviewedSource=source.slice(source.indexOf('function paintTerminalConcepts(state){'),source.indexOf('// === Canonical identity dispatch ==='));
+const reviewedSource=definitions.slice(definitions.indexOf('function paintTerminalConcepts(state){'),definitions.indexOf('function paintOughtDetail('));
 for(const match of reviewedSource.matchAll(/case '([^']+)':/g)){
  reviewedCaseCounts.set(match[1],(reviewedCaseCounts.get(match[1])||0)+1);
 }
@@ -79,7 +80,7 @@ for(const name of identities){
 }
 assert.deepEqual(Object.keys(t.scale).sort(),identities.slice().sort());
 for(const name of identities){
- assert.match(source,new RegExp("case '"+name+"':"));
+ assert.match(definitions,new RegExp("case '"+name+"':"));
 }
 const arc=Array.from(t.arc([[0,0,0],[3,0,0],[3,4,0]]));
 assert.ok(Math.abs(arc[1]-3/7)<1e-12);

@@ -11,7 +11,9 @@ The editable runtime is assembled in the exact order specified by [../../manifes
 | `state.js` | Shared navigation and camera state |
 | `object-hit.js` | Object hit testing |
 | `geometry.js` | Main Canvas camera, projection, drawing primitives and scene composition |
-| `terminal-objects.js` | Canonical 27 terminal identities, their semantic models and XYZ artwork |
+| `object-definitions.js` | Canonical object contracts and terminal and Ought detail artwork dispatch |
+| `object-geometry.js` | Shared 3D object geometry and painter |
+| `terminal-objects.js` | Terminal motion, composition and fallback; artwork lives in named object files |
 | `labels.js` | Runtime label presentation |
 | `pad.js` | On-screen navigation pad |
 | `semantic-geometry.js` | Semantic stage geometry |
@@ -20,12 +22,12 @@ The editable runtime is assembled in the exact order specified by [../../manifes
 | `input.js` | Keyboard/pointer interaction routing |
 | `presentation-display.js` | Presentation and OBS output |
 
-This is an inventory of the 13 manifest-listed JavaScript inputs, not a claim that the filesystem contains no other files.
+This table highlights runtime responsibilities; the manifest lists every assembled input.
 
 ## Change routing
 
-- **Wrong 3D terminal image:** inspect `terminal-objects.js` identity dispatch, then `geometry.js` projection and `semantic-geometry.js`. Check [the terminal audit](../../../Documentation/Terminal%20Object%20Audit.md) before changing meaning.
-- **Every Gallery object looks identical:** trace the selected identity through the [Gallery adapter](../../component-gallery-adapter.js), `terminal-objects.js` dispatch and `geometry.js` fallback. Do not add a second Gallery renderer.
+- **Wrong 3D terminal image:** inspect `object-definitions.js` identity dispatch, then `geometry.js` projection and `semantic-geometry.js`. Check [the terminal audit](../../../Documentation/Terminal%20Object%20Audit.md) before changing meaning.
+- **Every Gallery object looks identical:** trace the selected identity through the [Gallery adapter](../../component-gallery-adapter.js), `object-definitions.js` dispatch and `geometry.js` fallback. Do not add a second Gallery renderer.
 - **Incorrect camera, depth, occlusion or zoom:** begin at `geometry.js`. Its camera/projection is canonical for native terminals.
 - **Wrong selection, arrow navigation or Back:** inspect `navigation.js`, then `state.js`, `input.js` and `pad.js`.
 - **Incorrect motion:** inspect `animation.js` and the specific terminal motion model; preserve reduced-motion semantics.

@@ -6,7 +6,7 @@
  * 5. drawCurrent(): top-level scene/transition dispatch.
  *
  * Ownership boundary: semantic stage coordinates live in semantic-geometry.js;
- * reviewed terminal identities live in terminal-objects.js; animation timing
+ * reviewed terminal identities live in object-definitions.js; animation timing
  * lives in animation.js. Keep the single cameraVector/project authority here.
  * When changing an output, inspect the manifest order and Gallery/OBS consumers.
  */
@@ -15,10 +15,10 @@
  *
  * OWNERSHIP
  * - Canonical camera, projection and scene assembly for standalone Triangles
- *   and the shared Gallery; terminal artwork lives in terminal-objects.js.
+ *   and the shared Gallery; terminal artwork lives in named object files.
  * - Concatenated in src/manifest.json order; shares state, animation,
  *   semantic geometry and input/pad runtime bindings. No independent Gallery painter.
- * - Terminal artwork: components/runtime/terminal-objects.js (loaded next).
+ * - Terminal artwork: named *-object.js files; object-definitions.js selects them.
  * - Terminal pedagogy: Applications/Triangles/Documentation/Terminal Object Audit.md.
  * - Build, tests and publication: Applications/Triangles/README.md.
  *
@@ -53,7 +53,7 @@
  *    Relationship semantics, animation, depth presentation and clearances.
  * 6. registerSceneLabelHits -> sceneRelationshipIndex -> drawScene
  *    Label-hit registration, relationship lookup and scene composition.
- * For terminal semantic models, artwork and fallback, open terminal-objects.js
+ * For terminal models and fallback, open terminal-objects.js; artwork is in named object files
  * and follow its local AI navigation map.
  *
  * COORDINATE CONTRACT
@@ -419,7 +419,7 @@ function drawLeafDive(k,interactive=true){
  if(interactive){hit=[];edgeHit=[];}
  if(raw>=1&&motion)leafTransition=null;
 }
-// Terminal artwork and its fallback are defined in terminal-objects.js.
+// Terminal composition and fallback are defined in terminal-objects.js.
 // === Return emphasis ===
 // Emphasize the restored child only once the parent has settled.
 function drawReturnContext(){

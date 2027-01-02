@@ -12,13 +12,14 @@ class NeuralObjectOwnershipTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.art = (RUNTIME / "neural-object.js").read_text(encoding="utf-8")
+        cls.definitions = (RUNTIME / "object-definitions.js").read_text(encoding="utf-8")
         cls.terminal = (RUNTIME / "terminal-objects.js").read_text(encoding="utf-8")
         cls.manifest = json.loads((SRC / "manifest.json").read_text(encoding="utf-8"))["js"]
 
     def test_neural_art_has_one_owner(self):
         self.assertIn("function paintNeuralObject(state)", self.art)
         self.assertNotIn("function paintNeuralObject(", self.terminal)
-        self.assertIn("case 'Neural':paintNeuralObject(state);break;", self.terminal)
+        self.assertIn("case 'Neural':paintNeuralObject(state);break;", self.definitions)
         self.assertEqual(self.art.count("const dendrites="), 1)
         self.assertNotIn("const dendrites=", self.terminal)
 
