@@ -1,8 +1,15 @@
 #!/usr/bin/env python3
-"""Build a PRIVATE Drawing Library integration preview from its pinned public template.
+"""Assemble the native Gallery page for previews and Triangles release candidates.
 
-No Study Guide extraction, duplicate artwork, publishing or private credentials.
-The current gallery UI is supplied as an input, never maintained as a second copy.
+The CLI builds a local preview from a pinned template. prepare_release.py also
+imports build() when assembling the qualified standalone release. The Gallery
+interface and base styles are owned by Applications/Triangle Gallery; the
+native renderer and transport are owned by Applications/Triangles/src.
+
+build() embeds those inputs and adapts the Gallery interface to the native
+component transport. Its exact replacement strings are an assembly contract:
+when changing matching interface or template markup, update this builder too.
+This module does not publish or access private Study Guide resources.
 """
 import argparse
 import hashlib
