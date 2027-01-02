@@ -2161,7 +2161,7 @@ body[data-presentation-display="true"] #dimensionPanel .ought-object-svg { backg
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-standalone-source" content="7d05db787e9b5aa53c2c02908552b414b57d2647"/>
+<meta name="triangle-standalone-source" content="6fbada08bfc97aeb046d74ec69b5e1ff23fdac0f"/>
 </head>
 <body><script>if(new URLSearchParams(location.search).get("obs")==="1")document.body.dataset.obsOutput="true";</script>
   <!-- Set the initial workspace before rendering; OBS retains the Triangle surface. -->
@@ -6625,7 +6625,7 @@ function object3DRecord(identity){
   family:REVIEWED_TERMINAL_IDENTITIES.includes(identity)?'terminal':'semantic',
   reviewed:Boolean(contract),
   contract,
-  renderOwner:REVIEWED_TERMINAL_IDENTITIES.includes(identity)?(['Pleasant','Unpleasant','Neutral'].includes(identity)?'valence-object.js':identity.toLowerCase()+'-object.js'):identity==='root'?'geometry.js':'semantic-geometry.js'
+  renderOwner:REVIEWED_TERMINAL_IDENTITIES.includes(identity)?(['Pleasant','Unpleasant','Neutral'].includes(identity)?'valence-object.js':identity.toLowerCase()+'-object.js'):identity==='root'?'geometry.js':identity==='Is'?'is-object.js':identity==='Thoughts'?'thoughts-product-object.js':identity==='Ought'?'ought-object.js':['Feelings','Valence','Arousal','Dominance'].includes(identity)?'affect-object.js':'semantic-geometry.js'
  });
 }
 
@@ -8606,286 +8606,7 @@ function paintOughtThresholdObject(state){
   node([-.35,.43,.12],.09,.38);chamber(b,.23);node(b,.12);
 }
 
-/* AI navigation: semantic renderer responsibility index
- * semanticSpec: identity classification and semantic topology.
- * affectStageLayout / valenceBLayout: affect coordinates shared by paint and input.
- * drawAffectLenses / drawAffectModelB: affect presentation.
- * semanticProject: camera-aware semantic projection (not the native camera).
- * isGyro*: Is-space geometry and painting.
- * ought*: Ought group, root, details and transitions.
- * thoughts*: Thoughts product-space geometry.
- * semanticDraw / semanticScene / drawAny: scene and hit registration.
- *
- * Editing invariant: preserve each concept's semantic meaning and the matching
- * pointer/hit-test conversion. Camera projection belongs to geometry.js;
- * reviewed terminal artwork belongs to the named runtime object files.
- */
-/* AI architecture map: runtime/semantic-geometry.js
- * Purpose: Convert semantic identities into model-specific spatial layouts.
- * Responsibility: semantic classification/layout, affect and valence, Is gyroscope,
- * Ought peer groups, Thoughts product space and semantic scene dispatch.
- * Contract: authored semantic identities are not projected screen coordinates;
- * shared coordinate conversions support both painting and interaction.
- * Boundary: runtime/geometry.js owns production cameraVector/project;
- * runtime/terminal-objects.js dispatches the 27 glyph identities to artwork files.
- * Navigation: Applications/Triangles/Documentation/Terminal Object Audit.md.
- */
-/*
- * SEMANTIC VS TERMINAL BOUNDARY
- * This file maps named concepts into spatial stages (e.g. affect axes,
- * Is/Ought and Thoughts). It does not author the reviewed terminal glyphs.
- * If a terminal appears flat, inspect reviewedTerminalGlyph() and
- * objectSpatialPainter() in object-geometry.js before changing these
- * semantic layouts; geometry.js owns the camera. If a stage axis appears wrong,
- * inspect semanticSpec/semanticProject and the matching hit-test conversion.
- * Pedagogical invariant: axis direction and concept identity survive camera
- * motion; decorative perspective must not reverse meaning or selection.
- *
- * Responsibility zones (source order): semantic identities and projection;
- * affect and valence coordinates; Is gyroscope; Ought geometry;
- * Thoughts product space; semantic scene dispatch; affect alternatives.
- * Semantic dive navigation now belongs to runtime/navigation.js. These zones share manifest-scoped bindings with geometry.js.
- * Do not split or reorder without checking manifest order, hit registration,
- * camera projection, animation, Gallery and OBS consumers.
- * Function navigation (search symbols rather than fixed line numbers):
- * semanticSpec: semantic topology and identity; semanticProject: camera-aware placement;
- * affectStageLayout / valenceBLayout: affect/valence coordinate systems;
- * isGyro* functions: Is-space rings and projection;
- * drawAffectLenses: affect display; animation.js: frame sequencing.
- * The native cameraVector/project authority lives in geometry.js, not here.
- * Conceptual terminal object distinctions: Applications/Triangles/Documentation/Terminal Object Audit.md.
- * Source ownership and publication: Applications/Triangles/README.md.
- * Coordinate contract: semantic coordinates are not Canvas pixels; keep selection
- * and hit-testing aligned with rendered projection when changing a layout.
- */
-/* ===== runtime/semantic-geometry.js ===== */
-/* Semantic and dimensional geometry, including PAD, Valence and Is renderers. */
-// Semantic families follow classification, affect, Is, Ought and Thoughts; each groups layout, projection and painting.
-// === Semantic space classification ===
-const semanticSpace = key => key === 'Feelings' || key === 'Ought' || panelSpaces.has(key);
-const semanticNames = ['Valence', 'Arousal', 'Dominance'];
-// Choose authored semantic topology without changing the renderer's geometry.
-function semanticSpec(k) {
-    if (k === 'Feelings') {
-        return {axes: semanticNames.map((n, i) => ({n, v: [[1,0,0],[0,1,0],[0,0,1]][i]}))};
-    }
-    if (dimensionalSpaces.has(k)) {
-        return {axes: [{n: k, v: [1,0,0]}]};
-    }
-    if (k === 'Is') {
-        return {rings: true, points: [['Possibility',[-.30,-.68,0]],['Actuality',[.30,-.48,0]],['Necessity',[0,0,0]]]};
-    }
-    if (k === 'Intentional') {
-        return {
-            points: [['Choice', [0, -.80, 0]], ['Planning', [.75, .52, 0]], ['Execution', [-.75, .52, 0]]],
-            edges: [[0, 1], [1, 2], [2, 0]]
-        };
-    }
-    const names = data[k].nodes;
-    const top = k === 'Ought' ? 'Reason' : k === 'Reactive' ? 'Orienting' : names[2];
-    const rest = names.filter(n => n !== top);
-    return {points: [[top,[0,-.78,0]],[rest[0],[-.72,.54,0]],[rest[1],[.72,.54,0]]], edges: [[0,1],[0,2]]};
-}
-// === Affect layout and lens anchors ===
-// Distinct bands for the continuum, alternative model, and contextual lenses.
-function affectStageLayout(at = origin(view()), scale = 1) {
-    const safeHeight = Math.max(1, H - 112);
-    const top = 64;
-    const base = origin();
-    const point = (x, y) => ({
-        x: at.x + (x - base.x) * scale,
-        y: at.y + (y - base.y) * scale
-    });
-    const bandWidth = Math.min(W * .48, 250);
-    const bandHeight = Math.min(safeHeight * .25, Math.max(45, W * .24));
-    const band = point(W * .5 - bandWidth / 2, top + .34 * safeHeight);
-    const radius = Math.max(9, Math.min(18, W * .045, safeHeight * .05));
-    const lensRadius = radius * scale;
-    const labelHalf = (W < 500 ? 11 : 13) * .6 + 4;
-    const lensY = Math.min(top + .83 * safeHeight, labelBands().clipBottom - radius - 12 - labelHalf - 2);
-    return {
-        axis: point(W * .5, top + .14 * safeHeight),
-        b: {...band, w: bandWidth * scale, h: bandHeight * scale},
-        heading: point(W * .5, lensY).y - lensRadius - 14 * scale,
-        lenses: [.2, .5, .8].map(x => ({...point(W * x, lensY), r: lensRadius}))
-    };
-}
-// === Shared affect rating coordinate conversion ===
-function valenceBLayout(at = origin(view()), scale = view().zoom) {
-    return affectStageLayout(at, scale).b;
-}
-// Model B uses the same affine coordinate map for painting and pointer input.
-function valenceBPoint(bounds, pleasant, unpleasant) {
-    return {
-        x: bounds.x + bounds.w * (.5 + VALENCE_B_OCCUPANCY * (pleasant - .5)),
-        y: bounds.y + bounds.h * (.5 - VALENCE_B_OCCUPANCY * (unpleasant - .5))
-    };
-}
-function valenceBRatings(bounds, point) {
-    return {
-        pleasant: Math.round(100 * clamp(
-            .5 + (point.x - bounds.x - bounds.w / 2) / (bounds.w * VALENCE_B_OCCUPANCY), 0, 1
-        )),
-        unpleasant: Math.round(100 * clamp(
-            .5 - (point.y - bounds.y - bounds.h / 2) / (bounds.h * VALENCE_B_OCCUPANCY), 0, 1
-        ))
-    };
-}
-// === Affect lens anchors and drawing ===
-function affectLensAnchors(k,at=origin(view()),scale=1){
- const layout=affectStageLayout(at,scale);
- return data[k].nodes.map((n,j)=>({...layout.lenses[j],n,color:displayConceptColour(n)}));
-}
-function drawAffectLenses(k,{at=origin(view()),scale=1,alpha=1,interactive=false,exclude=null,labelAlpha=1}={}){
- const layout=affectStageLayout(at,scale),pts=affectLensAnchors(k,at,scale);
- ctx.save();ctx.globalAlpha*=alpha;
- ctx.save();ctx.globalAlpha*=labelAlpha;
- text('Related lenses · not axes',at.x,layout.heading,Math.max(8,Math.min(12,11*scale)),'#a3b9d1',500);
- ctx.restore();
- for(const q of pts){
-  if(q.n===exclude)continue;
-  terminalGlyph(q.n,q,q.r,0);
-  q.terminalHit={x:q.x,y:q.y,r:q.r};
-  const fs=Math.max(8,Math.min(14,(W<500?11:13)*scale)),y=q.y+q.r+12*scale;
-  ctx.save();ctx.globalAlpha*=labelAlpha;text(q.n,q.x,y,fs,'#eef5ff',600);ctx.restore();
-  ctx.font='600 '+fs+'px system-ui';
-  q.label={x:q.x,y,tw:ctx.measureText(q.n).width/2+5,hh:fs*.6+4,fs};
- }
- ctx.restore();
- if(interactive)hit.push(...pts.filter(q=>q.n!==exclude));
- return pts;
-}
-// === Affect alternative model coordinates and rendering ===
-const VALENCE_B_OCCUPANCY=.82;
-// A and B are native geometry, not embedded Learning Companion cards.
-// The second point is a single illustrative state, never a second control marker.
-const affectModelBSpecs={
- Valence:{a:'Bipolar',b:'Separate positive and negative ratings',x:'Pleasantness',y:'Unpleasantness'},
- Arousal:{a:'Activation',b:'Energetic and tense arousal',x:'Energy',y:'Tension'},
- Dominance:{a:'Perceived control',b:'Actual vs perceived control',x:'Actual control',y:'Perceived control'}
-};
-
-function drawAffectModelB(k,alpha=1,at=origin(view()),scale=view().zoom,labelAlpha=1,formation=1,drawAxes=true){
- const spec=affectModelBSpecs[k];if(!spec)return;
- const base=origin(),layout=affectStageLayout(base,1);
- const {x,y,w,h}=layout.b,bounds={x,y,w,h},cx=x+w/2,cy=y+h/2;
- const val=k==='Valence',ar=k==='Arousal';
- const {x:xcol,y:ycol}=affectModelBAxisColours(k);
- ctx.save();ctx.globalAlpha*=alpha;
- ctx.translate(at.x,at.y);ctx.scale(scale,scale);ctx.translate(-base.x,-base.y);
- // Unfold the independent second rating from the Model A continuum. At zero
- // formation the comparison occupies one line; at one it has its full 2D
- // geometry. The same transform carries the axes, marker and their captions.
- const unfold=Math.max(1e-6,clamp(formation,0,1));
- ctx.translate(layout.axis.x,layout.axis.y);ctx.scale(1,unfold);ctx.translate(-layout.axis.x,-layout.axis.y);
- // Keep each label attached to its transformed anchor, but cap screen-space
- // type and outline size at the settled size. Fade parent labels with the dive.
- const modelLabel=(value,x,y,size=14,colour='#eaf3ff',weight=500)=>{
-  if(labelAlpha<=.001)return;
-  ctx.save();ctx.globalAlpha*=labelAlpha;ctx.translate(x,y);
-  // Preserve label proportions through the vertical axis-unfold transform.
-   // Cap the text at its settled size so zoom does not crowd the controls.
-   const cap=1/Math.max(1,scale);ctx.scale(cap,cap/unfold);
-  text(value,0,0,size,colour,weight);ctx.restore();
- };
- // Model A enters vertically from above the viewport while the existing
- // camera and axis choreography remain untouched. The offset is expressed
- // in screen space, then converted into the label's transformed coordinates.
- const modelAProgress=ease(clamp((formation-.12)/.88,0,1));
- const modelAFinalY=layout.axis.y-26;
- const modelAScreenY=at.y+scale*(layout.axis.y+unfold*(modelAFinalY-layout.axis.y)-base.y);
- const modelAStartScreenY=-24;
- const modelAOffset=(modelAStartScreenY-modelAScreenY)*(1-modelAProgress)/Math.max(1e-12,scale*unfold);
- modelLabel('Model A · '+spec.a,layout.axis.x,modelAFinalY+modelAOffset,12,'#dce9f7');
- modelLabel((k==='Dominance'?'Model C · ':'Model B · ')+spec.b,cx,y-12,W<500?10:12,'#dce9f7');
- const low=valenceBPoint(bounds,0,0);
- const right=valenceBPoint(bounds,1,0);
- const top=valenceBPoint(bounds,0,1);
- const corner=valenceBPoint(bounds,1,1);
- if(!val){line(top,corner,ycol,xcol,1,.25);line(right,corner,xcol,ycol,1,.25);}
- if(drawAxes){line(low,right,xcol,xcol,1.7,.85);line(low,top,ycol,ycol,1.7,.85);
- affectAxisBulb(right,xcol,2);affectAxisBulb(top,ycol,2);}
- modelLabel('Low',low.x,low.y+14,10);modelLabel('High',right.x,right.y+14,10);
- modelLabel(spec.x,cx,low.y+30,11,xcol);
- modelLabel('High',top.x-20,top.y,10);modelLabel('Low',low.x-20,low.y,10);
- ctx.save();ctx.translate(low.x-38,cy);ctx.rotate(-Math.PI/2);modelLabel(spec.y,0,0,11,ycol);ctx.restore();
- // The affect demo uses a slower shared phase, independent of 3D rotation.
- // Holding a rating freezes this marker while shared terminal symbols keep moving.
- const {x:px,y:py}=affectModelBState(k,padPhase);
- const point=valenceBPoint(bounds,px,py);
- if(k==='Dominance'){
-  // Equality and perception gap use the same affine map as the point.
-  line(low,corner,xcol,ycol,1,.32);
-  const equal=valenceBPoint(bounds,px,px);
-  line(equal,point,'#DB9046','#DB9046',1.8,.76);
-  const projected=valenceBPoint(bounds,0,py);
-  line(projected,point,xcol,xcol,1,.26);
- }
- // Valence: high-high is vivid and soft, low-low dim and sharp; the two
- // evaluations remain separately encoded by position. Arousal: energy
- // controls luminosity and tension controls sharpness. Neither is valence.
- const magnitude=(px+py)/2;
- const brightness=val?magnitude:ar?px:.68;
- const softness=val?magnitude:ar?1-py:.40;
- const markerColour=affectAxisColour(ycol,xcol,(px-py)*.16);
- affectVivid(point,markerColour,brightness,softness,4.6);
- ctx.restore();
-}
-function drawValenceB(alpha=1){drawAffectModelB('Valence',alpha);}
-
-
-// === Semantic projection and previews ===
-function semanticProject(k, camera, at, scale) {
-    const bounds = labelBands();
-    const availableRadius = Math.min(W * .28, (bounds.clipBottom - bounds.clipTop) / 2 - 20);
-    const radius = Math.max(1, availableRadius) * scale * camera.zoom;
-    if (k === 'Feelings') {
-        return padFrame({...camera, panX: 0, panY: 0}, at, scale);
-    }
-    const centre = semanticNames.includes(k)
-        ? affectStageLayout(at, scale * camera.zoom).axis
-        : at;
-    const frame=([x, y, z]) => ({
-        x: centre.x + x * radius,
-        y: centre.y + y * radius,
-        z: 0,
-        f: 1
-    });
-    frame.camera=camera;return frame;
-}
-function semanticAnchor(point) {
-    if (!point.world || !point.sceneCamera) return point;
-    const world = point.world;
-    const camera = point.sceneCamera;
-    const inset = childInset / 100;
-    const vertex = project(world, camera);
-    const pivot = project([world[0] * (1 - inset), world[1], world[2] * (1 - inset)], camera);
-    return {
-        ...point,
-        x: point.x + pivot.x - vertex.x,
-        y: point.y + pivot.y - vertex.y,
-        f: pivot.f
-    };
-}
-function semanticPreviewFrame(k,p){
- p=semanticAnchor(p);
- const zoomFactor=p.sceneCamera?.zoom??1;
- let r=zoomFactor*Math.max(4,sceneScale()*childSize/100*(p.f||1))*(k==='Ought'?2.1:1);
- // The adjacent Four/Twelve retain their native proportions. In Thoughts
- // only, fit the whole portal against the actual Normative relation tile.
- if(k==='Ought'&&p.sceneCamera){
-  const vertices=coords('Thoughts',p.sceneCamera),a=vertices.find(q=>q.n==='Ought'),b=vertices.find(q=>q.n==='Is');
-  if(a&&b){
-   const anchor=semanticAnchor(a),mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2},length=Math.hypot(a.x-b.x,a.y-b.y);
-   const tile=length>=60?Math.SQRT2*thoughtsProductTileRadius(length,zoomFactor):0;
-   const clearance=Math.hypot(anchor.x-mid.x,anchor.y-mid.y)-tile-7*zoomFactor;
-   r=Math.min(r,Math.max(4*zoomFactor,clearance/1.35));
-  }
- }
- if(k==='Feelings')return semanticProject(k,{...defaultCamera(),zoom:1},p,r/padReferenceRadius());
- const frame=([x,y,z])=>({x:p.x+x*r,y:p.y+y*r,z:0,f:1});
- frame.camera=p.sceneCamera||view();return frame;
-}
+/* Authored is artwork and its rendering helpers. */
 // === Is gyroscope geometry and rendering ===
 function isGyroRings(radius){
  const s=isGyroPhase,p=isGyroPrecession;
@@ -9078,6 +8799,240 @@ function drawIsGyroscope(frame,{detail=1,alpha=1,interactive=false,exclude=null,
  return pts;
 }
 
+
+/* Authored thoughts-product artwork and its rendering helpers. */
+// === Thoughts product tile and space ===
+// Shared by paint, clearance and reverse travel.
+function thoughtsProductTileRadius(length,zoomFactor=1){
+ const v=triangleVisualDefinitions['Thoughts.ProductSpace'];
+ return clamp(
+  Math.min(length*v.tileFraction,sceneScale()*v.sceneFraction*zoomFactor),
+  v.minRadius*zoomFactor,v.maxRadius*zoomFactor
+ );
+}
+function drawThoughtsProductTile(a,b,hot=false,zoomFactor=a.sceneCamera?.zoom??1){
+  const length=Math.hypot(b.x-a.x,b.y-a.y);
+  if(length<60)return null;
+  const at={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+  const v=triangleVisualDefinitions['Thoughts.ProductSpace'];
+  const r=thoughtsProductTileRadius(length,zoomFactor),c=thoughtsVisual.anchors;
+  const tilt=reduced?0:Math.sin(isGyroPhase*.8)*v.wobbleDegrees*Math.PI/180;
+  ctx.save();const inheritedAlpha=ctx.globalAlpha;ctx.translate(at.x,at.y);ctx.rotate(tilt);
+  ctx.shadowColor = c.Ought;
+  ctx.shadowBlur = hot ? v.hotGlow : v.glow;
+  ctx.strokeStyle = c.Ought;
+  ctx.lineWidth = hot ? 2 : 1.4;
+  ctx.strokeRect(-r, -r, 2 * r, 2 * r);
+  ctx.shadowBlur = 0;
+  ctx.fillStyle='#0a1525';ctx.globalAlpha*=.92;ctx.fillRect(-r,-r,2*r,2*r);
+  ctx.globalAlpha=inheritedAlpha;
+  const phase=relationMotion('Discrepancy',motionSeconds()).phase;
+  const emphasis=reduced?0:motionEnvelope(phase,.25,.40,.70,.94);
+  ctx.fillStyle=c.Ought;ctx.globalAlpha=inheritedAlpha*(.35+.19*emphasis);ctx.fillRect(-r,-r,r,r);
+  ctx.fillStyle=c.Is;ctx.globalAlpha=inheritedAlpha*(.35+.19*emphasis);ctx.fillRect(0,0,r,r);
+  if(!reduced){
+   // Trace the mismatch-cell borders after comparison inputs arrive; truth values stay fixed.
+   const progress=motionRamp(phase,.28,.62),fade=1-motionRamp(phase,.76,1);
+   for(const [x,y,colour] of [[-r,-r,c.Ought],[0,0,c.Is]]){
+    const corners=[[x,y],[x+r,y],[x+r,y+r],[x,y+r],[x,y]];
+    ctx.strokeStyle=colour;ctx.globalAlpha=inheritedAlpha*fade;ctx.lineWidth=2.3;
+    ctx.beginPath();ctx.moveTo(x,y);
+    for (let n = 0; n < 4; n++) {
+     const t = clamp(progress * 4 - n, 0, 1);
+     if (!t) break;
+     ctx.lineTo(
+      corners[n][0] + (corners[n + 1][0] - corners[n][0]) * t,
+      corners[n][1] + (corners[n + 1][1] - corners[n][1]) * t
+     );
+    }
+    ctx.stroke();
+   }
+  }
+  ctx.globalAlpha=inheritedAlpha;ctx.strokeStyle=c.Ought;ctx.lineWidth=1.1;ctx.strokeRect(-r,-r,2*r,2*r);
+  ctx.beginPath();ctx.moveTo(-r,0);ctx.lineTo(r,0);ctx.moveTo(0,-r);ctx.lineTo(0,r);ctx.stroke();ctx.restore();
+  return {...at,tw:r*1.12,hh:r*1.12,angle:0,visible:true};
+}
+function thoughtsProductRadius(){
+  const b=labelBands();return Math.max(15,Math.min((W-108)/4,(b.clipBottom-b.clipTop-100)/4,110));
+}
+function drawThoughtsProductSpace(camera){
+  const o=origin(camera),r=thoughtsProductRadius()*camera.zoom,size=2*r;
+  const x=o.x-size,y=o.y-size,c=thoughtsVisual.anchors;
+  ctx.save();
+  text('Is × Ought',o.x,y-30,W<500?14:19,'#eef5ff',650);
+  for(let n=0;n<2;n++)for(let d=0;d<2;d++){
+    const xx=x+d*size,yy=y+(1-n)*size;
+    const active=Boolean(d)===thoughtsProductState.is&&Boolean(n)===thoughtsProductState.ought;
+    const colour=d===n?'#91ABC8':n?c.Ought:c.Is;
+    ctx.save();ctx.globalAlpha=active?.25:.07;ctx.fillStyle=colour;ctx.fillRect(xx,yy,size,size);ctx.restore();
+    ctx.strokeStyle=colour;ctx.lineWidth=active?2.5:1;ctx.strokeRect(xx,yy,size,size);
+    const fs=Math.min(W<500?11:14,size/7.8);
+    text(d===n?(d?'Both true':'Both false'):'Counterexample',xx+r,yy+r-(d===n?0:7),fs,'#eef5ff',600);
+    if(d!==n)text(n?'Ought → Is':'Is → Ought',xx+r,yy+r+9,fs,colour);
+    if(active){ctx.fillStyle=colour;ctx.beginPath();ctx.arc(xx+r,yy+size*.2,4,0,2*Math.PI);ctx.fill();}
+  }
+  text('False',x+r,y+2*size+13,11);text('True',x+3*r,y+2*size+13,11);
+  text('True',x-21,y+r,11);text('False',x-21,y+3*r,11);
+  text('Is',o.x,y+2*size+30,15,c.Is,650);
+  ctx.save();ctx.translate(x-42,o.y);ctx.rotate(-Math.PI/2);text('Ought',0,0,15,c.Ought,650);ctx.restore();
+  text('Under coordinate separation and joint realizability',o.x,y+2*size+46,Math.min(10,W/39),'#dce9f7');
+  ctx.restore();
+  hit=[];edgeHit=[];
+}
+
+// Dimensional semantic spaces: axes, caption fades, spatial attachment and hit geometry.
+
+/* Authored affect artwork and shared geometry. */
+// === Affect layout and lens anchors ===
+// Distinct bands for the continuum, alternative model, and contextual lenses.
+function affectStageLayout(at = origin(view()), scale = 1) {
+    const safeHeight = Math.max(1, H - 112);
+    const top = 64;
+    const base = origin();
+    const point = (x, y) => ({
+        x: at.x + (x - base.x) * scale,
+        y: at.y + (y - base.y) * scale
+    });
+    const bandWidth = Math.min(W * .48, 250);
+    const bandHeight = Math.min(safeHeight * .25, Math.max(45, W * .24));
+    const band = point(W * .5 - bandWidth / 2, top + .34 * safeHeight);
+    const radius = Math.max(9, Math.min(18, W * .045, safeHeight * .05));
+    const lensRadius = radius * scale;
+    const labelHalf = (W < 500 ? 11 : 13) * .6 + 4;
+    const lensY = Math.min(top + .83 * safeHeight, labelBands().clipBottom - radius - 12 - labelHalf - 2);
+    return {
+        axis: point(W * .5, top + .14 * safeHeight),
+        b: {...band, w: bandWidth * scale, h: bandHeight * scale},
+        heading: point(W * .5, lensY).y - lensRadius - 14 * scale,
+        lenses: [.2, .5, .8].map(x => ({...point(W * x, lensY), r: lensRadius}))
+    };
+}
+// === Shared affect rating coordinate conversion ===
+function valenceBLayout(at = origin(view()), scale = view().zoom) {
+    return affectStageLayout(at, scale).b;
+}
+// Model B uses the same affine coordinate map for painting and pointer input.
+function valenceBPoint(bounds, pleasant, unpleasant) {
+    return {
+        x: bounds.x + bounds.w * (.5 + VALENCE_B_OCCUPANCY * (pleasant - .5)),
+        y: bounds.y + bounds.h * (.5 - VALENCE_B_OCCUPANCY * (unpleasant - .5))
+    };
+}
+function valenceBRatings(bounds, point) {
+    return {
+        pleasant: Math.round(100 * clamp(
+            .5 + (point.x - bounds.x - bounds.w / 2) / (bounds.w * VALENCE_B_OCCUPANCY), 0, 1
+        )),
+        unpleasant: Math.round(100 * clamp(
+            .5 - (point.y - bounds.y - bounds.h / 2) / (bounds.h * VALENCE_B_OCCUPANCY), 0, 1
+        ))
+    };
+}
+// === Affect lens anchors and drawing ===
+function affectLensAnchors(k,at=origin(view()),scale=1){
+ const layout=affectStageLayout(at,scale);
+ return data[k].nodes.map((n,j)=>({...layout.lenses[j],n,color:displayConceptColour(n)}));
+}
+function drawAffectLenses(k,{at=origin(view()),scale=1,alpha=1,interactive=false,exclude=null,labelAlpha=1}={}){
+ const layout=affectStageLayout(at,scale),pts=affectLensAnchors(k,at,scale);
+ ctx.save();ctx.globalAlpha*=alpha;
+ ctx.save();ctx.globalAlpha*=labelAlpha;
+ text('Related lenses · not axes',at.x,layout.heading,Math.max(8,Math.min(12,11*scale)),'#a3b9d1',500);
+ ctx.restore();
+ for(const q of pts){
+  if(q.n===exclude)continue;
+  terminalGlyph(q.n,q,q.r,0);
+  q.terminalHit={x:q.x,y:q.y,r:q.r};
+  const fs=Math.max(8,Math.min(14,(W<500?11:13)*scale)),y=q.y+q.r+12*scale;
+  ctx.save();ctx.globalAlpha*=labelAlpha;text(q.n,q.x,y,fs,'#eef5ff',600);ctx.restore();
+  ctx.font='600 '+fs+'px system-ui';
+  q.label={x:q.x,y,tw:ctx.measureText(q.n).width/2+5,hh:fs*.6+4,fs};
+ }
+ ctx.restore();
+ if(interactive)hit.push(...pts.filter(q=>q.n!==exclude));
+ return pts;
+}
+// === Affect alternative model coordinates and rendering ===
+const VALENCE_B_OCCUPANCY=.82;
+// A and B are native geometry, not embedded Learning Companion cards.
+// The second point is a single illustrative state, never a second control marker.
+const affectModelBSpecs={
+ Valence:{a:'Bipolar',b:'Separate positive and negative ratings',x:'Pleasantness',y:'Unpleasantness'},
+ Arousal:{a:'Activation',b:'Energetic and tense arousal',x:'Energy',y:'Tension'},
+ Dominance:{a:'Perceived control',b:'Actual vs perceived control',x:'Actual control',y:'Perceived control'}
+};
+
+function drawAffectModelB(k,alpha=1,at=origin(view()),scale=view().zoom,labelAlpha=1,formation=1,drawAxes=true){
+ const spec=affectModelBSpecs[k];if(!spec)return;
+ const base=origin(),layout=affectStageLayout(base,1);
+ const {x,y,w,h}=layout.b,bounds={x,y,w,h},cx=x+w/2,cy=y+h/2;
+ const val=k==='Valence',ar=k==='Arousal';
+ const {x:xcol,y:ycol}=affectModelBAxisColours(k);
+ ctx.save();ctx.globalAlpha*=alpha;
+ ctx.translate(at.x,at.y);ctx.scale(scale,scale);ctx.translate(-base.x,-base.y);
+ // Unfold the independent second rating from the Model A continuum. At zero
+ // formation the comparison occupies one line; at one it has its full 2D
+ // geometry. The same transform carries the axes, marker and their captions.
+ const unfold=Math.max(1e-6,clamp(formation,0,1));
+ ctx.translate(layout.axis.x,layout.axis.y);ctx.scale(1,unfold);ctx.translate(-layout.axis.x,-layout.axis.y);
+ // Keep each label attached to its transformed anchor, but cap screen-space
+ // type and outline size at the settled size. Fade parent labels with the dive.
+ const modelLabel=(value,x,y,size=14,colour='#eaf3ff',weight=500)=>{
+  if(labelAlpha<=.001)return;
+  ctx.save();ctx.globalAlpha*=labelAlpha;ctx.translate(x,y);
+  // Preserve label proportions through the vertical axis-unfold transform.
+   // Cap the text at its settled size so zoom does not crowd the controls.
+   const cap=1/Math.max(1,scale);ctx.scale(cap,cap/unfold);
+  text(value,0,0,size,colour,weight);ctx.restore();
+ };
+ // Model A enters vertically from above the viewport while the existing
+ // camera and axis choreography remain untouched. The offset is expressed
+ // in screen space, then converted into the label's transformed coordinates.
+ const modelAProgress=ease(clamp((formation-.12)/.88,0,1));
+ const modelAFinalY=layout.axis.y-26;
+ const modelAScreenY=at.y+scale*(layout.axis.y+unfold*(modelAFinalY-layout.axis.y)-base.y);
+ const modelAStartScreenY=-24;
+ const modelAOffset=(modelAStartScreenY-modelAScreenY)*(1-modelAProgress)/Math.max(1e-12,scale*unfold);
+ modelLabel('Model A · '+spec.a,layout.axis.x,modelAFinalY+modelAOffset,12,'#dce9f7');
+ modelLabel((k==='Dominance'?'Model C · ':'Model B · ')+spec.b,cx,y-12,W<500?10:12,'#dce9f7');
+ const low=valenceBPoint(bounds,0,0);
+ const right=valenceBPoint(bounds,1,0);
+ const top=valenceBPoint(bounds,0,1);
+ const corner=valenceBPoint(bounds,1,1);
+ if(!val){line(top,corner,ycol,xcol,1,.25);line(right,corner,xcol,ycol,1,.25);}
+ if(drawAxes){line(low,right,xcol,xcol,1.7,.85);line(low,top,ycol,ycol,1.7,.85);
+ affectAxisBulb(right,xcol,2);affectAxisBulb(top,ycol,2);}
+ modelLabel('Low',low.x,low.y+14,10);modelLabel('High',right.x,right.y+14,10);
+ modelLabel(spec.x,cx,low.y+30,11,xcol);
+ modelLabel('High',top.x-20,top.y,10);modelLabel('Low',low.x-20,low.y,10);
+ ctx.save();ctx.translate(low.x-38,cy);ctx.rotate(-Math.PI/2);modelLabel(spec.y,0,0,11,ycol);ctx.restore();
+ // The affect demo uses a slower shared phase, independent of 3D rotation.
+ // Holding a rating freezes this marker while shared terminal symbols keep moving.
+ const {x:px,y:py}=affectModelBState(k,padPhase);
+ const point=valenceBPoint(bounds,px,py);
+ if(k==='Dominance'){
+  // Equality and perception gap use the same affine map as the point.
+  line(low,corner,xcol,ycol,1,.32);
+  const equal=valenceBPoint(bounds,px,px);
+  line(equal,point,'#DB9046','#DB9046',1.8,.76);
+  const projected=valenceBPoint(bounds,0,py);
+  line(projected,point,xcol,xcol,1,.26);
+ }
+ // Valence: high-high is vivid and soft, low-low dim and sharp; the two
+ // evaluations remain separately encoded by position. Arousal: energy
+ // controls luminosity and tension controls sharpness. Neither is valence.
+ const magnitude=(px+py)/2;
+ const brightness=val?magnitude:ar?px:.68;
+ const softness=val?magnitude:ar?1-py:.40;
+ const markerColour=affectAxisColour(ycol,xcol,(px-py)*.16);
+ affectVivid(point,markerColour,brightness,softness,4.6);
+ ctx.restore();
+}
+function drawValenceB(alpha=1){drawAffectModelB('Valence',alpha);}
+
+
+
+/* Authored ought artwork and shared geometry. */
 // === Shared Ought peer-group geometry ===
 // Four equally ranked research concepts share an orbital grouping. The ring
 // is a navigation envelope, not a logical relation or a fifth concept.
@@ -9105,6 +9060,91 @@ function drawOughtPeers(at,r,angle,colours,detail,tilt,camera,drawVertices=true)
    art.node(v,detail>.7?.115:.14,opacity,colours[i]));
  }
  return pts;
+}
+
+/* Semantic scene classification, projection, Ought navigation and dispatch.
+ * The Is gyroscope, Thoughts product, Ought peers and affect artwork live in
+ * is-object.js, thoughts-product-object.js, ought-object.js and affect-object.js.
+ * Ought detail artwork uses ought-*-object.js files. The manifest assembles
+ * all of these with the same camera, scene state and hit registration.
+ * Preserve concept identity, axis direction and hit-test alignment.
+ */
+// === Semantic space classification ===
+const semanticSpace = key => key === 'Feelings' || key === 'Ought' || panelSpaces.has(key);
+const semanticNames = ['Valence', 'Arousal', 'Dominance'];
+// Choose authored semantic topology without changing the renderer's geometry.
+function semanticSpec(k) {
+    if (k === 'Feelings') {
+        return {axes: semanticNames.map((n, i) => ({n, v: [[1,0,0],[0,1,0],[0,0,1]][i]}))};
+    }
+    if (dimensionalSpaces.has(k)) {
+        return {axes: [{n: k, v: [1,0,0]}]};
+    }
+    if (k === 'Is') {
+        return {rings: true, points: [['Possibility',[-.30,-.68,0]],['Actuality',[.30,-.48,0]],['Necessity',[0,0,0]]]};
+    }
+    if (k === 'Intentional') {
+        return {
+            points: [['Choice', [0, -.80, 0]], ['Planning', [.75, .52, 0]], ['Execution', [-.75, .52, 0]]],
+            edges: [[0, 1], [1, 2], [2, 0]]
+        };
+    }
+    const names = data[k].nodes;
+    const top = k === 'Ought' ? 'Reason' : k === 'Reactive' ? 'Orienting' : names[2];
+    const rest = names.filter(n => n !== top);
+    return {points: [[top,[0,-.78,0]],[rest[0],[-.72,.54,0]],[rest[1],[.72,.54,0]]], edges: [[0,1],[0,2]]};
+}
+// === Semantic projection and previews ===
+function semanticProject(k, camera, at, scale) {
+    const bounds = labelBands();
+    const availableRadius = Math.min(W * .28, (bounds.clipBottom - bounds.clipTop) / 2 - 20);
+    const radius = Math.max(1, availableRadius) * scale * camera.zoom;
+    if (k === 'Feelings') {
+        return padFrame({...camera, panX: 0, panY: 0}, at, scale);
+    }
+    const centre = semanticNames.includes(k)
+        ? affectStageLayout(at, scale * camera.zoom).axis
+        : at;
+    const frame=([x, y, z]) => ({
+        x: centre.x + x * radius,
+        y: centre.y + y * radius,
+        z: 0,
+        f: 1
+    });
+    frame.camera=camera;return frame;
+}
+function semanticAnchor(point) {
+    if (!point.world || !point.sceneCamera) return point;
+    const world = point.world;
+    const camera = point.sceneCamera;
+    const inset = childInset / 100;
+    const vertex = project(world, camera);
+    const pivot = project([world[0] * (1 - inset), world[1], world[2] * (1 - inset)], camera);
+    return {
+        ...point,
+        x: point.x + pivot.x - vertex.x,
+        y: point.y + pivot.y - vertex.y,
+        f: pivot.f
+    };
+}
+function semanticPreviewFrame(k,p){
+ p=semanticAnchor(p);
+ const zoomFactor=p.sceneCamera?.zoom??1;
+ let r=zoomFactor*Math.max(4,sceneScale()*childSize/100*(p.f||1))*(k==='Ought'?2.1:1);
+ // The adjacent Four/Twelve retain their native proportions. In Thoughts
+ // only, fit the whole portal against the actual Normative relation tile.
+ if(k==='Ought'&&p.sceneCamera){
+  const vertices=coords('Thoughts',p.sceneCamera),a=vertices.find(q=>q.n==='Ought'),b=vertices.find(q=>q.n==='Is');
+  if(a&&b){
+   const anchor=semanticAnchor(a),mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2},length=Math.hypot(a.x-b.x,a.y-b.y);
+   const tile=length>=60?Math.SQRT2*thoughtsProductTileRadius(length,zoomFactor):0;
+   const clearance=Math.hypot(anchor.x-mid.x,anchor.y-mid.y)-tile-7*zoomFactor;
+   r=Math.min(r,Math.max(4*zoomFactor,clearance/1.35));
+  }
+ }
+ if(k==='Feelings')return semanticProject(k,{...defaultCamera(),zoom:1},p,r/padReferenceRadius());
+ const frame=([x,y,z])=>({x:p.x+x*r,y:p.y+y*r,z:0,f:1});
+ frame.camera=p.sceneCamera||view();return frame;
 }
 // === Ought group identities and root layout ===
 /* Ought research: native geometry. Stable research record IDs and companions remain
@@ -9355,86 +9395,6 @@ function drawOughtNativeStage(interactive=true){
  else oughtTerminalModel(inner,at,at.r,cam);
  return true;
 }
-// === Thoughts product tile and space ===
-// Shared by paint, clearance and reverse travel.
-function thoughtsProductTileRadius(length,zoomFactor=1){
- const v=triangleVisualDefinitions['Thoughts.ProductSpace'];
- return clamp(
-  Math.min(length*v.tileFraction,sceneScale()*v.sceneFraction*zoomFactor),
-  v.minRadius*zoomFactor,v.maxRadius*zoomFactor
- );
-}
-function drawThoughtsProductTile(a,b,hot=false,zoomFactor=a.sceneCamera?.zoom??1){
-  const length=Math.hypot(b.x-a.x,b.y-a.y);
-  if(length<60)return null;
-  const at={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
-  const v=triangleVisualDefinitions['Thoughts.ProductSpace'];
-  const r=thoughtsProductTileRadius(length,zoomFactor),c=thoughtsVisual.anchors;
-  const tilt=reduced?0:Math.sin(isGyroPhase*.8)*v.wobbleDegrees*Math.PI/180;
-  ctx.save();const inheritedAlpha=ctx.globalAlpha;ctx.translate(at.x,at.y);ctx.rotate(tilt);
-  ctx.shadowColor = c.Ought;
-  ctx.shadowBlur = hot ? v.hotGlow : v.glow;
-  ctx.strokeStyle = c.Ought;
-  ctx.lineWidth = hot ? 2 : 1.4;
-  ctx.strokeRect(-r, -r, 2 * r, 2 * r);
-  ctx.shadowBlur = 0;
-  ctx.fillStyle='#0a1525';ctx.globalAlpha*=.92;ctx.fillRect(-r,-r,2*r,2*r);
-  ctx.globalAlpha=inheritedAlpha;
-  const phase=relationMotion('Discrepancy',motionSeconds()).phase;
-  const emphasis=reduced?0:motionEnvelope(phase,.25,.40,.70,.94);
-  ctx.fillStyle=c.Ought;ctx.globalAlpha=inheritedAlpha*(.35+.19*emphasis);ctx.fillRect(-r,-r,r,r);
-  ctx.fillStyle=c.Is;ctx.globalAlpha=inheritedAlpha*(.35+.19*emphasis);ctx.fillRect(0,0,r,r);
-  if(!reduced){
-   // Trace the mismatch-cell borders after comparison inputs arrive; truth values stay fixed.
-   const progress=motionRamp(phase,.28,.62),fade=1-motionRamp(phase,.76,1);
-   for(const [x,y,colour] of [[-r,-r,c.Ought],[0,0,c.Is]]){
-    const corners=[[x,y],[x+r,y],[x+r,y+r],[x,y+r],[x,y]];
-    ctx.strokeStyle=colour;ctx.globalAlpha=inheritedAlpha*fade;ctx.lineWidth=2.3;
-    ctx.beginPath();ctx.moveTo(x,y);
-    for (let n = 0; n < 4; n++) {
-     const t = clamp(progress * 4 - n, 0, 1);
-     if (!t) break;
-     ctx.lineTo(
-      corners[n][0] + (corners[n + 1][0] - corners[n][0]) * t,
-      corners[n][1] + (corners[n + 1][1] - corners[n][1]) * t
-     );
-    }
-    ctx.stroke();
-   }
-  }
-  ctx.globalAlpha=inheritedAlpha;ctx.strokeStyle=c.Ought;ctx.lineWidth=1.1;ctx.strokeRect(-r,-r,2*r,2*r);
-  ctx.beginPath();ctx.moveTo(-r,0);ctx.lineTo(r,0);ctx.moveTo(0,-r);ctx.lineTo(0,r);ctx.stroke();ctx.restore();
-  return {...at,tw:r*1.12,hh:r*1.12,angle:0,visible:true};
-}
-function thoughtsProductRadius(){
-  const b=labelBands();return Math.max(15,Math.min((W-108)/4,(b.clipBottom-b.clipTop-100)/4,110));
-}
-function drawThoughtsProductSpace(camera){
-  const o=origin(camera),r=thoughtsProductRadius()*camera.zoom,size=2*r;
-  const x=o.x-size,y=o.y-size,c=thoughtsVisual.anchors;
-  ctx.save();
-  text('Is × Ought',o.x,y-30,W<500?14:19,'#eef5ff',650);
-  for(let n=0;n<2;n++)for(let d=0;d<2;d++){
-    const xx=x+d*size,yy=y+(1-n)*size;
-    const active=Boolean(d)===thoughtsProductState.is&&Boolean(n)===thoughtsProductState.ought;
-    const colour=d===n?'#91ABC8':n?c.Ought:c.Is;
-    ctx.save();ctx.globalAlpha=active?.25:.07;ctx.fillStyle=colour;ctx.fillRect(xx,yy,size,size);ctx.restore();
-    ctx.strokeStyle=colour;ctx.lineWidth=active?2.5:1;ctx.strokeRect(xx,yy,size,size);
-    const fs=Math.min(W<500?11:14,size/7.8);
-    text(d===n?(d?'Both true':'Both false'):'Counterexample',xx+r,yy+r-(d===n?0:7),fs,'#eef5ff',600);
-    if(d!==n)text(n?'Ought → Is':'Is → Ought',xx+r,yy+r+9,fs,colour);
-    if(active){ctx.fillStyle=colour;ctx.beginPath();ctx.arc(xx+r,yy+size*.2,4,0,2*Math.PI);ctx.fill();}
-  }
-  text('False',x+r,y+2*size+13,11);text('True',x+3*r,y+2*size+13,11);
-  text('True',x-21,y+r,11);text('False',x-21,y+3*r,11);
-  text('Is',o.x,y+2*size+30,15,c.Is,650);
-  ctx.save();ctx.translate(x-42,o.y);ctx.rotate(-Math.PI/2);text('Ought',0,0,15,c.Ought,650);ctx.restore();
-  text('Under coordinate separation and joint realizability',o.x,y+2*size+46,Math.min(10,W/39),'#dce9f7');
-  ctx.restore();
-  hit=[];edgeHit=[];
-}
-
-// Dimensional semantic spaces: axes, caption fades, spatial attachment and hit geometry.
 function paintSemanticAxes(k,spec,frame,centre,pts,labels,localEdgeHits,{detail,interactive,exclude,axisProjection,drawAxisLines,zoomFactor,focusGeometry,axisCaptionAlpha,axisSourceLabelAlpha,excludeAxes}){
   const queue=k==='Feelings'?[]:null;
   for(const {n,v} of spec.axes){
