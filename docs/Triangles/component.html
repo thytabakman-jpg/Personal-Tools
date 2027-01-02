@@ -2162,7 +2162,7 @@ html,body,main,.workspace,#triangleVisual,#stage{width:100%;height:100%;min-heig
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-component-source" content="9b501c3e8bc7166b92df4a92311558cb4720b3a4"/>
+<meta name="triangle-component-source" content="87cd241277dabd0d007f324bcfe956ac7fcba39c"/>
 </head>
 <body>
   <!-- Set the initial workspace before rendering; OBS retains the Triangle surface. -->
@@ -6596,8 +6596,8 @@ function defenceMotionFrame(t,index,still=false){
  const approach=motionSmooth(cycle/.28)*(1-motionSmooth((cycle-.66)/.34));
  const response=motionSmooth((cycle-.18)/.22)*(1-motionSmooth((cycle-.70)/.30));
  const escape=motionSmooth((cycle-.27)/.13)*(1-motionSmooth((cycle-.64)/.36));
- const angle=t*.075+index*2*Math.PI/DEFENCE_RESPONSES.length-Math.PI/2;
- const radius=.58+.014*Math.sin(t*.31);
+ const angle=(still?0:t*.075)+index*2*Math.PI/DEFENCE_RESPONSES.length-Math.PI/2;
+ const radius=.58+(still?0:.014*Math.sin(t*.31));
  const origin=[radius*Math.cos(angle),radius*Math.sin(angle)];
  // Local +x points towards the diamond threat. No local cue or agent teleports.
  let x=-.073,y=0,rx=.079,ry=.082,cue=.205-.060*approach,guard=0,rigidity=0;
@@ -6676,11 +6676,7 @@ function actionRouteModel(){
  // otherwise the cursor visibly accelerates through depth-bearing segments.
  const depths=[.12,-.20,.22,-.16,.10];
  const spatialPoints=points.map(([x,y],index)=>[x,y,depths[index]]);
- const lengths=spatialPoints.slice(1).map((point,i)=>
-  Math.hypot(...point.map((value,axis)=>value-spatialPoints[i][axis])));
- const total=lengths.reduce((sum,length)=>sum+length,0);
- const distances=[0];
- lengths.forEach(length=>distances.push(distances[distances.length-1]+length/total));
+ const distances=terminalArcDistances(spatialPoints);
  return {points,spatialPoints,distances};
 }
 // Orienting changes the location of attention; Approach changes the agent's
@@ -6711,8 +6707,20 @@ const REVIEWED_TERMINAL_IDENTITIES=Object.freeze([
 // Pure world-space route sampling. Shared by Planning and Execution; no Canvas,
 // camera, screen anchor or terminal state is read here. Keep it independently
 // testable and avoid rebuilding these closures for every terminal paint.
+const TERMINAL_GEOMETRY=Object.freeze({loopSegments:24,strokeScale:.027,arrowMaxLength:.16,faceMaxOpacity:.12});
 function spatialMix(a,b,u){
  return a.map((value,axis)=>value+(b[axis]-value)*u);
+}
+// Sample a polyline by physical XYZ distance, not by its vertex count.
+function terminalArcDistances(points){
+ if(points.length<2)throw Error('Terminal path requires two points');
+ const lengths=points.slice(1).map((p,i)=>Math.hypot(...p.map((v,j)=>v-points[i][j])));
+ const total=lengths.reduce((a,b)=>a+b,0);
+ if(!(total>0))throw Error('Terminal path has zero length');
+ const distances=[0];
+ for(const length of lengths)distances.push(distances.at(-1)+length/total);
+ distances[distances.length-1]=1;
+ return distances;
 }
 function actionSpatialPoint(points,distances,u){
  // At or beyond the final waypoint, remain at the destination rather than
@@ -6734,7 +6742,7 @@ function actionSpatialPoint(points,distances,u){
 function terminalSpatialPainter(at,r,hostCamera,paint,c){
  const pi=Math.PI,coordinates=terminalCoordinateContract(hostCamera,at,r);
  const spatial=coordinates.project;
- const width=(w=1)=>Math.max(.65,Math.min(2.8,r*.027))*w;
+ const width=(w=1)=>Math.max(.65,Math.min(2.8,r*TERMINAL_GEOMETRY.strokeScale))*w;
  // Spatial meaning comes from authored XYZ coordinates and camera parallax.
  // A luminous projected stroke is the default; physical beams made simple
  // conceptual relationships appear heavy and competed with their labels.
@@ -6767,7 +6775,7 @@ function terminalSpatialPainter(at,r,hostCamera,paint,c){
   if(vertices.length<3||(fillOpacity<=0&&edgeOpacity<=0))return;
   const projected=vertices.map(spatial);
   if(fillOpacity>0){
-   paint.save();paint.globalAlpha*=Math.min(fillOpacity,.12);paint.fillStyle=col;
+   paint.save();paint.globalAlpha*=Math.min(fillOpacity,TERMINAL_GEOMETRY.faceMaxOpacity);paint.fillStyle=col;
    paint.beginPath();
    projected.forEach((q,i)=>{if(i)paint.lineTo(q.x,q.y);else paint.moveTo(q.x,q.y);});
    paint.closePath();paint.fill();paint.restore();
@@ -6781,7 +6789,7 @@ function terminalSpatialPainter(at,r,hostCamera,paint,c){
  // closes it with the original projected first vertex, avoiding a redundant
  // 25th projection and guaranteeing an identical seam under camera motion.
  const spatialLoop=(centre,rad,plane='yz',opacity=.48,col=c)=>{
-  const pts=Array.from({length:24},(_,i)=>{const a=i*2*pi/24,u=rad*Math.cos(a),v=rad*Math.sin(a);
+  const pts=Array.from({length:TERMINAL_GEOMETRY.loopSegments},(_,i)=>{const a=i*2*pi/TERMINAL_GEOMETRY.loopSegments,u=rad*Math.cos(a),v=rad*Math.sin(a);
    return plane==='yz'?[centre[0],centre[1]+u,centre[2]+v]:
     plane==='xz'?[centre[0]+u,centre[1],centre[2]+v]:
     [centre[0]+u,centre[1]+v,centre[2]];});
@@ -6804,7 +6812,7 @@ function terminalSpatialPainter(at,r,hostCamera,paint,c){
   const cross=(u,v)=>[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
   const norm=u=>{const l=Math.hypot(...u);return u.map(v=>v/l);};
   const u=norm(cross(axis,ref)),v=norm(cross(axis,u));
-  const length=Math.min(.16,n*.34),base=b.map((x,i)=>x-axis[i]*length);
+  const length=Math.min(TERMINAL_GEOMETRY.arrowMaxLength,n*.34),base=b.map((x,i)=>x-axis[i]*length);
   spatialLine(a,base,opacity,w,col);
   const corners=Array.from({length:6},(_,i)=>{const t=i*pi/3;return base.map((x,j)=>x+length*.44*(u[j]*Math.cos(t)+v[j]*Math.sin(t)));});
   // Open wireframe arrowhead: retain world-space direction without a solid cone.
@@ -6860,8 +6868,7 @@ function terminalCompositionHelpers(art,c,r,detail){
  const spatialPath=(points,opacity=.75,w=1,close=false)=>beamPath(points,opacity,w,c,close);
  const lab=(a,s,col=c)=>{if(detail>.65&&r>=42){const q=art.overlay(a);text(s,q.x,q.y,Math.min(W<500?11:14,Math.max(8,r*.14)),col,600);}};
  const seek=(pts,u,col=c,size=.09,opacity=1)=>{
-  const a=unit(u)*(pts.length-1),i=Math.min(pts.length-2,Math.floor(a));
-  spatialNode(spatialMix(pts[i],pts[i+1],a-i),size,opacity,col);
+  spatialNode(actionSpatialPoint(pts,terminalArcDistances(pts),u),size,opacity,col);
  };
  const agent=(p,size=.15,opacity=1)=>{spatialNode(p,size,opacity);shell(p,size*1.25,.20*opacity);};
  const actionSpatialRoutePaint=(points,opacity=.5,dashed=false)=>{
@@ -6907,6 +6914,7 @@ function terminalCompositionHelpers(art,c,r,detail){
 // Shared animation clock and easing aliases for all reviewed terminal identities.
 // This is timing only; geometry and canonical identity selection stay separate.
 function terminalMotionContext(k){
+ // Reduced motion freezes the shared clock; identity scenes may select a stable pose.
  const t=reduced?1.75:isGyroPhase*3*(TERMINAL_MOTION_SCALE[k]||1);
  const cyc=motionCycle,osc=motionWave;
  return {t,pi:Math.PI,cyc,osc,unit:motionUnit,gate:motionGate,
@@ -7036,7 +7044,8 @@ function paintTerminalConcepts(state){
      const u=b.map((x,j)=>x-a[j]),v=d.map((x,j)=>x-a[j]);
      const normal=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
      const len=Math.hypot(...normal)||1;
-     const lighting=Math.abs((normal[0]*.45+normal[1]*.72+normal[2]*.53)/len);
+     const light=[.45,.72,.53],lightLength=Math.hypot(...light);
+     const lighting=Math.abs((normal[0]*light[0]+normal[1]*light[1]+normal[2]*light[2])/(len*lightLength));
      spatialFace(vertices,.045+.075*lighting,.24+.34*lighting,.8);
     });
    // The centre-to-pole needle is three-dimensional and never follows a choice.
@@ -7093,7 +7102,7 @@ function paintTerminalExperience(state){
    // A stable agent evaluates several possible directions; the self is
    // the common origin, not an anonymous sphere of outgoing arrows.
    agent(o,.24);spatialLoop(o,.39,'xz',.40);spatialLoop(o,.29,'yz',.24);
-   spatialFarToNear(ends,p=>p).forEach((q,i)=>{
+   ends.forEach((q,i)=>{
     spatialLine(o,q,.22,1);spatialNode(q,.065,.44);
     if(i===2){arrow(o,q,.92,1.8);seek([o,q],reduced?1:cyc(v),c,.075);}
    });
@@ -7152,12 +7161,9 @@ function paintTerminalExperience(state){
    spatialPath(axon,.89,1.35);
    // Separate sheath internodes, with visible unmyelinated Ranvier gaps.
    // Small paired contours imply thickness without false ring connections.
+   const axonDistances=terminalArcDistances(axon);
    for(const [start,end] of [[.08,.22],[.28,.41],[.47,.59]]){
-    const at=u=>{
-     const seg=(u-.07)/(.74-.07)*(axon.length-1);
-     const i=Math.max(0,Math.min(axon.length-2,Math.floor(seg)));
-     return lerp(axon[i],axon[i+1],Math.max(0,Math.min(1,seg-i)));
-    };
+    const at=x=>actionSpatialPoint(axon,axonDistances,terminalProgress((x-.07)/(.74-.07)));
     const p=at(start),q=at(end),mid=lerp(p,q,.5);
     spatialPath([p,mid,q],.95,4.1);
     spatialNode(p,.028,.45);spatialNode(q,.028,.45);
@@ -7173,7 +7179,7 @@ function paintTerminalExperience(state){
    terminal.forEach(branch=>spatialNode(branch.at(-1),.038,.92));
    // The action potential follows the axon, never the dendrites backwards.
    const pulse=unit((phase-.24)/.65);
-   if(pulse>0&&pulse<1)seek(axon,pulse,c,.047,.92);
+   if(pulse>0&&pulse<1)spatialNode(actionSpatialPoint(axon,axonDistances,pulse),.047,.92,c);
    lab([-.39,.78],'Soma · dendrites');
    lab([.53,.78],'Myelinated axon');break;}
 
