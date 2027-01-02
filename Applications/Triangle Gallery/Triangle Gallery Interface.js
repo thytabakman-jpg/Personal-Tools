@@ -66,6 +66,13 @@ const kindNames = {
   relation: 'Native animated relationship artwork · planar artwork'
 };
 // === Camera input and record defaults ===
+// Inspector controls share one explicit mapping for both state-to-UI and UI-to-state.
+// Add a camera or speed control here only after defining its HTML ID and record key.
+const inspectorStateControls = [
+ ['zoomControl','zoom'], ['yawControl','yaw'], ['pitchControl','pitch'],
+ ['rollControl','roll'], ['panXControl','panX'], ['panYControl','panY'],
+ ['inspectSpeed','speed']
+];
 const wrapAngle=a=>Math.atan2(Math.sin(a),Math.cos(a));
 function orbit(r,dx,dy){r.yaw=wrapAngle(r.yaw+dx);r.pitch=wrapAngle(r.pitch+dy)}
 function rotateKey(r,key){
@@ -95,7 +102,8 @@ const makeButton=(name,fn)=>{const b=document.createElement('button');b.textCont
 function statusSelect(value,fn){const el=document.createElement('select');for(const [v,name] of statusOptions){const option=document.createElement('option');option.value=v;option.textContent=name;el.append(option)}el.value=value;el.setAttribute('aria-label','Object review status');el.onchange=()=>fn(el.value);return el}
 function reviewStatus(r,value){r.status=value;review[r.id]={status:value,notes:r.notes};r.card.dataset.status=value;r.statusSelect.value=value;if(selected===r)$('inspectStatus').value=value;persist();update()}
 function syncCard(r){r.pauseButton.textContent=r.paused?'Play':'Pause';r.pauseButton.setAttribute('aria-pressed',String(!r.paused));r.statusSelect.value=r.status;r.card.dataset.status=r.status;r.noteLine.textContent=r.notes?'Review note saved':''}
-// === Cards: create controls and attach pointer and keyboard input ===
+// === Card lifecycle: construct, interact, observe and dispose ===
+// Inspector lifecycle is separate below; cards retain independent camera and time state.
 // Owns each card's DOM, camera input, controls and observer registration.
 function createGalleryCard(r){
  Object.assign(r,defaults());
@@ -139,16 +147,18 @@ $('exportReview').onclick=()=>{const payload={version:2,records:cards.filter(r=>
 query.value=new URLSearchParams(location.search).get('q')||'';
 window.gallerySetFilter=(category,search,status)=>{const mapped=legacyCategories[category]||category;if(categories.includes(mapped))filter=mapped;roleFilter=category==='Terminal Objects'||category==='Ends'?'Terminal concepts':category==='Labels & Colours'?'Labels & Colours':'All roles';roleSelect.value=roleFilter;query.value=search||'';$('statusFilter').value=({ok:'good',del:'hide',fix:'fix',none:'none'})[status]||'';update();syncUrl()};update();
 const dialog=$('inspector'),inspectCanvas=$('inspectCanvas');let inspectorOpener=null;
-// === Inspector: selection, timeline, camera, and review controls ===
+// === Inspector lifecycle: selection, focus restoration, state sync ===
+// Control bindings below use inspectorStateControls; timeline/review data remain separate.
 function syncInspector(){
  if(!selected)return;const r=selected;
  $('inspectTitle').textContent=r.name;$('inspectSubtitle').textContent=kindNames[r.kind];
  $('inspectPause').textContent=r.paused?'Play':'Pause';
- for(const [id,k] of [['zoomControl','zoom'],['yawControl','yaw'],['pitchControl','pitch'],['rollControl','roll'],['panXControl','panX'],['panYControl','panY'],['inspectSpeed','speed']])$(id).value=String(r[k]);
+ for(const [id,k] of inspectorStateControls)$(id).value=String(r[k]);
  $('inspectStatus').value=r.status;$('inspectNotes').value=r.notes;
  $('sourceInfo').textContent='Source: Personal-Tools / Applications/Triangles/src/components/runtime/'+sourceName(r)+' · identity: '+r.id+' · '+r.cats.join(' / ')+' · roles: '+(r.roles||[]).join(', ');
  refreshTime();
 }
+// === Inspector timeline and transport-facing camera controls ===
 function refreshTime(){if(!selected)return;const t=selected.time;const range=$('timeControl');range.max=String(Math.max(30,Math.ceil(t/30)*30));range.value=String(t);$('timeReadout').textContent=t.toFixed(2)+' s'}
 function openInspector(r){if(!dialog.open)inspectorOpener=document.activeElement;selected=r;syncInspector();if(!dialog.open)dialog.showModal();drawInspector();inspectCanvas.focus()}
 $('closeInspector').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{NativeTriangleGallery.dispose(inspectCanvas);selected=null;if(inspectorOpener?.isConnected)inspectorOpener.focus();inspectorOpener=null});
@@ -161,10 +171,11 @@ function stepFrame(n){if(!selected)return;selected.paused=true;selected.time=Mat
 $('framePrev').onclick=()=>stepFrame(-1);$('frameNext').onclick=()=>stepFrame(1);
 $('resetView').onclick=()=>{if(!selected)return;for(const k of ['yaw','pitch','roll','zoom','panX','panY'])selected[k]=defaults()[k];syncInspector();drawInspector();drawCard(selected)};
 $('fullScreen').onclick=()=>{if(document.fullscreenElement){document.exitFullscreen?.()}else if(inspectCanvas.requestFullscreen){inspectCanvas.requestFullscreen().catch(()=>{})}};
-for(const [id,k] of [['zoomControl','zoom'],['yawControl','yaw'],['pitchControl','pitch'],['rollControl','roll'],['panXControl','panX'],['panYControl','panY'],['inspectSpeed','speed']])$(id).oninput=()=>{if(selected){selected[k]=Number($(id).value);drawInspector();drawCard(selected)}};
+for(const [id,k] of inspectorStateControls)$(id).oninput=()=>{if(selected){selected[k]=Number($(id).value);drawInspector();drawCard(selected)}};
 $('timeControl').oninput=()=>{if(selected){selected.time=Number($('timeControl').value);selected.paused=true;syncCard(selected);$('inspectPause').textContent='Play';refreshTime();drawInspector();drawCard(selected)}};
 $('inspectStatus').onchange=()=>{if(selected)reviewStatus(selected,$('inspectStatus').value)};
 $('inspectNotes').oninput=()=>{if(!selected)return;selected.notes=$('inspectNotes').value;review[selected.id]={status:selected.status,notes:selected.notes};syncCard(selected);persist()};
+// === Inspector pointer, wheel and keyboard gestures ===
 let drag=null;
 inspectCanvas.addEventListener('pointerdown',e=>{if(!selected)return;drag={x:e.clientX,y:e.clientY,pan:e.shiftKey};inspectCanvas.setPointerCapture(e.pointerId)});
 inspectCanvas.addEventListener('pointermove',e=>{if(!drag||!selected)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(drag.pan){selected.panX=clamp(selected.panX+dx*.6,-90,90);selected.panY=clamp(selected.panY+dy*.6,-65,65)}else{orbit(selected,dx*.012,dy*.008)}drag.x=e.clientX;drag.y=e.clientY;syncInspector();drawInspector()});
