@@ -64,7 +64,7 @@ class ObjectDefinitionOwnershipTests(unittest.TestCase):
         self.assertEqual(len(identities), 27)
 
     def test_semantic_contracts_are_not_excluded_by_clickability(self):
-        for name in ("Is", "Ought", "Feelings", "Thoughts", "Intentional", "Reactive"):
+        for name in ("root", "Thoughts", "Feelings", "Behaviours", "Ought", "Is", "Want", "Valence", "Dominance", "Arousal", "Intentional", "Habitual", "Reactive"):
             self.assertRegex(self.definitions, r"(?m)^\s*" + name + r":Object\.freeze\(")
         self.assertIn("SEMANTIC_3D_OBJECT_CONTRACTS", self.definitions)
         self.assertIn("OBJECT_3D_DEFINITIONS", self.definitions)
@@ -76,6 +76,7 @@ class ObjectDefinitionOwnershipTests(unittest.TestCase):
         self.assertIn("function object3DRecord(identity)", self.definitions)
         self.assertIn("reviewed:Boolean(contract)", self.definitions)
         self.assertIn("renderOwner:", self.definitions)
+        self.assertIn("identity==='root'?'geometry.js'", self.definitions)
 
     def test_shared_xyz_painter_has_single_owner(self):
         self.assertIn("function objectSpatialPainter(", self.geometry)
