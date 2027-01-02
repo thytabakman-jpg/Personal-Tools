@@ -33,7 +33,7 @@ class NeuralObjectOwnershipTests(unittest.TestCase):
         for token in ("const soma=", "const dendrites=", "art.ellipsoid(",
                       "const hillock=", "const axon=", "terminalArcDistances(axon)",
                       "const terminal=", "actionSpatialPoint(axon,axonDistances,pulse)",
-                      "Soma · dendrites", "Myelinated axon"):
+                      "Dendrites · soma · axon"):
             self.assertIn(token, self.art)
         self.assertIn("spatialLine(branch[j-1],branch[j]", self.art)
         self.assertIn("const sheath=[p,...axon.filter(", self.art)
