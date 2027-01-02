@@ -30,3 +30,7 @@ All canonical Drawing Library development scripts, including the artwork index g
 ## Step 4: runtime and catalogue source ownership
 
 Canonical editable HTML, JS and CSS, including `Library Sidebar v1.js`, live in [`src/`](src/). Canonical catalogue and mapping data live in [`catalogues/`](catalogues/). The isolated builder stages these files at their unchanged public root paths, then regenerates `App/`, `Catalogues/` and `Mappings/` compatibility mirrors. Never edit generated URLs as a second source. `docs/Drawings/`, `docs/Feedback/` and the two template source folders remain canonical until their own migration steps. Preserve HTML script order, catalogue identities, localStorage keys and Gallery boundaries. Use the existing Pages, integrity, regression and browser workflows to qualify and verify the published result.
+
+## Step 5: template ownership
+
+Canonical composition and feedback template SVGs live in [`templates/`](templates/) under their original category subfolders. `docs/Composition Templates/` and `docs/Feedback Templates/` are compatibility symlinks for historical references; the builder stages the original public URLs and regenerates `Templates/` mirrors. Never treat these published paths as independent editable sources. `docs/Drawings/` and `docs/Feedback/` remain canonical and are not part of this migration.
