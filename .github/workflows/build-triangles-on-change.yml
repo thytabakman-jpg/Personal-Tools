@@ -10,6 +10,7 @@ on:
       - 'Applications/Triangles/tests/**'
       - 'Applications/Triangle Gallery/Triangle Gallery.template'
       - 'Applications/Triangle Gallery/Triangle Gallery Base.css'
+      - 'Applications/Triangle Gallery/Triangle Gallery Interface.js'
 # Public-only Gallery presentation and its site builder are handled by
 # publish-drawing-library.yml; they do not alter the qualified renderer.
       - '.github/workflows/build-triangles-on-change.yml'
@@ -59,7 +60,7 @@ jobs:
           for ($attempt = 1; $attempt -le 3; $attempt++) {
             git fetch origin main
             if ($LASTEXITCODE -ne 0) { throw 'Cannot fetch current main for safe publication' }
-            $sourceChanges = git diff --name-only HEAD origin/main -- Applications/Triangles/src Applications/Triangles/tools Applications/Triangles/tests 'Applications/Triangle Gallery/Triangle Gallery.template' 'Applications/Triangle Gallery/Triangle Gallery Base.css'
+            $sourceChanges = git diff --name-only HEAD origin/main -- Applications/Triangles/src Applications/Triangles/tools Applications/Triangles/tests 'Applications/Triangle Gallery/Triangle Gallery.template' 'Applications/Triangle Gallery/Triangle Gallery Base.css' 'Applications/Triangle Gallery/Triangle Gallery Interface.js'
             if ($LASTEXITCODE -ne 0) { throw 'Cannot compare qualified source with current main' }
             if ($sourceChanges) {
               Write-Host 'A newer Triangles source revision is on main; leave publication to its own qualification run.'

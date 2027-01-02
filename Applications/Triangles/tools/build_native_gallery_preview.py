@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from release_source import S, source_revision
 
-TEMPLATE_BLOB = "d7cd46f22a829791c79941ac3cab5f5a71a04ab0"
+TEMPLATE_BLOB = "23aace87135a5f530ea90e70650e792a2ad213d2"
 
 
 def replace_once(text, old, new):
@@ -25,6 +25,12 @@ def replace_once(text, old, new):
 
 
 def build(template):
+    # Assemble the authored UI before applying the existing native adapter.
+    interface_path = HERE.parent.parent / "Triangle Gallery" / "Triangle Gallery Interface.js"
+    interface = interface_path.read_text(encoding="utf-8").replace("\r\n", "\n")
+    if not interface.strip() or re.search(r"</script", interface, re.I):
+        raise ValueError("Invalid Gallery interface script")
+    template = replace_once(template, "/*__GALLERY_INTERFACE__*/\n", interface)
     graph, _ = json.JSONDecoder().raw_decode(
         S("triangle", "components/model/graph.js").split("const data = ", 1)[1].lstrip())
     # The gallery UI needs identities and labels only. No renderer snippets.
