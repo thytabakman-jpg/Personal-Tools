@@ -413,9 +413,9 @@ nav button {
 </div>
 </dialog>
 <!-- === Footer === -->
-<footer>Source-derived gallery. Review choices stay in this browser and can be exported. Geometric categories and conceptual roles are independent; native transition playback is not yet a Gallery object category. <span id="buildIdentity">Native Triangle renderer: 6f3a02fc530bc0c65d77b8e8c7669c1516481e17</span></footer>
+<footer>Source-derived gallery. Review choices stay in this browser and can be exported. Geometric categories and conceptual roles are independent; native transition playback is not yet a Gallery object category. <span id="buildIdentity">Native Triangle renderer: 6d81d2eb1e19c6b80244cc948a6ae1c7c746e7ee</span></footer>
 <script>
-// Gallery UI source: catalogue and review controls live here. Rendering is
+// Gallery UI source: catalogue and review helpers are embedded at build time. Rendering is
 // mounted through component-gallery-adapter.js; build_native_gallery_preview.py
 // embeds the native transport and catalogue metadata. Geometry lives in Triangles/src/components/runtime.
 //
@@ -436,7 +436,7 @@ const terminalIdentities=["Be","Do","Reason","Actuality","Possibility","Necessit
 const galleryRelationshipLabels={"Discrepancy":true,"Unfulfilled desire":true,"Tension":true,"Affective agency":true,"Activated agency":true,"Affective activation":true,"Readjustment":true,"Automatic responding":true,"Modulation":true,"Normative agency":true,"Justification":true,"Grounding":true,"Contingency":true,"Constraint":true,"Necessary truth":true,"Goal formation":true,"Self-concordance":true,"Preference":true,"Ambivalence":true,"Negative contrast":true,"Positive contrast":true,"Mastery":true,"Influence":true,"Interpersonal agency":true,"Autonomic regulation":true,"Interoception":true,"Conscious activation":true,"Strategizing":true,"Implementation":true,"Volition":true,"Consistent practice":true,"Habit formation":true,"Triggering":true,"Opportunity recognition":true,"Competition":true,"Threat detection":true};
 const thoughtsVisual={"relationLabels":{"Discrepancy":"Normative relation","Unfulfilled desire":"Attainment","Tension":"Alignment"}};
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sourceRevision":"6f3a02fc530bc0c65d77b8e8c7669c1516481e17"};
+const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sourceRevision":"6d81d2eb1e19c6b80244cc948a6ae1c7c746e7ee"};
 /* Triangle component viewer transport, independent of the production stage.
  * The renderer page uses the canonical standalone Triangles runtime in
  * Applications/Triangles/src/components/, assembled by src/manifest.json.
@@ -627,6 +627,8 @@ const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sou
   root.NativeTriangleGallery=Object.freeze({nativeId,mount,render,dispose});
 })(window);
 
+// === Ordered catalogue ===
+// Gallery order, categories and roles. Embedded into the interface at build time.
 // === Category & Record Definitions ===
 // Physical form is the primary classification. Semantic role is an independent filter.
 // Every record has exactly one form; role tags never create duplicate records.
@@ -676,6 +678,7 @@ const recs=[
  ...galleryTerminals.map(name=>({name,kind:'glyph',key:name,cats:['Other 3D Objects'],roles:['Terminal concepts']})),
  ...galleryRelationships
 ];
+
 const visible=new Set(),cards=[],grid=document.querySelector('#grid'),nav=document.querySelector('#filters'),query=document.querySelector('#query');
 const $=id=>document.getElementById(id);
 const statusOptions=[['none','Unmarked'],['good','Looks good'],['fix','Needs fixing'],['hide','Hidden from review']];
