@@ -38,6 +38,31 @@ The application already has a native 3D camera and perspective projection in [ge
 
 The inventory describes **conceptual families**, not a current visual-quality score. Inspect [terminal-objects.js](../src/components/runtime/terminal-objects.js) for the current implementation before deciding an object is still flat.
 
+## Uniform code outline for all 27 reviewed objects
+
+The source of truth remains `terminal-objects.js`. Each reviewed case now carries
+a concise **XYZ geometry** and **invariant** navigation comment. The shared case
+contract is **intent → parameters → XYZ geometry → motion → rendering → labels
+→ invariants**. These are reading and authoring stages, not mandatory new
+functions, new files or a shared shape template. Existing coordinates, paint
+order, motion, colours and labels remain individual to each object.
+
+**AI review route:** locate `REVIEWED_TERMINAL_IDENTITIES`, then
+`paintTerminalConcepts`, `paintTerminalExperience` or
+`paintTerminalActions`; find the identity's `case` and its geometry/invariant
+comment. Shared calculations belong in `terminalCompositionHelpers` or
+pure semantic models only when mathematics and meaning genuinely match.
+`terminalSpatialPainter` owns XYZ painting, not camera projection.
+
+**Qualification matrix for every identity:** exact dispatch coverage; finite
+XYZ coordinates; connected or deliberately separated paths; stable reduced
+motion; front, side, rear and edge-on camera views; small and expanded radii;
+native standalone, Gallery and OBS output. Add identity-specific assertions:
+Neural branch connectivity and distance-based axon progression; Value finite
+face normals; Planning/Execution continuous route sampling; modal branch
+selection; Defence six distinct still-mode responses. Static source inspection
+alone cannot certify visual quality or publication.
+
 ## Terminal object visual quality standard
 
 **Scope:** All 27 `REVIEWED_TERMINAL_IDENTITIES` in the canonical renderer, in the standalone site and in the Gallery's individual-object inspector. **Value** and **Felt** are useful reference examples, not interchangeable shape templates or automatic A grades. Meaningful spatial construction is mandatory; a solid crystal is not mandatory for every concept.
