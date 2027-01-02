@@ -416,7 +416,7 @@ function paintSemanticPoints(k,spec,frame,centre,pts,labels,localEdgeHits,{detai
 function paintSemanticLabels(k,labels,detail){
  if(detail>.2){
   ctx.save();ctx.globalAlpha*=ease(clamp((detail-.2)/.5,0,1));
-  for(const a of layoutSceneLabels(k==='Feelings'?'PAD':'semantic',labels)){
+  for(const a of layoutSceneLabels(k,labels,k==='Feelings'?labelBands():undefined)){
    renderSceneLabel(a);a.p.label={x:a.x,y:a.y,tw:a.tw,hh:a.hh,fs:a.fs};
   }
   ctx.restore();
