@@ -250,24 +250,13 @@ function advanceScenePhases(dt, t) {
     const elapsedSeconds = dt / 1000;
     const needsSpatialRotation = !drag && (spin || (!reduced && geometryMode === 'perpendicular'));
     const rotationSeconds = needsSpatialRotation ? elapsedSeconds * travelRotationFactor(t) : 0;
-    if (spin && !drag) {
-        const seconds = rotationSeconds;
-        // Circular spin stays continuous; the second motion is a bounded rock, not an end-over-end tumble.
-        // The affect demo has a slower independent clock. Holding a rating does not freeze
-        // the shared terminal-symbol phase below.
-        if (!reduced && !affectDemoPaused) padPhase += elapsedSeconds * AFFECT_DEMO_SPEED;
-        // Feelings phase advances at 80% of the parent rate. padFrame adds bounded pitch/roll to the whole frame.
-        feelingsGyroSpinAngle = motionAdvanceAngle(feelingsGyroSpinAngle, seconds, -rotationSpeed * .80);
-        if (!reduced) feelingsGyroPrecessionAngle = (feelingsGyroPrecessionAngle + seconds * .30) % (2 * Math.PI);
-        parentSpinAngle = motionAdvanceAngle(parentSpinAngle, seconds, rotationSpeed);
-        if (tumbleSpeed > 0) parentRockPhase = (parentRockPhase + seconds * (.25 + tumbleSpeed * .10)) % (2 * Math.PI);
-        parentTumbleAngle = (20 + 8 * motionRock()) * Math.PI / 180;
-        isGyroPhase += seconds * SEMANTIC_PHASE_RATE;
-        isGyroPrecession += seconds * .30;
-    }
-    if (!reduced && !drag && geometryMode === 'perpendicular') {
-        childPhase = motionAdvanceAngle(childPhase, rotationSeconds, childRotation);
-    }
+    const active = spin && !drag;
+    motionAdvancePhases(elapsedSeconds,rotationSeconds,{
+        affect:active && !reduced && !affectDemoPaused,
+        semantic:active, spatial:active,
+        precession:active && !reduced, rock:active && tumbleSpeed>0,
+        child:!reduced && !drag && geometryMode==='perpendicular'
+    });
 }
 // The stage element is fixed for the lifetime of this renderer; avoid a DOM lookup on every frame.
 const triangleAnimationStage = $('stage');

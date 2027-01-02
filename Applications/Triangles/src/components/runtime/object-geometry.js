@@ -4,7 +4,7 @@
  * Route sampling and shared semantic models use world-space coordinates;
  * no individual object artwork is defined here.
  */
-// Navigation: route sampling -> objectSpatialPainter -> motion parameters ->
+// Navigation: route sampling -> objectSpatialPainter ->
 // pure semantic models. Named artwork is dispatched by object-definitions.js;
 // object-rendering.js passes these helpers and a shared clock to the painter.
 // === Shared dimensions and route sampling ===
@@ -169,18 +169,9 @@ function objectSpatialPainter(at,r,hostCamera,paint,c){
   line:spatialLine,node:spatialNode,face:spatialFace,loop:spatialLoop,path,shell,arrow,box,ellipsoid};
 }
 
-// Shared object models and motion parameters.
-// === Per-identity pacing and defence response ===
-const TERMINAL_MOTION_SCALE=Object.freeze({
- Be:1.9,Do:1.35,Reason:1.4,Actuality:2,Possibility:2,Necessity:1.9,
- Desire:1.2,Goal:1.15,Value:1.7,
- Pleasant:1.9,Unpleasant:1.9,Neutral:1.9,
- Self:1.3,Situation:1.65,Others:1.3,
- Neural:1.4,Bodily:1.05,Felt:1.85,
- Choice:1.5,Planning:1.35,Execution:1.35,
- Context:1.9,Repetition:1.7,Automaticity:1.5,
- Orienting:1.5,Approach:1.5,Defence:1.5
-});
+// Shared object models.
+// === Defence response model ===
+
 // Six illustrative biological responses, not additional graph concepts.
 // The shared orbit moves the local reference frames; each response has its
 // own bounded clock and organism/stimulus geometry in that frame.

@@ -56,10 +56,22 @@ function terminalCompositionHelpers(art,c,r,detail){
 
  return {spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives};
 }
+// Per-object internal pacing remains distinct from the common rotation controls.
+const TERMINAL_MOTION_SCALE=Object.freeze({
+ Be:1.9,Do:1.35,Reason:1.4,Actuality:2,Possibility:2,Necessity:1.9,
+ Desire:1.2,Goal:1.15,Value:1.7,
+ Pleasant:1.9,Unpleasant:1.9,Neutral:1.9,
+ Self:1.3,Situation:1.65,Others:1.3,
+ Neural:1.4,Bodily:1.05,Felt:1.85,
+ Choice:1.5,Planning:1.35,Execution:1.35,
+ Context:1.9,Repetition:1.7,Automaticity:1.5,
+ Orienting:1.5,Approach:1.5,Defence:1.5
+});
+
 // Shared animation clock and easing aliases for all reviewed terminal identities.
 // This is timing only; geometry and canonical identity selection stay separate.
 // Motion route: animation.js advances isGyroPhase; state.js defines the shared
-// easing functions; object-geometry.js defines per-identity motion scales.
+// easing functions; the pacing table above defines per-identity motion scales.
 function terminalMotionContext(k){
  // Reduced motion freezes the shared clock; identity scenes may select a stable pose.
  const t=reduced?1.75:isGyroPhase*3*(TERMINAL_MOTION_SCALE[k]||1);

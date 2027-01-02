@@ -946,8 +946,7 @@ function mapFrame(t){
  let changed=false;
  if(spin&&!mapDrag&&!reduced){
   mapAngle=motionAdvanceAngle(mapAngle*Math.PI/180,dt/1000,rotationSpeed)*180/Math.PI;
-  isGyroPhase+=dt/1000*SEMANTIC_PHASE_RATE;
-  if(!affectDemoPaused&&document.getElementById('stage').classList.contains('full-map-active'))padPhase+=dt/1000*AFFECT_DEMO_SPEED;
+  motionAdvancePhases(dt/1000,dt/1000,{semantic:true,affect:!affectDemoPaused&&document.getElementById('stage').classList.contains('full-map-active')});
   updateMapRelationGlyphs();changed=true;
  }
  if(mapFocusBegin){

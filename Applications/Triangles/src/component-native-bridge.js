@@ -101,7 +101,7 @@
       }
       if (pendingSeek !== null) {
         if(isolated)isolated.seek(pendingSeek);
-        else {padPhase = pendingSeek * AFFECT_DEMO_SPEED;isGyroPhase = pendingSeek * SEMANTIC_PHASE_RATE;}
+        else motionSeekDemonstration(pendingSeek);
         pendingSeek = null;
       }
     } catch (error) {
