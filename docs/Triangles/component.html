@@ -2162,7 +2162,7 @@ html,body,main,.workspace,#triangleVisual,#stage{width:100%;height:100%;min-heig
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-component-source" content="b7cc41ca960a9555bdde0274037a4915ed238caf"/>
+<meta name="triangle-component-source" content="a9fb7079229eae397eb487b48e7cf1946f016c4a"/>
 </head>
 <body>
   <!-- Set the initial workspace before rendering; OBS retains the Triangle surface. -->
@@ -3415,6 +3415,30 @@ function tdObjectIndex(records,anchors){
     return {byId,children,lineage};
 }
 
+
+/*
+ * Stable relationship identities. Edges remain semantic records, not
+ * navigable detail objects; the native Canvas renderer remains authoritative.
+ * Encoding each component prevents collisions from punctuation in labels.
+ */
+function tdRelationshipIndex(spaces){
+    const byId=new Map(),bySpace=new Map();
+    const token=value=>encodeURIComponent(value);
+    for(const [space,record] of Object.entries(spaces)){
+        const edges=[];
+        for(const edge of record.relationships||[]){
+            if(!edge||typeof edge.label!=='string'||typeof edge.a!=='string'||typeof edge.b!=='string')
+                throw Error('invalid_triangle_relationship: '+space);
+            const id='relationship:'+token(space)+':'+token(edge.a)+':'+token(edge.b)+':'+token(edge.label);
+            if(byId.has(id))throw Error('duplicate_triangle_relationship: '+id);
+            const identity={id,type:'relationship',parent:space,navigable:false,...edge};
+            byId.set(id,identity);edges.push(identity);
+        }
+        bySpace.set(space,edges);
+    }
+    return {byId,bySpace};
+}
+
 /* ===== model/semantics.js ===== */
 // Relationship classification for authored graph edges.
 // These descriptions explain the relationship; they do not define arrow direction.
@@ -4456,6 +4480,8 @@ const detailAnchors = new Set([
     ...Object.values(data).flatMap(space => space.nodes)
 ]);
 const detailRegistry = tdObjectIndex(triangleVisualDefinitions.detailObjects, detailAnchors);
+// Stable semantic-edge lookup; separate from navigation and Canvas rendering.
+const relationshipRegistry = tdRelationshipIndex(data);
 
 // Detail lookup and immediate graph-space membership.
 const detailRecord = k => detailRegistry.byId.get(k) || null;

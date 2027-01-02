@@ -242,6 +242,7 @@ dialog::backdrop {
 .card button:focus-visible,dialog button:focus-visible {
   outline:2px solid #c3dfff
 }
+body:not(.review-mode) .review-only {display:none!important}
 /* === Responsive === */
 @media(max-width:520px) {
   header {
@@ -290,13 +291,13 @@ nav button {
 </style>
 <!-- === Gallery document sections: styles, filters, inspector, renderer, frame loop === -->
 <!-- === Header & Toolbar === -->
-<header><h1>Triangle Objects</h1><div class="toolbar"><input id="query" type="search" placeholder="Search objects" aria-label="Search objects"><select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option><option value="none">Unmarked</option><option value="good">Looks good</option><option value="fix">Needs fixing</option><option value="hide">Hidden from review</option></select><button id="motionToggle" aria-pressed="true">Pause all</button><select id="globalSpeed" aria-label="Gallery animation speed"><option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><button id="exportReview">Export review</button></div><nav id="filters" aria-label="Object categories"></nav></header>
+<header><h1>Triangle Objects</h1><div class="toolbar"><input id="query" type="search" placeholder="Search objects" aria-label="Search objects"><label class="review-only">Review status <select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option><option value="none">Unmarked</option><option value="good">Looks good</option><option value="fix">Needs fixing</option><option value="hide">Hidden from review</option></select></label><button id="reviewMode" aria-pressed="false">Review tools</button><button id="motionToggle" aria-pressed="true">Pause all</button><select id="globalSpeed" aria-label="Gallery animation speed"><option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><button id="exportReview" class="review-only">Export review</button></div><nav id="filters" aria-label="Object categories"></nav></header>
 <!-- === Main Gallery Grid === -->
-<main><p class="meta" id="count"></p><div class="grid" id="grid"></div></main>
+<main><p class="meta">Select an object to inspect it. Drag to rotate; use Inspect for a larger view and animation controls.</p><p class="meta" id="count" role="status" aria-live="polite"></p><div class="grid" id="grid"></div></main>
 <!-- === Inspector Dialog === -->
-<dialog id="inspector"><div class="inspector-head"><div><h2 id="inspectTitle"></h2><p class="meta" id="inspectSubtitle"></p></div><button id="closeInspector">Close</button></div><div class="inspector-view" id="inspectCanvas" tabindex="0" aria-label="Interactive object viewport"></div><div class="inspector-controls"><div class="toolbar wide"><button id="prevObject">Previous</button><button id="nextObject">Next</button><button id="inspectPause">Pause</button><button id="restartObject">Restart</button><button id="framePrev">−1 frame</button><button id="frameNext">+1 frame</button><button id="resetView">Reset view</button><button id="fullScreen">Full screen</button></div><label>Zoom <input id="zoomControl" type="range" min="0.5" max="2.5" value="1" step="0.05"></label><label>Animation speed<select id="inspectSpeed"><option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option></select></label><label id="yawLabel">Camera rotation<input id="yawControl" type="range" min="-3.14159" max="3.14159" value="0" step="0.01"></label><label id="pitchLabel">Camera tilt<input id="pitchControl" type="range" min="-3.14159" max="3.14159" value="0" step="0.01"></label><label>Camera roll<input id="rollControl" type="range" min="-3.14159" max="3.14159" value="0" step="0.01"></label><label>Pan horizontal<input id="panXControl" type="range" min="-90" max="90" value="0" step="1"></label><label>Pan vertical<input id="panYControl" type="range" min="-65" max="65" value="0" step="1"></label><label class="wide">Motion time <span id="timeReadout"></span><input id="timeControl" type="range" min="0" max="30" step="0.033333" value="0"></label><label>Status<select id="inspectStatus"><option value="none">Unmarked</option><option value="good">Looks good</option><option value="fix">Needs fixing</option><option value="hide">Hidden from review</option></select></label><label class="wide">Repair or editing notes<textarea id="inspectNotes" placeholder="Describe the change you want for this object"></textarea></label><p class="note wide">Drag to rotate any object; on touch, open Inspect for unrestricted rotation. Shift-drag to pan, scroll to zoom, arrows to rotate, Q/E to roll, +/− to zoom, Space to pause. Terminal objects use the native spatial camera; relationship artwork retains its own teaching geometry. Camera controls and notes affect this preview; source artwork remains unchanged.</p></div><div class="inspector-meta" id="sourceInfo"></div></dialog>
+<dialog id="inspector"><div class="inspector-head"><div><h2 id="inspectTitle"></h2><p class="meta" id="inspectSubtitle"></p></div><button id="closeInspector">Close</button></div><div class="inspector-view" id="inspectCanvas" tabindex="0" aria-label="Interactive object viewport"></div><div class="inspector-controls"><div class="toolbar wide"><button id="prevObject">Previous</button><button id="nextObject">Next</button><button id="inspectPause">Pause</button><button id="restartObject">Restart</button><button id="framePrev">−1 frame</button><button id="frameNext">+1 frame</button><button id="resetView">Reset view</button><button id="fullScreen">Full screen</button></div><label>Zoom <input id="zoomControl" type="range" min="0.5" max="2.5" value="1" step="0.05"></label><label>Animation speed<select id="inspectSpeed"><option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option></select></label><label id="yawLabel">Camera rotation<input id="yawControl" type="range" min="-3.14159" max="3.14159" value="0" step="0.01"></label><label id="pitchLabel">Camera tilt<input id="pitchControl" type="range" min="-3.14159" max="3.14159" value="0" step="0.01"></label><label>Camera roll<input id="rollControl" type="range" min="-3.14159" max="3.14159" value="0" step="0.01"></label><label>Pan horizontal<input id="panXControl" type="range" min="-90" max="90" value="0" step="1"></label><label>Pan vertical<input id="panYControl" type="range" min="-65" max="65" value="0" step="1"></label><label class="wide">Motion time <span id="timeReadout"></span><input id="timeControl" type="range" min="0" max="30" step="0.033333" value="0"></label><label class="review-only">Status<select id="inspectStatus"><option value="none">Unmarked</option><option value="good">Looks good</option><option value="fix">Needs fixing</option><option value="hide">Hidden from review</option></select></label><label class="wide review-only">Repair or editing notes<textarea id="inspectNotes" placeholder="Describe the change you want for this object"></textarea></label><p class="note wide">Drag to rotate any object; on touch, open Inspect for unrestricted rotation. Shift-drag to pan, scroll to zoom, arrows to rotate, Q/E to roll, +/− to zoom, Space to pause. Terminal objects use the native spatial camera; relationship artwork retains its own teaching geometry. Camera controls and notes affect this preview; source artwork remains unchanged.</p></div><div class="inspector-meta" id="sourceInfo"></div></dialog>
 <!-- === Footer === -->
-<footer>Source-derived gallery. Review choices stay in this browser and can be exported. Native transition playback remains pending. <span id="buildIdentity">Native Triangle renderer: b7cc41ca960a9555bdde0274037a4915ed238caf</span></footer>
+<footer>Source-derived gallery. Review choices stay in this browser and can be exported. Native transition playback remains pending. <span id="buildIdentity">Native Triangle renderer: a9fb7079229eae397eb487b48e7cf1946f016c4a</span></footer>
 <script>
 'use strict';
 // === Constants & Initial State ===
@@ -308,7 +309,7 @@ const TERMINAL_MOTION_SCALE={"Be":true,"Do":true,"Reason":true,"Actuality":true,
 const RELATION_GLYPH_PATHS={"Discrepancy":true,"Unfulfilled desire":true,"Tension":true,"Affective agency":true,"Activated agency":true,"Affective activation":true,"Readjustment":true,"Automatic responding":true,"Modulation":true,"Normative agency":true,"Justification":true,"Grounding":true,"Contingency":true,"Constraint":true,"Necessary truth":true,"Goal formation":true,"Self-concordance":true,"Preference":true,"Ambivalence":true,"Negative contrast":true,"Positive contrast":true,"Mastery":true,"Influence":true,"Interpersonal agency":true,"Autonomic regulation":true,"Interoception":true,"Conscious activation":true,"Strategizing":true,"Implementation":true,"Volition":true,"Consistent practice":true,"Habit formation":true,"Triggering":true,"Opportunity recognition":true,"Competition":true,"Threat detection":true};
 const thoughtsVisual={"relationLabels":{"Discrepancy":"Normative relation","Unfulfilled desire":"Attainment","Tension":"Alignment"}};
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sourceRevision":"b7cc41ca960a9555bdde0274037a4915ed238caf"};
+const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sourceRevision":"a9fb7079229eae397eb487b48e7cf1946f016c4a"};
 /* Triangle component viewer transport, independent of the production stage.
  * The renderer page uses the canonical standalone Triangles runtime in
  * Applications/Triangles/src/components/, assembled by src/manifest.json.
@@ -492,6 +493,7 @@ function rotateKey(r,key){
 }
 const sourceName=r=>r.kind==='gyro'||r.kind==='tetra'?'semantic-geometry.js':r.kind==='pad'||r.kind==='axis'?'pad.js':'geometry.js';
 const defaults=()=>({yaw:0,pitch:0,roll:0,zoom:1,panX:0,panY:0,speed:1,time:0,paused:false});
+let reviewMode=new URLSearchParams(location.search).get('review')==='1';document.body.classList.toggle('review-mode',reviewMode);$('reviewMode').setAttribute('aria-pressed',String(reviewMode));$('reviewMode').textContent=reviewMode?'Exit review':'Review tools';
 let filter=new URLSearchParams(location.search).get('category')||'All';if(!categories.includes(filter))filter='All';let playing=true,globalRate=1,selected=null,review={};
 try{review=JSON.parse(localStorage.getItem('triangle-object-gallery-review-v2')||'{}')||{}}catch(e){}
 function persist(){try{localStorage.setItem('triangle-object-gallery-review-v2',JSON.stringify(review))}catch(e){$('sourceInfo').textContent='Browser storage unavailable; export your review to preserve it.'}}
@@ -517,11 +519,13 @@ for(const r of recs){
  canvas.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();openInspector(r);return}if(e.key===' '){e.preventDefault();r.paused=!r.paused;syncCard(r);return}if(e.key==='+'||e.key==='='){r.zoom=clamp(r.zoom+.1,.5,2.5)}else if(e.key==='-'){r.zoom=clamp(r.zoom-.1,.5,2.5)}else if(!rotateKey(r,e.key))return;e.preventDefault();drawCard(r)});
  const row=document.createElement('div');row.className='card-controls';
  r.pauseButton=makeButton('Pause',()=>{r.paused=!r.paused;syncCard(r);if(selected===r)syncInspector()});
- r.statusSelect=statusSelect(r.status,v=>reviewStatus(r,v));r.noteLine=document.createElement('div');r.noteLine.className='reviewline';
+ r.statusSelect=statusSelect(r.status,v=>reviewStatus(r,v));r.statusSelect.classList.add('review-only');r.noteLine=document.createElement('div');r.noteLine.className='reviewline';
  row.append(makeButton('Inspect',()=>openInspector(r)),r.pauseButton,makeButton('−',()=>{r.zoom=clamp(r.zoom-.15,.5,2.5);drawCard(r)}),makeButton('+',()=>{r.zoom=clamp(r.zoom+.15,.5,2.5);drawCard(r)}),r.statusSelect);
  card.append(heading,caption,canvas,row,r.noteLine);grid.append(card);cards.push(r);observer.observe(card);syncCard(r);
 }
-for(const cat of categories){const b=makeButton(cat,()=>{filter=cat;update()});nav.append(b)}
+for(const cat of categories){const b=makeButton(cat,()=>{filter=cat;update();syncUrl()});nav.append(b)}
+function syncUrl(){const url=new URL(location.href);if(filter==='All')url.searchParams.delete('category');else url.searchParams.set('category',filter);if(query.value)url.searchParams.set('q',query.value);else url.searchParams.delete('q');history.replaceState(null,'',url)}
+$('reviewMode').onclick=()=>{reviewMode=!reviewMode;document.body.classList.toggle('review-mode',reviewMode);$('reviewMode').setAttribute('aria-pressed',String(reviewMode));$('reviewMode').textContent=reviewMode?'Exit review':'Review tools';$('statusFilter').value='';update();const url=new URL(location.href);if(reviewMode)url.searchParams.set('review','1');else url.searchParams.delete('review');history.replaceState(null,'',url)};
 function update(){
  let n=0;const q=query.value.trim().toLowerCase(),st=$('statusFilter').value;
  for(const r of cards){const show=(filter==='All'||r.cats.includes(filter))&&(r.name+' '+r.id).toLowerCase().includes(q)&&(!st?r.status!=='hide':r.status===st);r.card.hidden=!show;if(!show){visible.delete(r);NativeTriangleGallery.dispose(r.canvas);}if(show)n++}
@@ -529,13 +533,13 @@ function update(){
  $('count').textContent=n?n+' objects · '+(playing?'continuous motion':'motion paused'):filter==='Transitions'?'Native transition playback is not yet available.':'No matching objects.';
 }
 // === Event Handling & Controls ===
-query.addEventListener('input',update);$('statusFilter').onchange=update;
+query.addEventListener('input',()=>{update();syncUrl()});$('statusFilter').onchange=update;
 $('motionToggle').onclick=()=>{playing=!playing;$('motionToggle').textContent=playing?'Pause all':'Play all';$('motionToggle').setAttribute('aria-pressed',String(playing));update()};
 $('globalSpeed').onchange=()=>globalRate=Number($('globalSpeed').value);
 $('exportReview').onclick=()=>{const payload={version:2,records:cards.filter(r=>r.status!=='none'||r.notes).map(r=>({id:r.id,name:r.name,status:r.status,notes:r.notes,source:sourceName(r)}))};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='triangle-object-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 query.value=new URLSearchParams(location.search).get('q')||'';
-window.gallerySetFilter=(category,search,status)=>{if(categories.includes(category))filter=category;query.value=search||'';$('statusFilter').value=({ok:'good',del:'hide',fix:'fix',none:'none'})[status]||'';update()};update();
-const dialog=$('inspector'),inspectCanvas=$('inspectCanvas'),inspectCtx=null;
+window.gallerySetFilter=(category,search,status)=>{if(categories.includes(category))filter=category;query.value=search||'';$('statusFilter').value=({ok:'good',del:'hide',fix:'fix',none:'none'})[status]||'';update();syncUrl()};update();
+const dialog=$('inspector'),inspectCanvas=$('inspectCanvas'),inspectCtx=null;let inspectorOpener=null;
 // === Inspector Logic ===
 function syncInspector(){
  if(!selected)return;const r=selected;
@@ -543,13 +547,13 @@ function syncInspector(){
  $('inspectPause').textContent=r.paused?'Play':'Pause';
  for(const [id,k] of [['zoomControl','zoom'],['yawControl','yaw'],['pitchControl','pitch'],['rollControl','roll'],['panXControl','panX'],['panYControl','panY'],['inspectSpeed','speed']])$(id).value=String(r[k]);
  $('inspectStatus').value=r.status;$('inspectNotes').value=r.notes;
- $('sourceInfo').textContent='Source: Personal-Tools / Applications/Triangles/staged/components/runtime/'+sourceName(r)+' · identity: '+r.id+' · '+r.cats.join(' / ');
+ $('sourceInfo').textContent='Source: Personal-Tools / Applications/Triangles/src/components/runtime/'+sourceName(r)+' · identity: '+r.id+' · '+r.cats.join(' / ');
  refreshTime();
 }
 function refreshTime(){if(!selected)return;const t=selected.time;const range=$('timeControl');range.max=String(Math.max(30,Math.ceil(t/30)*30));range.value=String(t);$('timeReadout').textContent=t.toFixed(2)+' s'}
-function openInspector(r){selected=r;syncInspector();if(!dialog.open)dialog.showModal();drawInspector();inspectCanvas.focus()}
-$('closeInspector').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{NativeTriangleGallery.dispose(inspectCanvas);selected=null});
-function stepObject(direction){const list=cards.filter(r=>!r.card.hidden);if(!list.length)return;let i=list.indexOf(selected);if(i<0)i=0;openInspector(list[(i+direction+list.length)%list.length])}
+function openInspector(r){if(!dialog.open)inspectorOpener=document.activeElement;selected=r;syncInspector();if(!dialog.open)dialog.showModal();drawInspector();inspectCanvas.focus()}
+$('closeInspector').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{NativeTriangleGallery.dispose(inspectCanvas);selected=null;if(inspectorOpener?.isConnected)inspectorOpener.focus();inspectorOpener=null});
+function stepObject(direction){const list=cards.filter(r=>!r.card.hidden);if(!list.length)return;let i=list.indexOf(selected);if(i<0)i=direction>0?-1:0;openInspector(list[(i+direction+list.length)%list.length])}
 $('prevObject').onclick=()=>stepObject(-1);$('nextObject').onclick=()=>stepObject(1);
 function pauseSelected(){if(!selected)return;selected.paused=!selected.paused;syncCard(selected);syncInspector()}
 $('inspectPause').onclick=pauseSelected;
