@@ -371,3 +371,9 @@ header{top:env(safe-area-inset-top,0px)}
 
 /* Mobile: prevent subsequent header variants from obstructing artwork. */
 @media(max-width:700px){header,.library-header{position:static;top:auto}}
+
+/* Sidebar: grouped navigation, focus affordances and mobile hit targets. */
+.sidebar-section-hint{margin:4px 8px 10px;color:var(--muted);font-size:12px;line-height:1.45}
+.library-sidebar .sidebar-nav .filter-btn{min-height:36px;white-space:normal;text-align:left}
+.library-sidebar :is(button,a,summary,input):focus-visible,.sidebar-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:700px){.library-sidebar .sidebar-nav .filter-btn{min-height:44px}}
