@@ -1,7 +1,7 @@
 /* Semantic scene classification, projection, Ought navigation and dispatch.
  * The Is gyroscope, Thoughts product, Ought peers and affect artwork live in
  * is-object.js, thoughts-product-object.js, ought-object.js and affect-object.js.
- * Ought detail artwork uses ought-*-object.js files. The manifest assembles
+ * Ought detail artwork uses ought-*-detail.js files. The manifest assembles
  * all of these with the same camera, scene state and hit registration.
  * Preserve concept identity, axis direction and hit-test alignment.
  */
@@ -192,19 +192,24 @@ function oughtTerminalModel(key,at,r,camera){
  const pulse=(a,b)=>node(spatialMix(a,b,phase),.065,.87);
  const a=[-.68,0,-.27],b=[.68,0,.27],o=[0,0,0];
  const detailState={d,art,nodes,node,chamber,link,pulse,a,b,o,phase};
- switch(d.kind){
- case 'syntax': paintOughtSyntaxObject(detailState);break;
- case 'quotient': paintOughtQuotientObject(detailState);break;
- case 'invariance': paintOughtInvarianceObject(detailState);break;
- case 'closure': paintOughtClosureObject(detailState);break;
- case 'modal': paintOughtModalObject(detailState);break;
- case 'proof': paintOughtProofObject(detailState);break;
- case 'nogap': paintOughtNogapObject(detailState);break;
- case 'choice': paintOughtChoiceObject(detailState);break;
- case 'rankchoice': paintOughtRankchoiceObject(detailState);break;
- case 'threshold': paintOughtThresholdObject(detailState);break;
- default: // Future authored kind: preserve identity and learning companion.
-  node(o,.18);break;
+ switch(key){
+ case 'Ought:G': paintOughtGDetail(detailState);break;
+ case 'Ought:C': paintOughtCDetail(detailState);break;
+ case 'Ought:I': paintOughtIDetail(detailState);break;
+ case 'Ought:Q': paintOughtQDetail(detailState);break;
+ case 'Ought:SDL-Be': paintOughtSdlBeDetail(detailState);break;
+ case 'Ought:SDL-Do': paintOughtSdlDoDetail(detailState);break;
+ case 'Ought:SDL-Reason': paintOughtSdlReasonDetail(detailState);break;
+ case 'Ought:G3-Be': paintOughtG3BeDetail(detailState);break;
+ case 'Ought:G3-Do': paintOughtG3DoDetail(detailState);break;
+ case 'Ought:G3-Reason': paintOughtG3ReasonDetail(detailState);break;
+ case 'Ought:STIT-Be': paintOughtStitBeDetail(detailState);break;
+ case 'Ought:STIT-Do': paintOughtStitDoDetail(detailState);break;
+ case 'Ought:STIT-Reason': paintOughtStitReasonDetail(detailState);break;
+ case 'Ought:W-Be': paintOughtWBeDetail(detailState);break;
+ case 'Ought:W-Do': paintOughtWDoDetail(detailState);break;
+ case 'Ought:W-Reason': paintOughtWReasonDetail(detailState);break;
+ default: node(o,.18);break;
  }
  if(r>=95&&d.kind==='nogap'){text('Same information',at.x-r*.49,at.y+r*.62,11,c,600);text('Different reasons',at.x+r*.45,at.y+r*.62,11,c,600);}
  return nodes.map(v=>({...v,color:c}));

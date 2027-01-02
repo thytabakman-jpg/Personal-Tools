@@ -1,6 +1,6 @@
 /* Repetition: authored terminal artwork. Uses the shared camera and scene state. */
 function paintRepetitionObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {t,pi,cyc,unit,spatialLine,spatialNode,spatialLoop,lab}=state;
 
    // One action recurs in three successive depth-separated episodes.
    // Unlike Automaticity, no cue triggers a single response; each orbit

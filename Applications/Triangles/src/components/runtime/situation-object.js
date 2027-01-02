@@ -1,6 +1,6 @@
 /* Situation: authored terminal artwork. Uses the shared camera and scene state. */
 function paintSituationObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {c,v,spatialNode,spatialLoop,beamPath,arrow,box,lab,seek,agent}=state;
 
    const a=[-.63,.05,-.27],b=[.59,.05,.29],barrier=[.02,0,.02];
    // A situation is a particular obstacle and available route, unlike

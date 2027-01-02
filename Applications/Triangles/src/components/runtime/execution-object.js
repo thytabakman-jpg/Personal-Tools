@@ -1,6 +1,6 @@
 /* Execution: authored terminal artwork. Uses the shared camera and scene state. */
 function paintExecutionObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {t,cyc,unit,smooth,spatialLine,spatialNode,spatialLoop,spatialFarToNear,lab,actionSpatialRoutePaint}=state;
 
    const {distances:dist,spatialPoints:points}=actionRouteModel();
    const q=reduced?.78:cyc(t*.15),u=smooth(q/.78),fade=reduced?1:1-smooth((q-.82)/.18);

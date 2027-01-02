@@ -1,6 +1,6 @@
 /* Terminal dispatch and shared scene composition.
- * Individual artwork lives in named *-object.js files; the three valence
- * identities share valence-object.js. The manifest loads artwork before this
+ * Individual artwork lives in named *-object.js files; the valence variants
+ * share an axis frame. The manifest loads artwork before this
  * dispatcher. Camera and spatial drawing remain in geometry.js and
  * object-geometry.js; Gallery and standalone reuse the same runtime.
  */
@@ -283,7 +283,9 @@ function paintTerminalExperience(state){
   // VALENCE | shared geometry, distinct positive/negative/neutral semantics.
   // Invariant: all three identities remain independently dispatchable.
   // Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant.
-  case 'Pleasant': case 'Unpleasant': case 'Neutral':paintValenceObject(state);break;
+  case 'Pleasant':paintPleasantObject(state);break;
+  case 'Unpleasant':paintUnpleasantObject(state);break;
+  case 'Neutral':paintNeutralObject(state);break;
 
   // SELF | XYZ: self-reference and surrounding frame.
   // Invariant: self remains identifiable; retain unique motion, render and labels.

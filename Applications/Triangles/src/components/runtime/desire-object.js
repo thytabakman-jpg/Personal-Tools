@@ -1,6 +1,6 @@
 /* Desire: authored terminal artwork. Uses the shared camera and scene state. */
 function paintDesireObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {c,v,spatialLine,spatialNode,spatialLoop,beamPath,shell,arrow,lab,seek,agent}=state;
 
    const a=[-.68,0,-.32],b=[.66,0,.32];agent(a,.17);spatialNode(b,.15);shell(b,.25,.34);
    // One strong attraction with two faint alternative impulses avoids

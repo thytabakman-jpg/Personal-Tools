@@ -1,6 +1,6 @@
 /* Context: authored terminal artwork. Uses the shared camera and scene state. */
 function paintContextObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {f,spatialLine,spatialNode,spatialLoop,shell,arrow,lab}=state;
 
    const cue=[-.43,.02,.28],response=[.48,.02,-.25];
    // Context is the surrounding conditions that change a cue's meaning,

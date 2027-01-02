@@ -1,6 +1,6 @@
 /* Self: authored terminal artwork. Uses the shared camera and scene state. */
 function paintSelfObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {c,cyc,v,spatialLine,spatialNode,spatialLoop,arrow,lab,seek,agent}=state;
 
    const o=[0,0,0],ends=[[.53,-.24,-.39],[-.50,-.28,.34],[0,.59,.24]];
    // A stable agent evaluates several possible directions; the self is

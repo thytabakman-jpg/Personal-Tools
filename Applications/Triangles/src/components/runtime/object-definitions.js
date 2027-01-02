@@ -60,7 +60,14 @@ const SEMANTIC_3D_OBJECT_CONTRACTS=Object.freeze({
  Dominance:Object.freeze({intent:'perceived control dimension of affect',geometry:'authored dimensional axis',invariant:'dominance orientation is preserved'})
 });
 const OBJECT_3D_DEFINITIONS=Object.freeze({...TERMINAL_OBJECT_CONTRACTS,...SEMANTIC_3D_OBJECT_CONTRACTS});
-function object3DDefinition(identity){return Object.hasOwn(OBJECT_3D_DEFINITIONS,identity)?OBJECT_3D_DEFINITIONS[identity]:null;}
+function object3DDefinition(identity){
+ if(Object.hasOwn(OBJECT_3D_DEFINITIONS,identity))return OBJECT_3D_DEFINITIONS[identity];
+ const detail=typeof detailRecord==='function'?detailRecord(identity):null;
+ if(detail?.parent==='Ought'&&identity.startsWith('Ought:'))return Object.freeze({
+  intent:detail.name,geometry:detail.kind+' illustration',invariant:detail.formal
+ });
+ return null;
+}
 
 // Runtime inventory: graph identities and authored scene identities are both
 // included. This is an index, not a second graph or renderer. Graph ancestry,
@@ -73,6 +80,7 @@ function object3DInventory(){
    for(const child of record?.nodes||[])identities.add(child);
   }
  }
+ if(typeof detailRegistry!=='undefined')for(const [key,record] of detailRegistry.byId)if(record.parent==='Ought'&&key.startsWith('Ought:'))identities.add(key);
  return Object.freeze([...identities].sort());
 }
 // All authored 3D identities share one lookup entry point. A graph identity
@@ -86,6 +94,6 @@ function object3DRecord(identity){
   family:REVIEWED_TERMINAL_IDENTITIES.includes(identity)?'terminal':'semantic',
   reviewed:Boolean(contract),
   contract,
-  renderOwner:REVIEWED_TERMINAL_IDENTITIES.includes(identity)?(['Pleasant','Unpleasant','Neutral'].includes(identity)?'valence-object.js':identity.toLowerCase()+'-object.js'):identity==='root'?'geometry.js':identity==='Is'?'is-object.js':identity==='Thoughts'?'thoughts-product-object.js':identity==='Ought'?'ought-object.js':['Feelings','Valence','Arousal','Dominance'].includes(identity)?'affect-object.js':'semantic-geometry.js'
+  renderOwner:identity.startsWith('Ought:')?'ought-'+identity.slice(6).toLowerCase()+'-detail.js':REVIEWED_TERMINAL_IDENTITIES.includes(identity)?identity.toLowerCase()+'-object.js':identity==='root'?'geometry.js':identity==='Is'?'is-object.js':identity==='Thoughts'?'thoughts-product-object.js':identity==='Ought'?'ought-object.js':['Feelings','Valence','Arousal','Dominance'].includes(identity)?'affect-object.js':'semantic-geometry.js'
  });
 }

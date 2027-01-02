@@ -1,6 +1,6 @@
 /* Felt: authored terminal artwork. Uses the shared camera and scene state. */
 function paintFeltObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {f,spatialNode,spatialLoop,shell,arrow,lab}=state;
 
    // Felt intensity is one subjective experience, not another physiological path.
    const o=[0,0,0],intensity=.26+.69*f;

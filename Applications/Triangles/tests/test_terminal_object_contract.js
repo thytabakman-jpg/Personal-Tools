@@ -4,10 +4,14 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
-const source=fs.readFileSync(path.resolve(__dirname,'../src/components/runtime/terminal-objects.js'),'utf8');
+const runtime=path.resolve(__dirname,'../src/components/runtime');
+const read=name=>fs.readFileSync(path.join(runtime,name),'utf8');
+const source=read('terminal-objects.js');
+const artwork=Object.fromEntries(fs.readdirSync(runtime).filter(n=>n.endsWith('-object.js')).map(n=>[n,read(n)]));
+const bundle=[read('object-definitions.js'),read('object-geometry.js'),...Object.values(artwork),source].join('\n');
 const sandbox={Math,motionUnit:u=>Math.max(0,Math.min(1,u)),motionSmooth:u=>{const x=Math.max(0,Math.min(1,u));return x*x*(3-2*x);}};
 vm.createContext(sandbox);
-vm.runInContext(source+`
+vm.runInContext(bundle+`
  globalThis.__terminalTest={
   names:REVIEWED_TERMINAL_IDENTITIES,
   contracts:TERMINAL_OBJECT_CONTRACTS,
@@ -31,11 +35,11 @@ for(const family of ['paintTerminalConcepts','paintTerminalExperience','paintTer
 }
 // Neural sheath endpoints use the actual X-coordinate on the authored
 // polyline, and intermediate bends remain in the sheath path.
-assert.ok(source.includes('const axonAtX=x=>'));
-assert.ok(source.includes('const sheath=[p,...axon.filter(v=>v[0]>start&&v[0]<end),q]'));
-assert.ok(!source.includes('terminalProgress((x-.07)/(.74-.07))'));
+assert.ok(artwork['neural-object.js'].includes('const axonAtX=x=>'));
+assert.ok(artwork['neural-object.js'].includes('const sheath=[p,...axon.filter(v=>v[0]>start&&v[0]<end),q]'));
+assert.ok(!artwork['neural-object.js'].includes('terminalProgress((x-.07)/(.74-.07))'));
 // Stage 4: inspect every identity's source owner and enforce a one-to-one
-// reviewed dispatch. The three valence identities deliberately share a case.
+// reviewed dispatch. Every terminal identity has its own case.
 const reviewedCaseCounts=new Map();
 const reviewedSource=source.slice(source.indexOf('function paintTerminalConcepts(state){'),source.indexOf('// === Canonical identity dispatch ==='));
 for(const match of reviewedSource.matchAll(/case '([^']+)':/g)){
@@ -45,8 +49,8 @@ for(const name of t.names)assert.equal(reviewedCaseCounts.get(name),1,name+' exa
 assert.equal(reviewedCaseCounts.size,27);
 // Individual motion/geometry fixes: Desire uses the shared normalised
 // phase without wrapping it again; bodily channels never invert radius.
-assert.ok(source.includes('seek(primary,reduced?1:v,c,.09)'));
-assert.ok(source.includes('rad=Math.max(.04,.24+amp*Math.sin(pi*u)*Math.sin(5*pi*u-t))'));
+assert.ok(artwork['desire-object.js'].includes('seek(primary,reduced?1:v,c,.09)'));
+assert.ok(artwork['bodily-object.js'].includes('rad=Math.max(.04,.24+amp*Math.sin(pi*u)*Math.sin(5*pi*u-t))'));
 for(let phase=0;phase<=100;phase++){
  const u=phase/100;
  for(let channel=0;channel<5;channel++){
@@ -70,13 +74,9 @@ for(const name of identities){
   assert.equal(typeof contract[key],'string',name+' '+key);
   assert.ok(contract[key].length>12,name+' '+key+' is informative');
  }
- const header=(['Pleasant','Unpleasant','Neutral'].includes(name)?'VALENCE':name.toUpperCase())+' |';
- assert.ok(source.includes('// '+header),name+' case header');
+ const owner=artwork[name.toLowerCase()+'-object.js'];
+ assert.ok(owner?.includes('function paint'+name+'Object(state)'),name+' artwork owner');
 }
-assert.equal((source.match(/Review order: intent -> parameters -> XYZ geometry -> motion -> rendering -> labels -> invariant\\./g)||[]).length,25);
-// Pleasant, Unpleasant and Neutral intentionally share one painter case.
-// Their individual contracts remain separate and complete.
-
 assert.deepEqual(Object.keys(t.scale).sort(),identities.slice().sort());
 for(const name of identities){
  assert.match(source,new RegExp("case '"+name+"':"));

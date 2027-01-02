@@ -23,13 +23,13 @@ vm.runInContext(
  extract('function prepareSceneGeometry(', '// AI CONTRACT: top-level scene compositor')+
  'globalThis.sceneGeometry=prepareSceneGeometry;globalThis.edgeClearances=sceneEdgeClearances;globalThis.relationship=sceneRelationship;',context
 );
-test('scene preparation respects override and centre shift without mutating inputs',()=>{
+test('scene preparation respects override without mutating inputs',()=>{
  const points=[{x:10,y:20,centreShift:{x:2,y:-1}},{x:30,y:40}];
  const before=JSON.stringify(points);
  const result=context.sceneGeometry('root',{},2,{x:5,y:7},points);
  assert.equal(result.points,points);
  assert.deepEqual([result.centre.x,result.centre.y],[20,30]);
- assert.deepEqual([result.apex.x,result.apex.y],[13,11]);
+ assert.equal(Object.hasOwn(result,'apex'),false);
  assert.equal(JSON.stringify(points),before);
 });
 test('scene preparation projects when override is absent',()=>{

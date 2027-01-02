@@ -267,6 +267,7 @@ try{
   assert.equal(evidence.evidence.length,27,'Missing canonical terminal evidence');
   assert(evidence.evidence.every(item=>item.samples.length===3&&item.samples.every(s=>s.painted&&s.visible>0)),'Missing native terminal paint evidence');
   fs.writeFileSync(process.env.TRIANGLE_PEDAGOGY_EVIDENCE,JSON.stringify(evidence,null,2)+'\\n');
+  console.log('TERMINAL EVIDENCE '+JSON.stringify(evidence.evidence.map(({identity,cameraChanged,phaseChanged,samples})=>({identity,cameraChanged,phaseChanged,visible:samples.map(s=>s.visible)}))));
   console.log('PASS 27 canonical terminals: native camera/phase pixel evidence written');
  }
  if(gallery){

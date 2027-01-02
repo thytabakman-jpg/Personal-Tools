@@ -4,11 +4,11 @@ const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
 const source=fs.readFileSync(path.join(__dirname,'../src/components/runtime/terminal-objects.js'),'utf8');
-const start=source.indexOf('function actionRouteModel(');
+const start=source.indexOf('function terminalProgress(');
 const end=source.indexOf('function reviewedTerminalGlyph(',start);
 assert.ok(start>=0&&end>start,'production route model exists');
 const context=vm.createContext({Math});
-vm.runInContext(source.slice(start,end),context);
+vm.runInContext(fs.readFileSync(path.join(__dirname,'../src/components/runtime/object-geometry.js'),'utf8')+source.slice(start,end),context);
 const route=JSON.parse(JSON.stringify(context.actionRouteModel()));
 test('action route is ordered and nondegenerate',()=>{
  assert.equal(route.points.length,5);
@@ -26,15 +26,8 @@ test('progress boundaries match actual geometric arc lengths',()=>{
  for(let i=0;i<lengths.length;i++)assert.ok(Math.abs(route.distances[i+1]-route.distances[i]-lengths[i]/total)<1e-12);
 });
 test('planning and execution consume the same model',()=>{
- const caseBody=name=>{
-  const start=source.indexOf("case '"+name+"':",source.indexOf('function reviewedTerminalGlyph('));
-  assert.ok(start>=0,'terminal case '+name+' exists');
-  const tail=source.slice(start+1);
-  const next=tail.search(/^\s*case '/m);
-  return next<0?tail:tail.slice(0,next);
- };
- const planning=caseBody('Planning');
- const execution=caseBody('Execution');
+ const planning=fs.readFileSync(path.join(__dirname,'../src/components/runtime/planning-object.js'),'utf8');
+ const execution=fs.readFileSync(path.join(__dirname,'../src/components/runtime/execution-object.js'),'utf8');
  assert.match(planning,/actionRouteModel\(\)/);
  assert.match(execution,/actionRouteModel\(\)/);
 });

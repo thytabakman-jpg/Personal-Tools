@@ -1,6 +1,6 @@
 /* Necessity: authored terminal artwork. Uses the shared camera and scene state. */
 function paintNecessityObject(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,lab}=state;
 
    // One invariant across distinct contexts, not one selected alternative.
    spatialFarToNear(necessityContextsModel(),context=>context.centre).forEach(({centre,vertices,loopRadius,loopPlane})=>{
