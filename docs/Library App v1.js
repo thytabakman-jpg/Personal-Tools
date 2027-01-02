@@ -1,5 +1,15 @@
 
 
+/*
+ * AI OWNERSHIP MAP: Drawing Library runtime (canonical source).
+ * TABS / active: learning-view labels and selection.
+ * questionNumber / triangleView / groupFor / matches: classification.
+ * currentSvg / previewSvg / fillSlots: artwork composition.
+ * render / sidebarToggle / connectChoices / renderJumpResults: sidebar and workspace UI.
+ * openEditor / save.onclick: browser-local SVG editing.
+ * Dependencies: catalogues and Library Identity Registry v1.js load first in index.html.
+ * Do not edit generated App/Library App v1.js; preserve localStorage keys.
+ */
 // Catalogue assembly and learning-view configuration.
 const QUESTION_BY_SG={1046:1,169:2,361:3,679:4,1051:5,1095:6};
 const LIBRARY_DRAWINGS = [...LIBRARY_OTHER_DRAWINGS, ...LIBRARY_PEOPLE_DRAWINGS, ...LIBRARY_FEEDBACK_DRAWINGS]
