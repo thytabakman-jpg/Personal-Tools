@@ -25,9 +25,24 @@ This directory owns the **editable public Gallery presentation source**, not the
 
 **Source order:** The template and styles follow page order (header, controls, grid/cards, inspector, footer, responsive overrides). The interface owns control behaviour, native host creation and disposal; the adapter owns component transport. For terminal semantics follow the [Terminal Object Audit](../Triangles/Documentation/Terminal%20Object%20Audit.md).
 
+## Gallery classification contract
+
+The Gallery has **one geometric form per record** and **independent semantic role tags**. This is a classification of native components, not a second renderer or duplicate catalogue.
+
+- **Triangles & Layers:** triangle-based structural frames and hierarchical levels (currently Psychology and Thoughts). Membership is based on the rendered form, not the name of a graph space.
+- **Other 3D Objects:** standalone spatial compositions that are not triangle frames or standalone axes (currently Is gyroscope, The Four tetrahedral group, Feelings PAD model and the terminal concept glyphs). A tetrahedral object is classified here because this category is for independent compositions, not for every shape containing triangular faces.
+- **Lines & Relationships:** standalone PAD axes and relationship paths. A line drawn inside a larger composition does not make the whole composition a line object.
+- **Terminal concepts:** optional semantic role filter for objects representing an individual terminal concept; it does not define geometry. This filter intersects with the selected geometric form.
+- **Labels & Colours:** optional inspection role for records that expose labels or colour-coded meaning; it does not imply a separate rendered component.
+- **Transitions:** not offered as a category until the Gallery can enumerate actual native transition identities. Playback controls on existing cards are not transition objects.
+
+Each record in `recs` carries exactly one `cats` geometric form and zero or more `roles`. The `All` view is a single catalogue; combining a form and role filter never duplicates cards. Category query parameters from the former filter set are mapped to a current form for navigation compatibility, and `role` is a separate URL parameter. Legacy `Transitions` links fall back to All rather than implying supported transition playback. The renderer's native component IDs and the saved review IDs remain unchanged.
+
+**Classification maintenance:** First decide whether the identity is a structural triangle frame, a standalone non-line composition, or a standalone line/relationship. Then assign semantic roles separately. Do not categorise an entire PAD model as a line merely because it contains axes, and do not categorise all terminal concepts as endpoints. When adding actual transition identities, verify transport and renderer support before adding a dedicated filter.
+
 ## Gallery Order Contract
 
-The Gallery Interface owns presentation order in `recs`: foundational shapes, PAD dimensions, terminal concepts, then relationship artwork. Terminal concepts follow a depth-first traversal of canonical `data[space].nodes` from `root`; unknown identities remain visible at the end, alphabetically. Relationship artwork follows its parent graph space, then label. The graph owns conceptual hierarchy, terminal-objects.js owns artwork, and the Gallery owns display order. Cards, category filters and previous/next inspector navigation all consume the same ordered records. Do not duplicate terminal identity definitions or change graph order solely to adjust gallery presentation.
+The Gallery Interface owns presentation order in `recs`: foundational shapes, PAD dimensions, terminal concepts, then relationship artwork. Terminal concepts follow a depth-first traversal of canonical `data[space].nodes` from `root`; unknown identities remain visible at the end, alphabetically. Relationship artwork follows its parent graph space, then label. The graph owns conceptual hierarchy, terminal-objects.js owns artwork, and the Gallery owns display order. Cards, geometric form filters, conceptual role filters and previous/next inspector navigation all consume the same ordered records. Do not duplicate terminal identity definitions or change graph order solely to adjust gallery presentation.
 
 ## Operating Instructions
 
@@ -48,4 +63,4 @@ The Gallery Interface owns presentation order in `recs`: foundational shapes, PA
 
 ## Native object identity and failure handling
 
-The Gallery Interface owns record ordering and filters, not geometry. The gallery adapter maps each record to a native component ID; the native bridge validates its identity before initializing the isolated view. The isolated view dispatches to the canonical native painter. Unknown stages, malformed identities and unsupported component kinds fail explicitly rather than rendering a substitute triangle. A successful GitHub Pages deployment verifies publication, not the visual correctness of every Shapes & Layers card. Review the card and inspector for each native identity before declaring visual qualification.
+The Gallery Interface owns record ordering and filters, not geometry. The gallery adapter maps each record to a native component ID; the native bridge validates its identity before initializing the isolated view. The isolated view dispatches to the canonical native painter. Unknown stages, malformed identities and unsupported component kinds fail explicitly rather than rendering a substitute triangle. A successful GitHub Pages deployment verifies publication, not the visual correctness of every geometric category card. Review the card and inspector for each native identity before declaring visual qualification.
