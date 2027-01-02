@@ -50,6 +50,7 @@ const SEMANTIC_3D_OBJECT_CONTRACTS=Object.freeze({
  Feelings:Object.freeze({intent:'affective dimensional space',geometry:'valence, arousal and dominance axes and lenses',invariant:'axis direction retains meaning under camera motion'}),
  Thoughts:Object.freeze({intent:'thought-related semantic product space',geometry:'authored spatial tiles and relationships',invariant:'thought categories remain distinguishable'}),
  Intentional:Object.freeze({intent:'intentional action relationships',geometry:'Choice, Planning and Execution positions and edges',invariant:'each action identity remains distinct'}),
+ root:Object.freeze({intent:'top-level psychology perspectives',geometry:'native triangle scene geometry',invariant:'Thoughts, Feelings and Behaviours remain distinct'}),
  Reactive:Object.freeze({intent:'reactive response relationships',geometry:'orienting and response spatial relationships',invariant:'reactive concepts retain their identity'}),
  Want:Object.freeze({intent:'desire and goal-related relationships',geometry:'semantic point-and-edge layout from graph topology',invariant:'graph-authored children remain distinguishable'}),
  Behaviours:Object.freeze({intent:'behavioural modes',geometry:'semantic point-and-edge layout from graph topology',invariant:'intentional, habitual and reactive remain distinct'}),
@@ -68,7 +69,7 @@ function object3DInventory(){
  const identities=new Set(Object.keys(OBJECT_3D_DEFINITIONS));
  if(typeof data==='object'&&data){
   for(const [space,record] of Object.entries(data)){
-   if(space!=='root')identities.add(space);
+   identities.add(space);
    for(const child of record?.nodes||[])identities.add(child);
   }
  }
@@ -85,6 +86,6 @@ function object3DRecord(identity){
   family:REVIEWED_TERMINAL_IDENTITIES.includes(identity)?'terminal':'semantic',
   reviewed:Boolean(contract),
   contract,
-  renderOwner:REVIEWED_TERMINAL_IDENTITIES.includes(identity)?'terminal-objects.js':'semantic-geometry.js'
+  renderOwner:REVIEWED_TERMINAL_IDENTITIES.includes(identity)?'terminal-objects.js':identity==='root'?'geometry.js':'semantic-geometry.js'
  });
 }
