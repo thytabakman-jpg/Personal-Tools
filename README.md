@@ -117,3 +117,10 @@ For standalone [Tzvi's Triangles](https://thytabakman-jpg.github.io/Personal-Too
 ### Operations reference
 
 For execution, tool selection, collaboration, release and verification, use the [canonical Personal Tools operations guide](Reasoning/Documentation/Operations.md). It owns the detailed procedures; this README is the repository entry point.
+
+
+## Local documentation entry points
+
+- [Applications index](Applications/README.md): choose the editable product owner before changing user-facing applications.
+- [Native tool implementations](Reasoning/Tools/README.md): locate and run the actual reasoning tool, with [agent execution boundaries](Reasoning/Tools/AGENTS.md).
+- [Reasoning core](Reasoning/Core/README.md): shared tool services, separate from individual tool specifications.
