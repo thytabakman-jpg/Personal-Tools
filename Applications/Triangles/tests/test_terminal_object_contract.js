@@ -5,9 +5,9 @@ const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
 const source=fs.readFileSync(path.resolve(__dirname,'../src/components/runtime/terminal-objects.js'),'utf8');
-const sandbox={Math};
+const sandbox={Math,motionUnit:u=>Math.max(0,Math.min(1,u)),motionSmooth:u=>{const x=Math.max(0,Math.min(1,u));return x*x*(3-2*x);}};
 vm.createContext(sandbox);
-vm.runInContext(source+\`
+vm.runInContext(source+`
  globalThis.__terminalTest={
   names:REVIEWED_TERMINAL_IDENTITIES,
   scale:TERMINAL_MOTION_SCALE,
@@ -18,7 +18,7 @@ vm.runInContext(source+\`
   necessity:necessityContextsModel,
   defence:DEFENCE_RESPONSES,
   frame:defenceMotionFrame
- };\`,sandbox);
+ };`,sandbox);
 const t=sandbox.__terminalTest;
 const identities=Array.from(t.names);
 assert.equal(identities.length,27);
