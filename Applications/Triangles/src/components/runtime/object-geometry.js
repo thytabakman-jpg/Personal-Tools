@@ -4,6 +4,10 @@
  * Route sampling and shared semantic models use world-space coordinates;
  * no individual object artwork is defined here.
  */
+// Navigation: route sampling -> objectSpatialPainter -> motion parameters ->
+// pure semantic models. Named artwork is dispatched by object-definitions.js;
+// object-rendering.js passes these helpers and a shared clock to the painter.
+// === Shared dimensions and route sampling ===
 const TERMINAL_GEOMETRY=Object.freeze({loopSegments:24,strokeScale:.027,arrowMaxLength:.16,faceMaxOpacity:.12});
 function spatialMix(a,b,u){
  return a.map((value,axis)=>value+(b[axis]-value)*u);
@@ -44,6 +48,7 @@ function actionSpatialPoint(points,distances,u){
 
 
 // Shared world-space XYZ painter. Camera projection remains in geometry.js.
+// === Camera-aware shared 3D painter ===
 function objectSpatialPainter(at,r,hostCamera,paint,c){
  const pi=Math.PI,coordinates=terminalCoordinateContract(hostCamera,at,r);
  const spatial=coordinates.project;
@@ -165,6 +170,7 @@ function objectSpatialPainter(at,r,hostCamera,paint,c){
 }
 
 // Shared object models and motion parameters.
+// === Per-identity pacing and defence response ===
 const TERMINAL_MOTION_SCALE=Object.freeze({
  Be:1.9,Do:1.35,Reason:1.4,Actuality:2,Possibility:2,Necessity:1.9,
  Desire:1.2,Goal:1.15,Value:1.7,

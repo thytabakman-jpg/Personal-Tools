@@ -1,5 +1,9 @@
 /* Authored is artwork and its rendering helpers. */
 // === Is gyroscope geometry and rendering ===
+// Motion route: animation.js advances isGyroPhase and isGyroPrecession in
+// state.js; these functions turn those phases into the Is orbit and disc.
+// semantic-geometry.js selects the scene; the isolated view supplies seek time.
+// === Orbital pose and projection ===
 function isGyroRings(radius){
  const s=isGyroPhase,p=isGyroPrecession;
  // Possibility is the single outer orbit. Actuality is a filled inner disc
@@ -31,6 +35,7 @@ function isGyroAnchor(name,frame){
  const ring=isGyroRings(radius).find(r=>r.n===name);
  return ring?{...isGyroProject({...ring,radius:ring.radius+13},ring.labelU,centre),n:name,color:ring.color}:null;
 }
+// === Orbit and disc painting ===
 function drawIsArcLabel(label,ring,centre){
  const fs=W<500?10.5:12,chars=[...label];
  ctx.save();ctx.font=`600 ${fs}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';
@@ -120,6 +125,7 @@ function drawIsActualityDisc(disc,centre,detail){
  }
  // No second bead is used on Actuality; the rotating meridian curves carry the disc motion.
 }
+// === Focus geometry, hit regions and scene entry ===
 function isGyroFocusPath(ring,centre,samples){
  return {color:ring.color,points:Array.from({length:samples},(_,i)=>isGyroProject(ring,i*Math.PI*2/samples,centre))};
 }

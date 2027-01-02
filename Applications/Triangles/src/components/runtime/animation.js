@@ -150,6 +150,7 @@ function relationMotion(label,seconds){
 
 // Portal interpolation is pure; drawZoom and draw retain renderer side effects.
 // Blend matching portal vertices in destination coordinates without changing their identities.
+// === Portal interpolation and zoom transition ===
 function interpolatePortalVertices(target, portalPoints, anchor, destination, at, scale, ratio, morph) {
     const portalByName = new Map(portalPoints.map(point => [point.n, point]));
     return target.map(point => {
@@ -235,6 +236,7 @@ function drawZoom(a, t) {
 
 // Continuous phase, with smooth deceleration through the camera move and recovery at both ends.
 // Keep the affect demonstration clock independent of spatial rotation.
+// === Frame timing and shared motion phases ===
 function travelRotationFactor(t) {
     const motion = transition || leafTransition || oughtNativeMotion;
     if (!motion || reduced) return 1;
@@ -273,6 +275,7 @@ const triangleAnimationStage = $('stage');
 // No sampling, timers, logging or storage writes on the normal production path.
 const triangleFrameProfiling = new URLSearchParams(location.search).get('triangleProfile') === '1';
 const triangleFrameSamples = triangleFrameProfiling ? {count:0,phase:0,paint:0,total:0,max:0,last:0,mode:''} : null;
+// === Frame loop and optional profiling ===
 function draw(t) {
     requestAnimationFrame(draw);
     // Preserve real-time cadence down to about 15 FPS, but cap long stalls/tab resumes.

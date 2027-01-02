@@ -3,6 +3,10 @@
 /* ===== runtime/pad.js ===== */
 // Centred affect-dimensional renderer with attached labels and independent phase.
 // Retain the established PAD call surface; the common rigid rotation owns the maths.
+// Motion route: animation.js advances the Feelings angles and padPhase;
+// state.js owns their values and rotation maths. padFrame applies the pose;
+// drawPAD paints the scene. Gallery seek uses component-isolated-view.js.
+// === Frame rotation and projection ===
 function rotatePadVector(v,axis,angle){return motionRotateVector(v,axis,angle);}
 // Reserve settled label clearance without changing miniature portal sizes.
 function padReferenceRadius() {
@@ -35,6 +39,7 @@ function padFrame(camera,at=origin(),scale=1){
  };
 }
 // The native PAD and dimensional views share the same axis-value and pulse maps.
+// === Axis values and demonstration phases ===
 const affectAxisPhases={Valence:[2.5,.6],Arousal:[2.9,2.6],Dominance:[2.1,4.8]};
 // Map rating 0..100 to axis coordinate -1..1; the pulse below is independent of the rating.
 function affectAxisValue(name){return (axisValues[name]-50)/50;}
@@ -115,6 +120,7 @@ function affectModelBState(k,phase){
 // Independent Feelings Compass v8 artwork contract. Do not add scene controls,
 // clocks or a second camera here. The host supplies the current axis frame.
 // Source: 3d_feelings_compass_v8.html, SHA-256 6042fc6bf7d20af349d08ceee5197050bb830be0f4d51e019496a798c1578e6d.
+// === Axis artwork coordinates and drawing inputs ===
 const affectDesignColours=Object.freeze({
  Valence:['#71C2D6','#60B1A1'],Arousal:['#377C74','#55C7BA','#99EEE2'],
  Dominance:['#4B7B5D','#78C594','#AFECC3']
@@ -608,6 +614,7 @@ function evalArousal(y, t) {
  return drawList;
 }
 // END REPLACEABLE COMPASS ARTWORK
+// === Paint queue and scene composition ===
 function affectPaintList(list,paint=ctx){
  // Painting order is local: callers may retain the original queue for other surfaces.
  for(const item of [...list].sort((a,b)=>b.depth-a.depth)){

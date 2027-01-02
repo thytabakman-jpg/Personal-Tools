@@ -43,6 +43,9 @@ const defaultCamera = () => ({ yaw: 0, pitch: .91, zoom: 1, xray: true, panX:0,p
 let hit = [], edgeHit = [], hover = null, hoverRelation = null;
 let drag = null, prev = 0, W = 0, H = 0;
 
+// Motion route: input.js changes controls; animation.js advances phases;
+// geometry.js, pad.js and is-object.js consume them. The isolated Gallery
+// timeline maps its own playback time in ../../component-isolated-view.js.
 // === Affect and semantic motion state ===
 // The shared frame loop advances these phases; no independent timers live here.
 let feelingsMode="pad", padPhase=0, affectDemoPaused=false, feelingsGyroSpinAngle=0, feelingsGyroPrecessionAngle=0;

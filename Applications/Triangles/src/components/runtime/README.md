@@ -62,6 +62,7 @@ When grouping artwork or rendering files, preserve the order of the correspondin
 - **Incorrect camera, depth, occlusion or zoom:** begin at `geometry.js`. Its camera/projection is canonical for native terminals.
 - **Wrong selection, arrow navigation or Back:** inspect `navigation.js`, then `state.js`, `input.js` and `pad.js`.
 - **Incorrect motion:** inspect `animation.js` and the specific terminal motion model; preserve reduced-motion semantics.
+- **Rotation or object animation:** [state.js](state.js) holds phases and motion maths; [animation.js](animation.js) advances the native frame; [geometry.js](geometry.js) applies the parent rotation. For Is use [is-object.js](is-object.js), for Feelings use [pad.js](pad.js), and for terminal artwork follow [object-rendering.js](object-rendering.js) to its named painter. For Gallery playback and seeking, also trace [component-isolated-view.js](../../component-isolated-view.js) and the [Gallery interface](../../../../Triangle%20Gallery/Triangle%20Gallery%20Interface.js). These routes share phases but have distinct playback contexts.
 - **OBS differs from the site:** inspect `presentation-display.js` and the existing presentation consumer. Do not duplicate the scene renderer.
 
 ## Boundaries and verification

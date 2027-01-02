@@ -3,6 +3,9 @@
  * painter, terminal dispatcher or semantic graph. Keep the same draw order.
  * Review contract: anatomy -> connected paths -> arc-length pulse -> labels.
  */
+// Motion route: terminalMotionContext in object-rendering.js supplies t and
+// cyc; this painter uses them for the axon pulse. The host camera supplies
+// whole-object rotation independently of that pulse.
 function paintNeuralObject(state){
  const {art,c,t,cyc,unit,spatialLine,spatialNode,spatialPath,lab}=state;
 

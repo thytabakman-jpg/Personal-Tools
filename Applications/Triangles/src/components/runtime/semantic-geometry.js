@@ -5,6 +5,9 @@
  * all of these with the same camera, scene state and hit registration.
  * Preserve concept identity, axis direction and hit-test alignment.
  */
+// Movement route: oughtRootLayout uses parentSpinAngle from the shared frame
+// loop; syncOughtNativeMotion and drawOughtNativeStage handle Ought transitions.
+// The named artwork files paint objects; this file arranges and selects them.
 // === Semantic space classification ===
 const semanticSpace = key => key === 'Feelings' || key === 'Ought' || panelSpaces.has(key);
 const semanticNames = ['Valence', 'Arousal', 'Dominance'];
@@ -318,6 +321,7 @@ function drawOughtNativeStage(interactive=true){
  else oughtTerminalModel(inner,at,at.r,cam);
  return true;
 }
+// === Semantic axes, points and labels ===
 function paintSemanticAxes(k,spec,frame,centre,pts,labels,localEdgeHits,{detail,interactive,exclude,axisProjection,drawAxisLines,zoomFactor,focusGeometry,axisCaptionAlpha,axisSourceLabelAlpha,excludeAxes}){
   const queue=k==='Feelings'?[]:null;
   for(const {n,v} of spec.axes){
