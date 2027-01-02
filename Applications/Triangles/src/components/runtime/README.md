@@ -26,6 +26,12 @@ The editable runtime is assembled in the exact order specified by [../../manifes
 
 This table highlights runtime responsibilities; the manifest lists every assembled input.
 
+## Artwork and file moves
+
+The named `*-object.js` files and `ought-*-detail.js` files currently live directly in this folder. They are assembled into the same shared runtime as the renderers; the [manifest](../../manifest.json) is the load-order authority. [object-definitions.js](object-definitions.js) routes identities to artwork; [object-geometry.js](object-geometry.js) and [object-rendering.js](object-rendering.js) provide shared geometry and composition. Not every inventory entry is an individually authored artwork file.
+
+When grouping artwork or rendering files, preserve the order of the corresponding manifest entries and update actual consumers in the same change. In particular, [the terminal contract test](../../../tests/test_terminal_object_contract.js) discovers `*-object.js` files directly in this folder; [the object ownership tests](../../../tests/test_object_definition_ownership.py) and [neural ownership tests](../../../tests/test_neural_object_ownership.py) use explicit paths. [The contextual navigation check](../../../tools/check_contextual_navigation.py) also names rendering paths and manifest entries. Search for other path consumers, including documentation and Gallery references, before each move; this list is a starting point, not a complete inventory.
+
 ## Change routing
 
 - **Wrong 3D terminal image:** inspect `object-definitions.js` identity dispatch, then `geometry.js` projection and `semantic-geometry.js`. Check [the terminal audit](../../../Documentation/Terminal%20Object%20Audit.md) before changing meaning.
