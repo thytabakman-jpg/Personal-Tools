@@ -20,13 +20,12 @@ vm.runInContext(source+`
   frame:defenceMotionFrame
  };`,sandbox);
 const t=sandbox.__terminalTest;
-// Regression: a shared state extractor must not recursively call itself.
-// This failed browser qualification with Maximum call stack size exceeded.
-const stateKeys=['k','art','c','r','detail','t','pi','cyc','osc','unit','gate','smooth','fadeCycle','f','v','spatialLine','spatialNode','spatialLoop','spatialFace','spatial','spatialFarToNear','beamPath','shell','arrow','box','spatialPath','lab','seek','agent','actionSpatialRoutePaint','drawModalAlternatives'];
-const sample=Object.fromEntries(stateKeys.map((key,index)=>[key,index]));
-vm.runInContext('globalThis.__terminalSceneState=terminalSceneState',sandbox);
-const unpacked=sandbox.__terminalSceneState(sample);
-for(const key of stateKeys)assert.equal(unpacked[key],sample[key]);
+// One dispatcher owns the scene state. Each artwork family reads the exact
+// same object; a redundant state adapter previously risked recursive calls.
+assert.doesNotMatch(source,/function terminalSceneState\\s*\\(/);
+for(const family of ['paintTerminalConcepts','paintTerminalExperience','paintTerminalActions']){
+ assert.match(source,new RegExp('function '+family+'\\\\(state\\\\)\\\\{[\\\\s\\\\S]*?\\\\}=state;'));
+}
 const identities=Array.from(t.names);
 assert.equal(identities.length,27);
 assert.equal(new Set(identities).size,27);
