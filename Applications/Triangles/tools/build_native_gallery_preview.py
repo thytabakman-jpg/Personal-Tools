@@ -59,8 +59,8 @@ def build(template):
     template = replace_once(template, "inspectCtx=inspectCanvas.getContext('2d');", "inspectCtx=null;")
     template = replace_once(template, "else visible.delete(r)", "else{visible.delete(r);NativeTriangleGallery.dispose(r.canvas)}")
     template = replace_once(template, "if(!show)visible.delete(r);", "if(!show){visible.delete(r);NativeTriangleGallery.dispose(r.canvas);}")
-    template = replace_once(template, "dialog.addEventListener('close',()=>{selected=null});",
-                           "dialog.addEventListener('close',()=>{NativeTriangleGallery.dispose(inspectCanvas);selected=null});")
+    template = replace_once(template, "dialog.addEventListener('close',()=>{selected=null;if(inspectorOpener?.isConnected)inspectorOpener.focus();inspectorOpener=null});",
+                           "dialog.addEventListener('close',()=>{NativeTriangleGallery.dispose(inspectCanvas);selected=null;if(inspectorOpener?.isConnected)inspectorOpener.focus();inspectorOpener=null});")
     template = replace_once(template, "</style>", ".viewport,.inspector-view{position:relative;aspect-ratio:4/3;overflow:hidden}.inspector-view{height:min(46vh,540px)}\n</style>")
     start = template.index("function draw(r,t){")
     end = template.index("\nfunction drawCard(r)", start)
