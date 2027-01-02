@@ -13,6 +13,9 @@
 function installTriangleIsolatedView(spec) {
   // === Inputs and instance state ===
   const {kind,space,name,record}=spec;
+  const supportedKinds = new Set(['space','node','glyph','edge','axis','detail','group']);
+  if (!supportedKinds.has(kind)) throw Error('Unsupported isolated component kind: '+kind);
+  if (kind === 'edge' && (!record || !record.a || !record.b)) throw Error('Missing native relationship record');
   // Only relationship artwork is authored on a plane. Terminal node glyphs
   // contain native XYZ geometry and must retain their 3D camera projection.
   const planar=kind==='edge';
@@ -56,6 +59,7 @@ function installTriangleIsolatedView(spec) {
   }
   function paintStage(centre,r,camera){
     const key=kind==='node'?name:space;
+    if (!data[key]) throw Error('Unknown native stage: '+key);
     if(key==='Is')drawIsGyroscope(v=>({x:centre.x+v[0]*r,y:centre.y+v[1]*r,z:v[2]}));
     else if(key==='Feelings'&&feelingsMode==='pad')drawPAD({yaw,pitch:orbitPitch,zoom:1.3,panX:0,panY:0},false,1,centre);
     else drawAny(key,camera,{interactive:false,at:centre});
@@ -73,8 +77,10 @@ function installTriangleIsolatedView(spec) {
       oughtTerminalModel(name,centre,r,camera);
     }else if(kind==='group'||(kind==='node'&&space==='Ought'&&isNativeOughtGroup(name))){
       oughtExpandedGroup(name,{...centre,r:r*.9},camera,1,false);
-    }else{
+    }else if(kind==='space'||kind==='node'){
       paintStage(centre,r,camera);
+    }else{
+      throw Error('No isolated painter for component kind: '+kind);
     }
   }
 
