@@ -27,7 +27,8 @@ from qualify_triangle_public_export import audit_html
 ROOT = Path(__file__).resolve().parents[3]
 APP = Path(__file__).resolve().parents[1]
 
-def main():
+def candidate_output():
+    """Parse and validate the isolated output destination."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
@@ -36,6 +37,11 @@ def main():
         raise ValueError("Use a new output directory")
     if out.is_relative_to(ROOT / "docs"):
         raise ValueError("Never stage into published docs")
+    return out
+
+
+def assemble_pages(out):
+    """Validate source inputs, assemble pages and audit public data."""
     template = (ROOT / "Applications/Triangle Gallery/Triangle Gallery.template").read_bytes().replace(b"\r\n", b"\n")
     blob = hashlib.sha1(("blob " + str(len(template)) + "\0").encode() + template).hexdigest()
     if blob != TEMPLATE_BLOB:
@@ -47,9 +53,18 @@ def main():
         raw = page.encode("utf-8")
         (out / name).write_bytes(raw)
         files[name] = audit_html(raw, page, renderer=name != "gallery.html")
+    return files, blob
+
+
+def qualify_browser(out):
+    """Run the existing integration harness against the candidate pages."""
     cat = out / "catalogue.json"
     cat.write_text(json.dumps(catalogue(), ensure_ascii=False), encoding="utf-8")
     subprocess.run(["node", str(APP / "tests/test_triangle_component_browser.mjs"), str(out / "component.html"), source_revision(), str(out / "index.html"), str(cat), str(out / "gallery.html")], check=True)
+    
+
+def capture_rollback(out):
+    """Preserve verified previous release bytes for recovery."""
     rollback = ROOT / "docs/Triangles"
     # Read canonical Git bytes, not Windows checkout-translated HTML.
     rollback_revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
@@ -66,6 +81,13 @@ def main():
         (backup / name).write_bytes(raw)
     (backup / "release.json").write_bytes(old_bytes("release.json"))
     (out / "rollback.json").write_text(json.dumps({"git_revision": rollback_revision, "release": old}, indent=2), encoding="utf-8")
+    
+
+def main():
+    out = candidate_output()
+    files, blob = assemble_pages(out)
+    qualify_browser(out)
+    capture_rollback(out)
     receipt = {"schema": "triangle-native-library-release-v1", "source_revision": source_revision(), "template_git_blob": blob, "public_data_gate": "passed", "files": files}
     (out / "release.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
     print("INDEPENDENT RELEASE QUALIFIED", json.dumps(receipt))

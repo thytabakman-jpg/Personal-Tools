@@ -1,6 +1,9 @@
 name: Publish Drawing Library
 # Builds the complete site. A successful Triangles build triggers deployment
 # after its generated artifacts are committed, including bot commits with skip ci.
+# Source: docs/Build Library Site.py (application builder wrapper).
+# Upstream qualification: build-triangles-on-change.yml.
+# === Triggers ===
 on:
   push:
     branches: [main]
@@ -20,11 +23,13 @@ on:
         type: boolean
         default: false
 # Manual runs validate by default; set publish to deploy their artifact.
+# === Permissions and concurrency ===
 permissions:
   contents: read
 concurrency:
   group: drawing-library-pages
   cancel-in-progress: false
+# === Build and deploy ===
 jobs:
   build:
     runs-on: ubuntu-latest

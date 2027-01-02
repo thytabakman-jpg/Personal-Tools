@@ -108,6 +108,8 @@ The runtime shares bindings and one camera. Preserve [manifest order](src/manife
 
 ### Where to edit
 
+For component interfaces, follow [Gallery adapter](src/component-gallery-adapter.js) (identity, mount, render, disposal) → [transport](src/component-transport.js) (validation, handshake, controller) → [isolated view](src/component-isolated-view.js) (state, timeline, camera, paint). For Gallery assembly, [native preview builder](tools/build_native_gallery_preview.py) embeds the Gallery-owned interface and styles; [release preparation](tools/prepare_release.py) validates inputs, assembles pages, qualifies the browser and captures rollback data.
+
 | Concern | Canonical path |
 | --- | --- |
 | Application shell, resources and manifest | [source directory](src/) |
@@ -125,7 +127,7 @@ The runtime shares bindings and one camera. Preserve [manifest order](src/manife
 
 **Permanent capabilities, not migration tasks:** the native 3D camera ([`cameraVector()` and `project(v,camera)`](src/components/runtime/geometry.js)), Canvas renderer, animation/navigation, OBS presentation, Gallery transport and established Pages release pipeline already exist. A flat terminal glyph is an artwork/renderer-integration defect, not evidence that a new 3D engine, camera or publishing platform is needed. Before adding a helper, demonstrate why the existing API cannot meet the requirement and integrate with its real camera state. The reviewed terminal painter passes the host camera through native `projectCameraVector()`; release and Gallery camera regression evidence remain required. The experimental `terminal-3d-primitives.js` (removed from the current tree) is not production authority.
 
-`REVIEWED_TERMINAL_IDENTITIES` in `terminal-objects.js` is the explicit reviewed-terminal registry; `reviewedTerminalGlyph()` dispatches those identities and `terminalCompositionHelpers()` owns shared scene operations. [object-registry.js](src/components/model/object-registry.js) registers detail objects, not these terminal glyphs. Do not create a second glyph registry or a separate Gallery renderer.
+`REVIEWED_TERMINAL_IDENTITIES` in [terminal-objects.js](src/components/runtime/terminal-objects.js) is the explicit reviewed-terminal registry; the dispatcher follows that same graph-leaf order (also used by the Gallery catalogue), and the shared valence cases remain grouped. Each case keeps its semantic intent, model, motion, projected painting and labels in that sequence as dependencies permit. Shared models remain next to one another above the dispatcher; `reviewedTerminalGlyph()` dispatches those identities and `terminalCompositionHelpers()` owns shared scene operations. [object-registry.js](src/components/model/object-registry.js) registers detail objects, not these terminal glyphs. Do not create a second glyph registry or a separate Gallery renderer.
 
 ## Navigation
 

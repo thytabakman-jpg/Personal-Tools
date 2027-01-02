@@ -17,6 +17,7 @@ import re
 APP = Path(__file__).resolve().parent
 ROOT = APP.parent.parent / "docs"
 
+# === Release inputs and validation ===
 def read_qualified_gallery():
     """Validate the release receipt and return the unchanged Gallery bytes."""
     root = ROOT / "Triangles"
@@ -54,6 +55,7 @@ def read_qualified_gallery():
     return gallery, revision
 
 
+# === Public page assembly ===
 def add_public_presentation(gallery):
     """Decorate a copy for the public site without changing release artifacts."""
     stylesheet = APP / "Triangle Gallery Presentation.css"
@@ -78,6 +80,7 @@ def build():
     gallery, revision = read_qualified_gallery()
     return add_public_presentation(gallery), revision
 
+# === Entry point and output ===
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)

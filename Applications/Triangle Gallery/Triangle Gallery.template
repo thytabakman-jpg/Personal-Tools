@@ -1,19 +1,10 @@
 <!--
-  Triangle Gallery.template
-  -------------------------
-  Template used by Build Triangle Gallery.py to produce the public
-  3D Object Gallery for My Drawing Library.
-
-  Organisation:
-  - Base styles live in Triangle Gallery Base.css; page and inspector markup follow.
-  - The script defines catalogue and state, cards and filters, inspector controls,
-    then the animation loop. Native painting is supplied by the Triangles component.
-  - build_native_gallery_preview.py replaces specific markup and script snippets.
-    Update that builder and its template blob when changing those boundaries.
-
-  Build placeholders (must be preserved exactly):
-  - PUBLIC_TRIANGLE_RENDERER marker  ← injected renderer code
-  - SOURCE_DIGEST marker            ← SHA-256 of the injected renderer
+  Gallery page markup. Triangle Gallery Interface.js owns behaviour;
+  Triangle Gallery Base.css owns shared styles.
+  build_native_gallery_preview.py assembles the qualified page, and
+  Build Triangle Gallery.py attaches public-only presentation.
+  Preserve the style, interface and source identity assembly markers.
+  Page order: header and toolbar, grid, inspector, footer, script.
 -->
 <!doctype html><html lang="en-CA"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Triangle Object Gallery</title><style>
 /*__GALLERY_BASE_STYLES__*/
@@ -65,7 +56,7 @@
 </div>
 <button id="closeInspector">Close</button>
 </div>
-<canvas class="inspector-view" id="inspectCanvas" width="400" height="300" tabindex="0" aria-label="Interactive object viewport"></canvas>
+<div class="inspector-view" id="inspectCanvas" tabindex="0" aria-label="Interactive object viewport"></div>
 <div class="inspector-controls">
 <div class="toolbar wide">
 <button id="prevObject">Previous</button>

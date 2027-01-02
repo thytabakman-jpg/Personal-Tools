@@ -8,6 +8,8 @@
 (function(root){
   'use strict';
   const views=new WeakMap();
+
+  // === Identity mapping ===
   function nativeId(r){
     switch(r.kind){
       case 'triangle':return 'space:'+r.key;
@@ -20,6 +22,7 @@
       default:throw Error('No canonical viewer identity: '+r.kind);
     }
   }
+  // === Mount and state forwarding (component-transport.js) ===
   function mount(host,record,options){
     const id=nativeId(record);
     const controller=root.TriangleComponentTransport.mount({element:host,componentId:id,
@@ -42,6 +45,7 @@
     }
     return {id,sourceUrl:options.sourceUrl,sourceRevision:options.sourceRevision,controller,render,dispose(){controller.dispose();}};
   }
+  // === Render lifecycle and disposal ===
   function render(record,time,options){
     const host=record.canvas,id=nativeId(record);
     let view=views.get(host);

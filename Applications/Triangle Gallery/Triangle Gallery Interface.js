@@ -1,11 +1,8 @@
 // Gallery UI source: catalogue and review controls live here. Rendering is
-// installed by Triangles/tools/build_native_gallery_preview.py; edit native
-// object geometry in Triangles/src/components/runtime, not this template.
+// mounted through component-gallery-adapter.js; build_native_gallery_preview.py
+// embeds the native transport and catalogue metadata. Geometry lives in Triangles/src/components/runtime.
 'use strict';
 // === Constants & Initial State ===
-let previewGyroYaw=0,previewGyroPitch=0;
-let ctx,W=400,H=300,isGyroPhase=0,isGyroPrecession=0,parentSpinAngle=0,parentTumbleAngle=0,parentRockPhase=0,padPhase=0,feelingsGyroSpinAngle=0,feelingsGyroPrecessionAngle=0,tumbleSpeed=3;
-const reduced=false,spin=true,affectDemoPaused=false,links=true,axisValues={Valence:50,Arousal:50,Dominance:50};
 /*__PUBLIC_TRIANGLE_RENDERER__*/
 // === Category & Record Definitions ===
 const categories = [
@@ -19,8 +16,8 @@ const recs=[
  {name:'The Four',kind:'tetra',cats:['Shapes & Layers','Terminal Objects']},
  {name:'Feelings · PAD',kind:'pad',cats:['Shapes & Layers','Lines & Artwork']},
  ...['Valence','Arousal','Dominance'].map(name=>({name,kind:'axis',key:name,cats:['Lines & Artwork','Ends','Terminal Objects']})),
- ...Object.keys(TERMINAL_MOTION_SCALE).map(name=>({name,kind:'glyph',key:name,cats:['Terminal Objects','Ends']})),
- ...Object.entries(data).flatMap(([space,d])=>d.relationships.filter(e=>RELATION_GLYPH_PATHS[e.label]&&space!=='root').map(edge=>({name:thoughtsVisual.relationLabels[edge.label]||edge.label,kind:'relation',edge,space,cats:['Lines & Artwork','Labels & Colours']})))
+ ...terminalIdentities.map(name=>({name,kind:'glyph',key:name,cats:['Terminal Objects','Ends']})),
+ ...Object.entries(data).flatMap(([space,d])=>d.relationships.filter(e=>galleryRelationshipLabels[e.label]&&space!=='root').map(edge=>({name:thoughtsVisual.relationLabels[edge.label]||edge.label,kind:'relation',edge,space,cats:['Lines & Artwork','Labels & Colours']})))
 ];
 const visible=new Set(),cards=[],grid=document.querySelector('#grid'),nav=document.querySelector('#filters'),query=document.querySelector('#query');
 const $=id=>document.getElementById(id);
@@ -44,7 +41,7 @@ function rotateKey(r,key){
  else return false;
  return true;
 }
-const sourceName=r=>r.kind==='gyro'||r.kind==='tetra'?'semantic-geometry.js':r.kind==='pad'||r.kind==='axis'?'pad.js':'geometry.js';
+const sourceName=r=>r.kind==='glyph'?'terminal-objects.js':r.kind==='gyro'||r.kind==='tetra'?'semantic-geometry.js':r.kind==='pad'||r.kind==='axis'?'pad.js':'geometry.js';
 const defaults = () => ({
   yaw: 0, pitch: 0, roll: 0, zoom: 1, panX: 0, panY: 0,
   speed: 1, time: 0, paused: false
@@ -53,7 +50,7 @@ let reviewMode=new URLSearchParams(location.search).get('review')==='1';document
 let filter=new URLSearchParams(location.search).get('category')||'All';if(!categories.includes(filter))filter='All';let playing=true,globalRate=1,selected=null,review={};
 try{review=JSON.parse(localStorage.getItem('triangle-object-gallery-review-v2')||'{}')||{}}catch(e){}
 function persist(){try{localStorage.setItem('triangle-object-gallery-review-v2',JSON.stringify(review))}catch(e){$('sourceInfo').textContent='Browser storage unavailable; export your review to preserve it.'}}
-const observer=new IntersectionObserver(es=>{for(const e of es){const r=e.target.record;if(e.isIntersecting&&!e.target.hidden)visible.add(r);else visible.delete(r)}},{threshold:0});
+const observer=new IntersectionObserver(es=>{for(const e of es){const r=e.target.record;if(e.isIntersecting&&!e.target.hidden)visible.add(r);else{visible.delete(r);NativeTriangleGallery.dispose(r.canvas)}}},{threshold:0});
 const makeButton=(name,fn)=>{const b=document.createElement('button');b.textContent=name;b.type='button';b.onclick=fn;return b};
 function statusSelect(value,fn){const el=document.createElement('select');for(const [v,name] of statusOptions){const option=document.createElement('option');option.value=v;option.textContent=name;el.append(option)}el.value=value;el.setAttribute('aria-label','Object review status');el.onchange=()=>fn(el.value);return el}
 function reviewStatus(r,value){r.status=value;review[r.id]={status:value,notes:r.notes};r.card.dataset.status=value;r.statusSelect.value=value;if(selected===r)$('inspectStatus').value=value;persist();update()}
@@ -66,7 +63,7 @@ for(const r of recs){
  const card=document.createElement('article');card.className='card';card.record=r;r.card=card;
  const heading=document.createElement('h2');heading.textContent=r.name;
  const caption=document.createElement('p');caption.textContent=kindNames[r.kind];
- const canvas=document.createElement('canvas');canvas.width=400;canvas.height=300;canvas.className='viewport';canvas.tabIndex=0;canvas.setAttribute('aria-label',r.name+' animated preview. Drag or use arrow keys to rotate; Enter to inspect.');r.canvas=canvas;r.ctx=canvas.getContext('2d');
+ const canvas=document.createElement('div');canvas.className='viewport';canvas.tabIndex=0;canvas.setAttribute('aria-label',r.name+' animated preview. Drag or use arrow keys to rotate; Enter to inspect.');r.canvas=canvas;
  let cardDrag=null,dragged=false;
  canvas.addEventListener('pointerdown',e=>{dragged=false;if(e.button!==0)return;cardDrag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});
  canvas.addEventListener('pointermove',e=>{if(!cardDrag)return;const dx=e.clientX-cardDrag.x,dy=e.clientY-cardDrag.y;if(!dragged&&Math.hypot(dx,dy)<3)return;dragged=true;orbit(r,dx*.012,dy*.008);cardDrag={x:e.clientX,y:e.clientY};drawCard(r)});
@@ -84,7 +81,7 @@ function syncUrl(){const url=new URL(location.href);if(filter==='All')url.search
 $('reviewMode').onclick=()=>{reviewMode=!reviewMode;document.body.classList.toggle('review-mode',reviewMode);$('reviewMode').setAttribute('aria-pressed',String(reviewMode));$('reviewMode').textContent=reviewMode?'Exit review':'Review tools';$('statusFilter').value='';update();const url=new URL(location.href);if(reviewMode)url.searchParams.set('review','1');else url.searchParams.delete('review');history.replaceState(null,'',url)};
 function update(){
  let n=0;const q=query.value.trim().toLowerCase(),st=$('statusFilter').value;
- for(const r of cards){const show=(filter==='All'||r.cats.includes(filter))&&(r.name+' '+r.id).toLowerCase().includes(q)&&(!st?r.status!=='hide':r.status===st);r.card.hidden=!show;if(!show)visible.delete(r);if(show)n++}
+ for(const r of cards){const show=(filter==='All'||r.cats.includes(filter))&&(r.name+' '+r.id).toLowerCase().includes(q)&&(!st?r.status!=='hide':r.status===st);r.card.hidden=!show;if(!show){visible.delete(r);NativeTriangleGallery.dispose(r.canvas);}if(show)n++}
  for(const b of nav.children)b.setAttribute('aria-pressed',String(b.textContent===filter));
  $('count').textContent=n?n+' objects · '+(playing?'continuous motion':'motion paused'):filter==='Transitions'?'Native transition playback is not yet available.':'No matching objects.';
 }
@@ -95,7 +92,7 @@ $('globalSpeed').onchange=()=>globalRate=Number($('globalSpeed').value);
 $('exportReview').onclick=()=>{const payload={version:2,records:cards.filter(r=>r.status!=='none'||r.notes).map(r=>({id:r.id,name:r.name,status:r.status,notes:r.notes,source:sourceName(r)}))};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='triangle-object-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 query.value=new URLSearchParams(location.search).get('q')||'';
 window.gallerySetFilter=(category,search,status)=>{if(categories.includes(category))filter=category;query.value=search||'';$('statusFilter').value=({ok:'good',del:'hide',fix:'fix',none:'none'})[status]||'';update();syncUrl()};update();
-const dialog=$('inspector'),inspectCanvas=$('inspectCanvas'),inspectCtx=inspectCanvas.getContext('2d');let inspectorOpener=null;
+const dialog=$('inspector'),inspectCanvas=$('inspectCanvas');let inspectorOpener=null;
 // === Inspector: selection, timeline, camera, and review controls ===
 function syncInspector(){
  if(!selected)return;const r=selected;
@@ -108,7 +105,7 @@ function syncInspector(){
 }
 function refreshTime(){if(!selected)return;const t=selected.time;const range=$('timeControl');range.max=String(Math.max(30,Math.ceil(t/30)*30));range.value=String(t);$('timeReadout').textContent=t.toFixed(2)+' s'}
 function openInspector(r){if(!dialog.open)inspectorOpener=document.activeElement;selected=r;syncInspector();if(!dialog.open)dialog.showModal();drawInspector();inspectCanvas.focus()}
-$('closeInspector').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{selected=null;if(inspectorOpener?.isConnected)inspectorOpener.focus();inspectorOpener=null});
+$('closeInspector').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{NativeTriangleGallery.dispose(inspectCanvas);selected=null;if(inspectorOpener?.isConnected)inspectorOpener.focus();inspectorOpener=null});
 function stepObject(direction){const list=cards.filter(r=>!r.card.hidden);if(!list.length)return;let i=list.indexOf(selected);if(i<0)i=direction>0?-1:0;openInspector(list[(i+direction+list.length)%list.length])}
 $('prevObject').onclick=()=>stepObject(-1);$('nextObject').onclick=()=>stepObject(1);
 function pauseSelected(){if(!selected)return;selected.paused=!selected.paused;syncCard(selected);syncInspector()}
@@ -129,14 +126,14 @@ inspectCanvas.addEventListener('pointerup',()=>drag=null);inspectCanvas.addEvent
 inspectCanvas.addEventListener('wheel',e=>{if(!selected)return;e.preventDefault();selected.zoom=clamp(selected.zoom*Math.exp(-e.deltaY*.001),.5,2.5);syncInspector();drawInspector()},{passive:false});
 inspectCanvas.addEventListener('keydown',e=>{if(!selected)return;const r=selected;if(e.key===' '){pauseSelected()}else if(e.key==='+'||e.key==='='){r.zoom=clamp(r.zoom+.1,.5,2.5)}else if(e.key==='-'){r.zoom=clamp(r.zoom-.1,.5,2.5)}else if(!rotateKey(r,e.key))return;e.preventDefault();syncInspector();drawInspector()});
 // === Renderer navigation map ===
-// draw(r, t): shared canvas entry point for gallery cards and inspector.
+// draw(r, t): shared native component entry point for cards and inspector.
 // drawCard(r): renders an individual gallery preview.
 // drawInspector(): renders the selected object in the enlarged inspector.
 // tick(now): advances animation and refreshes visible previews.
 // The canonical renderer is injected by build_native_gallery_preview.py.
-function draw(r,t){throw new Error('Native Triangle adapter is not installed');}
+function draw(r,t){NativeTriangleGallery.render(r,t,nativeOptions);}
 function drawCard(r){draw(r,r.time)}
-function drawInspector(){if(!selected||!dialog.open)return;draw({...selected,canvas:inspectCanvas,ctx:inspectCtx},selected.time)}
+function drawInspector(){if(!selected||!dialog.open)return;draw({...selected,canvas:inspectCanvas},selected.time)}
 let last=0,previous=null;window.galleryStats={frames:0,errors:[]};
 function tick(now){
  if(now-last>=32){

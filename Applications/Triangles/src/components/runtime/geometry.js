@@ -72,9 +72,7 @@
  * - Publication uses the documented qualified release, not manual edits to
  *   generated docs/Triangles assets.
  */
-/* === Production Canvas geometry and scene renderer === */
-/* AI navigation: section headings delimit projection, raster occupancy, drawing primitives, portal geometry, and later scene rendering. Preserve the coordinate-space assumptions at each call site; screen coordinates, world vectors, and camera transforms are not interchangeable. */
-/* ===== runtime/geometry.js ===== */
+// === Native camera and scene renderer ===
 // === Canvas sizing and camera projection ===
 let visualReady=false;
 // Resize is a display operation, not a transition: redraw only when settled.
@@ -464,42 +462,6 @@ function drawFeelingsModeMorph(camera,p){
  semanticDraw('Feelings',frame,{alpha:p,detail:1,interactive:false,axisProjection:path,drawAxisLines:true,zoomFactor:camera.zoom});
  ctx.save();ctx.globalAlpha*=p*p;affectCentre(centre,Math.max(...rows.map(r=>Math.hypot(r.hi.x-centre.x,r.hi.y-centre.y))),padPhase,camera.zoom);ctx.restore();
 }
-// === Scene rendering dispatch ===
-function drawCurrent(interactive=true){
- if(interactive)clearDetailVertices();
- if(viewModeMotion){
-  const m=viewModeMotion,raw=motionTransitionProgress(m);
-  if(raw>=1)viewModeMotion=null;
-  else if(m.kind==='feelings'&&current()==='Feelings'){
-   const camera=view(),u=ease(raw),pad=m.to==='pad'?u:1-u;
-   drawFeelingsModeMorph(camera,pad);
-   hit=[];edgeHit=[];return;
-  }
- }
- if(drawOughtNativeStage(interactive)){if(interactive&&!oughtNativeMotion)drawReturnContext();return;}
- if(activeDetail()){if(interactive){hit=[];edgeHit=[];}return;}
- if(current()==='Thoughts'&&(selectedRelation==='Discrepancy'||leafTransition?.key==='Discrepancy')){
-  const camera=view(),o=origin(camera),a=leafTransition;
-  const {raw,p:progress}=motionContainmentProgress(a);
-  if(a?.direction==='out'&&raw>=1){leafTransition=null;drawAny(current(),camera,{interactive});return;}
-  if(progress<1){
-   drawAny(current(),camera,{alpha:1-progress});
-   const points=coords('Thoughts',camera),v=points.find(q=>q.n==='Ought'),w=points.find(q=>q.n==='Is');
-   const at=v&&w?{x:(v.x+w.x)/2,y:(v.y+w.y)/2}:a.at;
-   const length=v&&w?Math.hypot(v.x-w.x,v.y-w.y):null;
-   const radius=length===null?null:thoughtsProductTileRadius(length,camera.zoom);
-   const initial=radius===null?a.initialScale:clamp(radius/(2*thoughtsProductRadius()*camera.zoom),.04,1);
-   const scale=initial+(1-initial)*progress;
-   ctx.save();ctx.translate(at.x+(o.x-at.x)*progress,at.y+(o.y-at.y)*progress);ctx.scale(scale,scale);ctx.translate(-o.x,-o.y);
-   ctx.globalAlpha*=ease(clamp(progress/.18,0,1));drawThoughtsProductSpace(camera);ctx.restore();
-  }else{leafTransition=null;drawThoughtsProductSpace(camera);}
-  return;
- }
- if(leafTransition?.key&&graphLeaf(leafTransition.key)){drawLeafDive(leafTransition.key,interactive);return;}
- if(graphLeaf(selected)){drawLeafDive(selected,interactive);return;}
- drawAny(current(),view(),{interactive});if(interactive)drawReturnContext();
-}
-
 // === Node rendering ===
 function node(p, k, hot, detail = 1) {
     if (semanticSpace(k)&&!(k==='Feelings'&&feelingsMode==='triangle')) {
@@ -685,7 +647,7 @@ function drawRelationGlyph(owner,record,a,b,hot=false,zoomFactor=a.sceneCamera?.
  return {...at,tw:r*1.85,hh:r*1.5,angle,visible:true};
 }
 
-// === Regular scene assembly and hit registration ===
+// === Regular scene: model preparation, hit registration and drawing ===
 // Keep label hit registration separate from painting. Invisible edge labels
 // remain in the hit list with visible:false for keyboard eligibility.
 function registerSceneLabelHits(placed, localEdgeHits) {
@@ -905,3 +867,38 @@ function drawScene(k, camera, opts = {}) {
     return pts;
 }
 
+// === Scene rendering dispatch (transition selection) ===
+function drawCurrent(interactive=true){
+ if(interactive)clearDetailVertices();
+ if(viewModeMotion){
+  const m=viewModeMotion,raw=motionTransitionProgress(m);
+  if(raw>=1)viewModeMotion=null;
+  else if(m.kind==='feelings'&&current()==='Feelings'){
+   const camera=view(),u=ease(raw),pad=m.to==='pad'?u:1-u;
+   drawFeelingsModeMorph(camera,pad);
+   hit=[];edgeHit=[];return;
+  }
+ }
+ if(drawOughtNativeStage(interactive)){if(interactive&&!oughtNativeMotion)drawReturnContext();return;}
+ if(activeDetail()){if(interactive){hit=[];edgeHit=[];}return;}
+ if(current()==='Thoughts'&&(selectedRelation==='Discrepancy'||leafTransition?.key==='Discrepancy')){
+  const camera=view(),o=origin(camera),a=leafTransition;
+  const {raw,p:progress}=motionContainmentProgress(a);
+  if(a?.direction==='out'&&raw>=1){leafTransition=null;drawAny(current(),camera,{interactive});return;}
+  if(progress<1){
+   drawAny(current(),camera,{alpha:1-progress});
+   const points=coords('Thoughts',camera),v=points.find(q=>q.n==='Ought'),w=points.find(q=>q.n==='Is');
+   const at=v&&w?{x:(v.x+w.x)/2,y:(v.y+w.y)/2}:a.at;
+   const length=v&&w?Math.hypot(v.x-w.x,v.y-w.y):null;
+   const radius=length===null?null:thoughtsProductTileRadius(length,camera.zoom);
+   const initial=radius===null?a.initialScale:clamp(radius/(2*thoughtsProductRadius()*camera.zoom),.04,1);
+   const scale=initial+(1-initial)*progress;
+   ctx.save();ctx.translate(at.x+(o.x-at.x)*progress,at.y+(o.y-at.y)*progress);ctx.scale(scale,scale);ctx.translate(-o.x,-o.y);
+   ctx.globalAlpha*=ease(clamp(progress/.18,0,1));drawThoughtsProductSpace(camera);ctx.restore();
+  }else{leafTransition=null;drawThoughtsProductSpace(camera);}
+  return;
+ }
+ if(leafTransition?.key&&graphLeaf(leafTransition.key)){drawLeafDive(leafTransition.key,interactive);return;}
+ if(graphLeaf(selected)){drawLeafDive(selected,interactive);return;}
+ drawAny(current(),view(),{interactive});if(interactive)drawReturnContext();
+}

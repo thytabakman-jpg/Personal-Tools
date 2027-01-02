@@ -1,7 +1,12 @@
 /* Public Gallery presentation only. The site builder copies this stylesheet;
    Build Triangle Gallery.py attaches it to a copy of the qualified page.
    Shared Gallery styles belong in Triangle Gallery Base.css.
-   Sections: mobile layout, embedded view, related-site navigation. */
+   Sections: related-site links, responsive layout and embedded view. */
+/* Cross-site navigation belongs to the public Gallery shell, not the qualified renderer. */
+.gallery-site-links { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 10px; }
+.gallery-site-links a { display:inline-block; padding:7px 10px; border:1px solid #40566f; border-radius:6px; color:#eaf3ff; background:#182b40; text-decoration:none; }
+.gallery-site-links a:focus-visible { outline:2px solid #c3dfff; }
+
 /* Mobile layout */
 @media (max-width: 700px) {
   header { position: static; top: auto; padding: 8px 10px; }
@@ -30,8 +35,4 @@
   .embedded-gallery main { padding-top: 4px; }
 }
 
-/* Cross-site navigation belongs to the public Gallery shell, not the qualified renderer. */
-.gallery-site-links { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 10px; }
-.gallery-site-links a { display:inline-block; padding:7px 10px; border:1px solid #40566f; border-radius:6px; color:#eaf3ff; background:#182b40; text-decoration:none; }
-.gallery-site-links a:focus-visible { outline:2px solid #c3dfff; }
 @media (max-width:700px) { .gallery-site-links { margin-bottom:6px; gap:6px; } .gallery-site-links a { padding:6px 8px; font-size:12px; } }

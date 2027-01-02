@@ -11,6 +11,7 @@
   const METHODS = new Set(['setState', 'play', 'pause', 'seek', 'resize', 'step']);
   let serial = 0;
 
+  // === Inputs and validation ===
   function mount({ element, componentId, sourceUrl, sourceRevision, initialState = {}, mode = 'object' }) {
     if (!(element instanceof HTMLElement)) throw new TypeError('mount.element must be an HTMLElement');
     if (typeof componentId !== 'string' || !componentId.trim()) throw new TypeError('componentId is required');
@@ -21,6 +22,7 @@
     if (url.protocol !== 'https:' && !(url.protocol === 'http:' && url.hostname === 'localhost')) {
       throw new TypeError('Only HTTPS or local development renderer URLs are allowed');
     }
+    // === Frame creation and instance state ===
     const token = 'triangle-view-' + (++serial);
     url.searchParams.set('componentId', componentId);
     url.searchParams.set('revision', sourceRevision);
@@ -35,6 +37,7 @@
     let disposed = false;
     const pending = [];
     let lastError = null;
+    // === Protocol handshake and commands (component-native-bridge.js) ===
     function fail(message) {
       if (lastError) return;
       lastError = message;
@@ -74,6 +77,7 @@
     url.searchParams.set('token', token);
     frame.src = url.href;
     element.appendChild(frame);
+    // === Public controller and disposal ===
     return Object.freeze({
       setState: state => send('setState', state),
       play: () => send('play'),

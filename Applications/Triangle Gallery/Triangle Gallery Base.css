@@ -13,7 +13,7 @@ body {
   color:#eaf3ff;
   font:14px system-ui,sans-serif
 }
-/* === Layout === */
+/* === Header, navigation and shared controls === */
 header {
   position:sticky;
   top:0;
@@ -50,6 +50,30 @@ button[aria-pressed=true] {
 input {
   width:min(300px,100%)
 }
+/* === Shared select, textarea and toolbar controls === */
+select,textarea {
+  font:inherit;
+  background:#182b40;
+  color:#eaf3ff;
+  border:1px solid #40566f;
+  border-radius:6px;
+  padding:8px
+}
+select {
+  max-width:100%
+}
+.toolbar {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:7px
+}
+.toolbar input[type=search] {
+  flex:1;
+  min-width:135px
+}
+
+/* === Main grid === */
 main {
   max-width:1440px;
   margin:auto;
@@ -90,37 +114,12 @@ main {
   font-size:12px;
   margin:6px 0
 }
-footer {
-  padding:20px;
-  color:#a1b5ca
-}
 button:focus-visible {
   outline:2px solid #c3dfff
 }
 
 .card[hidden] {
   display:none!important
-}
-select,textarea {
-  font:inherit;
-  background:#182b40;
-  color:#eaf3ff;
-  border:1px solid #40566f;
-  border-radius:6px;
-  padding:8px
-}
-select {
-  max-width:100%
-}
-.toolbar {
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:7px
-}
-.toolbar input[type=search] {
-  flex:1;
-  min-width:135px
 }
 /* === Card Controls === */
 .card-controls {
@@ -236,6 +235,11 @@ dialog::backdrop {
   outline:2px solid #c3dfff
 }
 body:not(.review-mode) .review-only {display:none!important}
+/* === Footer === */
+footer {
+  padding:20px;
+  color:#a1b5ca
+}
 /* === Responsive === */
 @media(max-width:520px) {
   header {
