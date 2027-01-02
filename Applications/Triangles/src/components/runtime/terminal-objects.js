@@ -386,10 +386,16 @@ function terminalMotionContext(k){
 // new functions. Preserve each object's geometry, paint order and styling.
 // Verify finite XYZ, still poses, camera rotation, miniature/expanded views,
 // standalone, Gallery and OBS output.
+// Single explicit scene-state contract for the three artwork families.
+// Keep all 27 identities on the same vocabulary; no visual values live here.
+function terminalSceneState(state){
+ const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=terminalSceneState(state);
+ return {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives};
+}
 // Core concepts and modal identities.
 // Returns true when the identity is owned by this family.
 function paintTerminalConcepts(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=terminalSceneState(state);
  switch(k){
 
   // BE | XYZ: two state anchors and discrepancy.
@@ -555,7 +561,7 @@ function paintTerminalConcepts(state){
 // Experience, embodiment and social identities.
 // Returns true when the identity is owned by this family.
 function paintTerminalExperience(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=terminalSceneState(state);
  switch(k){
   // VALENCE | shared geometry, distinct positive/negative/neutral semantics.
   // Invariant: all three identities remain independently dispatchable.
@@ -727,7 +733,7 @@ function paintTerminalExperience(state){
 // Action, repetition, orientation and defence.
 // Returns true when the identity is owned by this family.
 function paintTerminalActions(state){
- const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=state;
+ const {k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=terminalSceneState(state);
  switch(k){
   // PLANNING | XYZ: anticipated route.
   // Invariant: XYZ arc-length sampling; retain unique motion, render and labels.
