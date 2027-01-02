@@ -57,7 +57,7 @@ When grouping artwork or rendering files, preserve the order of the correspondin
 
 ## Change routing
 
-- **Wrong 3D terminal image:** inspect `object-definitions.js` identity dispatch, then `geometry.js` projection and `semantic-geometry.js`. Check [the terminal audit](../../../Documentation/Terminal%20Object%20Audit.md) before changing meaning.
+- **Wrong 3D terminal image:** trace the selected identity through [object-definitions.js](object-definitions.js), inspect its [named artwork file](#artwork-ownership-index), then check [object-rendering.js](object-rendering.js) composition and [geometry.js](geometry.js) projection. Inspect [semantic-geometry.js](semantic-geometry.js) when the defect involves scene layout or semantic positioning. Check [the terminal audit](../../../Documentation/Terminal%20Object%20Audit.md) before changing meaning.
 - **Every Gallery object looks identical:** trace the selected identity through the [Gallery adapter](../../component-gallery-adapter.js), `object-definitions.js` dispatch and `geometry.js` fallback. Do not add a second Gallery renderer.
 - **Incorrect camera, depth, occlusion or zoom:** begin at `geometry.js`. Its camera/projection is canonical for native terminals.
 - **Wrong selection, arrow navigation or Back:** inspect `navigation.js`, then `state.js`, `input.js` and `pad.js`.
