@@ -8,7 +8,7 @@ This folder owns the executable tool implementations, not their normative defini
 | --- | --- | --- |
 | Architecture assessment | [architect.py](architect.py) | [Architect](../Documentation/Tool%20Specifications/Architect%20Specification.md) |
 | Pedagogical assessment | [pedagogy.py](pedagogy.py) | [Pedagogy](../Documentation/Tool%20Specifications/Pedagogy%20Specification.md) |
-| Multi-object comparison | [multi_object.py](multi_object.py) | [Multi-Object](../Documentation/Tool%20Specifications/Multi-Object%20Specification.md) |
+| Multi-object comparison | [multiobject.py](multiobject.py) | [Multi-Object](../Documentation/Tool%20Specifications/Multi-Object%20Specification.md) |
 | Goal evaluation | [goal.py](goal.py) | [Goal](../Documentation/Tool%20Specifications/Goal%20Specification.md) |
 | Integrity checking | [integrity.py](integrity.py) | [Integrity](../Documentation/Tool%20Specifications/Integrity%20Specification.md) |
 
