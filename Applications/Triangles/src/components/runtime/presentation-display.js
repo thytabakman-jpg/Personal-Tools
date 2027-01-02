@@ -1,7 +1,11 @@
 /*
  * AI architecture map: runtime/presentation-display.js
  * Purpose: Optional OBS visual presentation layer.
- * Entry points: obsActive, obsCollectVisiblePoints, obsDrawGlow and obsRefreshGlow.
+ * Change routes: opacity (obsStrength / glow), spread (obsPadding / spread),
+ * colour and silhouette (obsDrawGlow), feathering (obsRefreshGlow and
+ * ../styles/presentation.css #obsReadabilityGlow), and controls (bottom of file).
+ * Flow: obsActive -> obsRefreshGlow -> obsGlowTick -> obsDrawGlow ->
+ * obsCollectVisiblePoints -> canvas or SVG sampling.
  * Dependencies: geometry.js supplies shared raster occupancy; stage canvas and Full Map SVG supply visible geometry.
  * Invariant: Glow sampling and overlays are optional; do not modify foreground renderer pixels or block native drawing.
  * This module is concatenated into the shared Triangle runtime in manifest order.
@@ -40,7 +44,9 @@ function obsNumber(key, fallback, min, max) {
     return Number.isFinite(value) ? clamp(value, min, max) : fallback;
 }
 const obsOpacity = $('obsGlowOpacity'), obsSpread = $('obsGlowSpread');
+// Opacity is a 0-1 fraction; the on-screen control displays it as a percentage.
 let obsStrength = obsNumber('glow', .94, 0, 1);
+// Spread is stage-space padding in pixels around the visible silhouette.
 let obsPadding = obsNumber('spread', 34, 8, 90);
 // Mutable presentation lifecycle: overlay, raster sampler, and frame scheduling.
 let obsLayer = null, obsSampler = null, obsSampleContext = null;
@@ -112,6 +118,7 @@ function obsCanvasPoints(stage) {
     const r = C.getBoundingClientRect();
     if (!C.width || !C.height || !r.width || !r.height || !obsVisible(C, obsStage)) return [];
     // Read only a small independent alpha mask; no full-resolution readback or renderer changes.
+    // Bound the sampling mask's longest side to 144 pixels to limit readback cost.
     const factor = 144 / Math.max(r.width, r.height);
     const w = Math.max(1, Math.round(r.width * factor));
     const h = Math.max(1, Math.round(r.height * factor));
@@ -142,6 +149,7 @@ function obsCollectVisiblePoints(stage) {
 function obsDrawGlow() {
     const stage = obsStage.getBoundingClientRect();
     if (!stage.width || !stage.height) return;
+    // Cap the overlay's longest side at 320 pixels; CSS feathering softens it.
     const ratio = Math.min(1, 320 / Math.max(stage.width, stage.height));
     const w = Math.max(1, Math.round(stage.width * ratio));
     const h = Math.max(1, Math.round(stage.height * ratio));
@@ -158,6 +166,7 @@ function obsDrawGlow() {
         y: clamp(point.y, 0, stage.height)
     })));
     if (!hull.length) return;
+    // Dark blue-black keeps the foreground legible against an OBS scene.
     g.fillStyle = '#080f1c';
     g.strokeStyle = '#080f1c';
     g.lineWidth = 2 * obsPadding;
@@ -214,6 +223,7 @@ function obsRefreshGlow() {
     obsLayer.style.setProperty('--obs-feather', Math.max(8, obsPadding * .46) + 'px');
     if (!obsFrame) obsFrame = requestAnimationFrame(obsGlowTick);
 }
+// === Presentation control bindings ===
 // Bind optional presentation controls without affecting the regular renderer.
 if (obsOpacity) {
     obsOpacity.value = String(Math.round(obsStrength * 100));
@@ -230,6 +240,8 @@ if (obsSpread) {
     });
 }
 obsToggle?.addEventListener('click', obsRefreshGlow);
+
+// === Initial presentation setup ===
 if (obsDedicated) {
     document.body.dataset.presentationDisplay = 'true';
     if (obsOptions.get('background') === 'opaque') {
