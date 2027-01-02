@@ -16,7 +16,12 @@
       message: 'Renderer source revision mismatch'}, '*');
     return;
   }
+  // Identity is validated before mutating the production navigation state.
   const parts = componentId.split(':');
+  if (parts.length < 2 || parts.some(part=>!part)) {
+    window.parent.postMessage({protocol: PROTOCOL, token, type:'error', message:'Malformed native component identity'}, '*');
+    return;
+  }
   const isolatedMode = params.get('mode') === 'isolated';
   let isolated = null;
   let isolatedRecord = null;
@@ -24,15 +29,15 @@
   let pendingSeek = null;
   function applyIdentity() {
     const kind = parts[0], space = parts[1], name = parts.slice(2).join(':');
-    if (kind === 'space' && data[space]) {
+    if (kind === 'space' && parts.length===2 && data[space]) {
       path = pathTo(space); selected = null; selectedRelation = null;
-    } else if (kind === 'node' && data[space] && data[space].nodes.includes(name)) {
+    } else if (kind === 'node' && parts.length===3 && data[space] && data[space].nodes.includes(name)) {
       path = pathTo(space); selected = name; selectedRelation = null;
-    } else if (kind === 'group' && space === 'Ought' && isNativeOughtGroup(name)) {
+    } else if (kind === 'group' && parts.length===3 && space === 'Ought' && isNativeOughtGroup(name)) {
       path = pathTo(space); selected = name; selectedRelation = null;
-    } else if (kind === 'detail' && data[space] && detailInSpace(name, space) && isNativeOughtDetail(detailRecord(name))) {
+    } else if (kind === 'detail' && parts.length===3 && data[space] && detailInSpace(name, space) && isNativeOughtDetail(detailRecord(name))) {
       path = pathTo(space); selected = name; selectedRelation = null;
-    } else if (kind === 'edge' && data[space]) {
+    } else if (kind === 'edge' && parts.length===4 && data[space]) {
       path = pathTo(space);
       selected = null;
       const a = parts[2], b = parts[3];
@@ -41,9 +46,9 @@
       if (!record) throw new Error('Unknown native relationship: ' + componentId);
       selectedRelation = record.label || null;
       isolatedRecord = record;
-    } else if (isolatedMode && kind === 'axis' && space === 'Feelings' && data.Feelings.nodes.includes(name)) {
+    } else if (isolatedMode && kind === 'axis' && parts.length===3 && space === 'Feelings' && data.Feelings.nodes.includes(name)) {
       path = pathTo(space); selected = name; selectedRelation = null;
-    } else if (isolatedMode && kind === 'glyph' && Object.hasOwn(TERMINAL_MOTION_SCALE,space)) {
+    } else if (isolatedMode && kind === 'glyph' && parts.length===2 && Object.hasOwn(TERMINAL_MOTION_SCALE,space)) {
       path = pathTo(parent[space]); selected = space; selectedRelation = null;
     } else {
       throw new Error('Unsupported native component identity: ' + componentId);

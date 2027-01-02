@@ -11,6 +11,7 @@
 
   // === Identity mapping ===
   function nativeId(r){
+    if (!r || typeof r.kind !== 'string') throw TypeError('Gallery record kind is required');
     switch(r.kind){
       case 'triangle':return 'space:'+r.key;
       case 'gyro':return 'space:Is';
@@ -28,6 +29,7 @@
     const controller=root.TriangleComponentTransport.mount({element:host,componentId:id,
       sourceUrl:options.sourceUrl,sourceRevision:options.sourceRevision,mode:'isolated'});
     const frame=host.querySelector('iframe');
+    if (!frame) throw Error('Native component transport did not mount a frame: '+id);
     frame.loading='eager';
     frame.style.pointerEvents='none';
     frame.tabIndex=-1;
@@ -48,6 +50,7 @@
   // === Render lifecycle and disposal ===
   function render(record,time,options){
     const host=record.canvas,id=nativeId(record);
+    if (!(host instanceof HTMLElement)) throw TypeError('Gallery record requires a viewport element');
     let view=views.get(host);
     if(view&&(view.id!==id||view.sourceUrl!==options.sourceUrl||view.sourceRevision!==options.sourceRevision)){
       view.dispose();views.delete(host);view=null;
