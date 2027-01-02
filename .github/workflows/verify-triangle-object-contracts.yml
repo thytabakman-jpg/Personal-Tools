@@ -21,4 +21,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Verify object ownership and contract coverage
-        run: python3 -m unittest discover -s Applications/Triangles/tests -p 'test_object_definition_ownership.py' -v
+        run: python3 -m unittest discover -s Applications/Triangles/tests -p 'test_*object_ownership.py' -v
