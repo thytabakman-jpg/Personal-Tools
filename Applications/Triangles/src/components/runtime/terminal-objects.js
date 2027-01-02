@@ -11,7 +11,7 @@
  *    -> identity pacing and illustrative defence motion.
  * 2. terminalProgress / modalAlternativesModel / necessityContextsModel /
  *    actionRouteModel / orientApproachModel -> camera-free concept models.
- * 3. REVIEWED_TERMINAL_IDENTITIES -> canonical inventory (27).
+ * 3. TERMINAL_IDENTITY_FAMILIES -> inventory (27) and painter ownership.
  * 4. terminalSpatialPainter -> shared XYZ faces, paths, projection and depth.
  * 5. terminalCompositionHelpers -> concept-specific authored compositions.
  * 6. reviewedTerminalGlyph -> identity dispatch; terminalGlyph -> fallback.
@@ -157,13 +157,16 @@ function orientApproachModel(identity,progress=0){
 // The array is intentionally separate from the painter so AI tools can audit
 // coverage without entering the Canvas drawing implementation.
 // === 3. Reviewed terminal identity inventory ===
-const REVIEWED_TERMINAL_IDENTITIES=Object.freeze([
-  'Be', 'Do', 'Reason', 'Actuality', 'Possibility', 'Necessity',
-  'Desire', 'Goal', 'Value', 'Pleasant', 'Unpleasant', 'Neutral',
-  'Self', 'Situation', 'Others', 'Neural', 'Bodily', 'Felt',
-  'Choice', 'Planning', 'Execution', 'Context', 'Repetition',
-  'Automaticity', 'Orienting', 'Approach', 'Defence'
-]);
+// A single grouped inventory defines the 27 identities and their painter owners.
+const TERMINAL_IDENTITY_FAMILIES=Object.freeze({
+ concepts:Object.freeze(['Be','Do','Reason','Actuality','Possibility','Necessity','Desire','Goal','Value']),
+ experience:Object.freeze(['Pleasant','Unpleasant','Neutral','Self','Situation','Others','Neural','Bodily','Felt','Choice']),
+ actions:Object.freeze(['Planning','Execution','Context','Repetition','Automaticity','Orienting','Approach','Defence'])
+});
+const REVIEWED_TERMINAL_IDENTITIES=Object.freeze(Object.values(TERMINAL_IDENTITY_FAMILIES).flat());
+const TERMINAL_IDENTITY_OWNER=new Map(
+ Object.entries(TERMINAL_IDENTITY_FAMILIES).flatMap(([family,names])=>names.map(name=>[name,family]))
+);
 // Pure world-space route sampling. Shared by Planning and Execution; no Canvas,
 // camera, screen anchor or terminal state is read here. Keep it independently
 // testable and avoid rebuilding these closures for every terminal paint.
@@ -785,12 +788,13 @@ function paintTerminalActions(state){
 // This dispatcher composes identity-specific scenes from the semantic models
 // and shared painter. Keep a case here only when its meaning needs a distinct
 // composition; avoid separate per-identity rendering engines.
-// Cases follow REVIEWED_TERMINAL_IDENTITIES in graph leaf order; related valence cases share one block.
+// Cases follow TERMINAL_IDENTITY_FAMILIES; related valence cases share one block.
 // Within each case, keep semantic intent, model/coordinates, motion, projected painting
 // and labels in that sequence as dependencies permit. Shared models stay above the dispatcher.
 // === 6. Canonical identity dispatch ===
 function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
- if(!REVIEWED_TERMINAL_IDENTITIES.includes(k))return false;
+ const family=TERMINAL_IDENTITY_OWNER.get(k);
+ if(!family)return false;
  const {t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v}=terminalMotionContext(k);
  const c=displayConceptColour(k);
  const art=terminalSpatialPainter(at,r,hostCamera,paint,c);
@@ -802,7 +806,12 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  paint.save();
  const state={k,art,c,r,detail,t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v,spatialLine,spatialNode,spatialLoop,spatialFace,spatial,spatialFarToNear,beamPath,shell,arrow,box,spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives};
  try{
-  if(!paintTerminalConcepts(state)&&!paintTerminalExperience(state))paintTerminalActions(state); }finally{paint.restore();}
+  // A reviewed identity has one painter, with no silent family fallthrough.
+  const painted=family==='concepts'?paintTerminalConcepts(state)
+   :family==='experience'?paintTerminalExperience(state)
+   :paintTerminalActions(state);
+  if(!painted)throw new Error('Missing terminal composition: '+k);
+ }finally{paint.restore();}
  return true;
 }
 // The 27 canonical identities are handled above. This generic fallback
