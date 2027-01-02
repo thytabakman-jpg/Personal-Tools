@@ -1,17 +1,3 @@
-/* AI navigation: semantic renderer responsibility index
- * semanticSpec: identity classification and semantic topology.
- * affectStageLayout / valenceBLayout: affect coordinates shared by paint and input.
- * drawAffectLenses / drawAffectModelB: affect presentation.
- * semanticProject: camera-aware semantic projection (not the native camera).
- * isGyro*: Is-space geometry and painting.
- * ought*: Ought group, root, details and transitions.
- * thoughts*: Thoughts product-space geometry.
- * semanticDraw / semanticScene / drawAny: scene and hit registration.
- *
- * Editing invariant: preserve each concept's semantic meaning and the matching
- * pointer/hit-test conversion. Camera projection belongs to geometry.js;
- * reviewed terminal artwork belongs to terminal-objects.js.
- */
 /* AI architecture map: runtime/semantic-geometry.js
  * Purpose: Convert semantic identities into model-specific spatial layouts.
  * Responsibility: semantic classification/layout, affect and valence, Is gyroscope,
@@ -33,9 +19,9 @@
  * Pedagogical invariant: axis direction and concept identity survive camera
  * motion; decorative perspective must not reverse meaning or selection.
  *
- * Responsibility zones (source order): semantic identities and projection;
- * affect and valence coordinates; Is gyroscope; Ought geometry;
- * Thoughts product space; semantic scene dispatch; affect alternatives.
+ * Responsibility zones (source order): classification; affect and valence;
+ * semantic projection; Is gyroscope; Ought geometry; Thoughts product space;
+ * semantic scene dispatch.
  * Semantic dive navigation now belongs to runtime/navigation.js. These zones share manifest-scoped bindings with geometry.js.
  * Do not split or reorder without checking manifest order, hit registration,
  * camera projection, animation, Gallery and OBS consumers.
@@ -50,8 +36,6 @@
  * Coordinate contract: semantic coordinates are not Canvas pixels; keep selection
  * and hit-testing aligned with rendered projection when changing a layout.
  */
-/* ===== runtime/semantic-geometry.js ===== */
-/* Semantic and dimensional geometry, including PAD, Valence and Is renderers. */
 // Semantic families follow classification, affect, Is, Ought and Thoughts; each groups layout, projection and painting.
 // === Semantic space classification ===
 const semanticSpace = key => key === 'Feelings' || key === 'Ought' || panelSpaces.has(key);
@@ -971,6 +955,7 @@ function semanticDraw(k, frame, {
  ctx.restore();if(interactive){hit=pts;edgeHit=localEdgeHits;}return pts;
 }
 // === Semantic scene dispatch and zoom ===
+// drawAny is the sole semantic-versus-native scene selection boundary.
 function semanticScene(k, camera, opts = {}) {
     const {
         at = origin(camera), scale = 1, detail = 1, alpha = 1,
