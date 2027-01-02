@@ -37,9 +37,9 @@ Use the [Artwork Index](Artwork%20Index/README.md) for direct canonical links, [
 | `docs/Library App v1.js`, `docs/Library Styles v1.css` | `docs/App/` | Runtime mirror loaded by site |
 | `docs/*Catalogue v1.js` | `docs/Catalogues/` | Catalogue mirror loaded by site |
 | `docs/Question Card Map v1.json` | `docs/Mappings/` | Mapping mirror |
-| Canonical `docs/*.py` | `docs/Scripts/` | Navigation mirror; scripts here are not independent CLI entrypoints |
+| Canonical `docs/*.py` (except the Drawing Library builder's compatibility wrapper) | `docs/Scripts/` | Generated script mirror; `Applications/Drawing Library/Build Library Site.py` owns the site builder, while `docs/Build Library Site.py` remains a supported command wrapper |
 | `docs/Feedback Templates/`, `docs/Composition Templates/` | `docs/Templates/` | Template mirrors |
-| Canonical workshop under `docs/` | `docs/Workshops/` | Workshop mirror |
+| `Applications/Exposure Therapy Workshop/Exposure Therapy Workshop v1.2.html` | `docs/Exposure Therapy Workshop v1.2.html` and published `Workshops/` URL | Canonical application source is outside `docs/`; both public URLs are generated compatibility outputs |
 
 Use [Organized Folders v1](Organized%20Folders%20v1.md) for exact paths and [current dependency checks](README.md) for observed consumers. `docs/index.html` is the page entry point, not a substitute for source authority. The browser's local edits are not GitHub commits.
 
