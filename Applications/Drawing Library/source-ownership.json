@@ -74,14 +74,18 @@
         "*.py"
       ],
       "exceptions": [
-        "Build Library Site.py (compatibility wrapper)"
+        "Build Library Site.py (compatibility wrapper)",
+        "Inventory Library v1.py (compatibility wrapper; canonical tool in Applications/Drawing Library/tools/)"
       ],
       "source_role": "canonical source preparation and validation scripts, except builder wrapper",
       "published_paths": [
         "Scripts/"
       ],
       "target_source_path": "Applications/Drawing Library/tools/",
-      "migration_status": "pending"
+      "migration_status": "in-progress",
+      "migrated_files": [
+        "Applications/Drawing Library/tools/Inventory Library v1.py"
+      ]
     },
     {
       "id": "templates",
