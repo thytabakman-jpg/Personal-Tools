@@ -1,4 +1,14 @@
-/* ===== education/state.js ===== */
+/* ===== education/state.js =====
+ * Owns learner-facing companion state, comparison records and panel visibility.
+ * Inputs: model data, parent, cross, conceptLessons and runtime selection.
+ * Outputs: relationRecords, comparisonItems, comparisonItem and setCompanion.
+ * Does not own the semantic graph, terminal renderer or OBS presentation.
+ *
+ * Navigation:
+ * 1. Companion/tab, practice and PAD axis state.
+ * 2. Relationship records and comparison catalogue.
+ * 3. Comparison selection and companion visibility controls.
+ */
 let companionOpen=true, activeCompanionView='Learn';
 let compareA='', compareB='', practiceIndex=0, practiceChoice=null, practiceAttempt=null, practiceSpaceKey='root';
 let guidedStep=-1;
@@ -8,6 +18,7 @@ const axisSpecs = {
     Arousal:['Low activation','Moderate','High / activated','Conventional reported activation; not identical to emotional intensity or bodily arousal.'],
     Dominance:['Controlled / powerless','Moderate','In control','Felt influence or control in the situation, not objective control, interpersonal dominance or desire to lead.']
 };
+// === Relationship catalogue derived from canonical model data ===
 const relationRecords = [];
 for (const [space, item] of Object.entries(data)) {
     item.relationships.forEach(record => relationRecords.push({
@@ -26,6 +37,7 @@ const allConcepts = Object.keys(parent);
 function relationBetween(a,b) {
     return relationRecords.find(r=>(r.a===a&&r.b===b)||(r.a===b&&r.b===a)) || null;
 }
+// === Comparison catalogue and lookup ===
 const comparisonItems = [
     {id:'space:root',label:'Psychology',kind:'space',name:'root'},
     ...allConcepts.map(n=>({id:(data[n]?'space:':'concept:')+n,label:n,kind:data[n]?'space':'concept',name:n})),
@@ -42,6 +54,7 @@ function comparisonItem(id) {
 function compareSelection(a,b) {
     compareA=a;compareB=b;companionComparisonContext=companionContextKey(current());setTab('Compare');
 }
+// === Companion visibility and accessible control state ===
 let companionCloseTimer=0;
 function setCompanion(open){
     companionOpen=open;clearTimeout(companionCloseTimer);const panel=$('companion'),workspace=document.querySelector('.workspace');
