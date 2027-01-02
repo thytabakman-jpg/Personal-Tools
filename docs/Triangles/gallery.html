@@ -413,11 +413,22 @@ nav button {
 </div>
 </dialog>
 <!-- === Footer === -->
-<footer>Source-derived gallery. Review choices stay in this browser and can be exported. Geometric categories and conceptual roles are independent; native transition playback is not yet a Gallery object category. <span id="buildIdentity">Native Triangle renderer: 017a8f444f60eb1d6a83b7c720983128d1ef2267</span></footer>
+<footer>Source-derived gallery. Review choices stay in this browser and can be exported. Geometric categories and conceptual roles are independent; native transition playback is not yet a Gallery object category. <span id="buildIdentity">Native Triangle renderer: 4a670b707d4d1c861cfc8bd1cd6919eb93dae92c</span></footer>
 <script>
 // Gallery UI source: catalogue and review controls live here. Rendering is
 // mounted through component-gallery-adapter.js; build_native_gallery_preview.py
 // embeds the native transport and catalogue metadata. Geometry lives in Triangles/src/components/runtime.
+//
+// AI maintenance route (in execution order):
+// 1. Constants, graph-derived display order, records and filter classifications.
+// 2. Per-record camera defaults, inspector control mapping and review persistence.
+// 3. Card construction, observer registration and filter/URL synchronisation.
+// 4. Inspector lifecycle, focus restoration and timeline interactions.
+// 5. Card/inspector painting requests and animation clock.
+// Ownership invariants: this file creates review records and DOM controls;
+// component-gallery-adapter.js maps them to native component IDs;
+// component-transport.js owns iframe messages; native renderer owns geometry.
+// A display-order edit must not change a record's identity or renderer dispatch.
 'use strict';
 // === Constants & Initial State ===
 const data={"root":{"nodes":["Thoughts","Feelings","Behaviours"],"relationships":[{"a":"Thoughts","b":"Feelings","label":"Appraisal"},{"a":"Feelings","b":"Behaviours","label":"Affective feedback"},{"a":"Behaviours","b":"Thoughts","label":"Direction"}]},"Thoughts":{"nodes":["Ought","Is","Want"],"relationships":[{"a":"Ought","b":"Is","label":"Discrepancy"},{"a":"Is","b":"Want","label":"Unfulfilled desire"},{"a":"Want","b":"Ought","label":"Tension"}]},"Feelings":{"nodes":["Valence","Dominance","Arousal"],"relationships":[{"a":"Valence","b":"Dominance","label":"Affective agency"},{"a":"Dominance","b":"Arousal","label":"Activated agency"},{"a":"Arousal","b":"Valence","label":"Affective activation"}]},"Behaviours":{"nodes":["Intentional","Habitual","Reactive"],"relationships":[{"a":"Intentional","b":"Habitual","label":"Readjustment"},{"a":"Habitual","b":"Reactive","label":"Automatic responding"},{"a":"Reactive","b":"Intentional","label":"Modulation"}]},"Ought":{"nodes":["Be","Do","Reason"],"relationships":[{"a":"Be","b":"Do","label":"Normative agency"},{"a":"Do","b":"Reason","label":"Justification"},{"a":"Reason","b":"Be","label":"Grounding"}]},"Is":{"nodes":["Actuality","Possibility","Necessity"],"relationships":[{"a":"Actuality","b":"Possibility","label":"Contingency"},{"a":"Possibility","b":"Necessity","label":"Constraint"},{"a":"Necessity","b":"Actuality","label":"Necessary truth"}]},"Want":{"nodes":["Desire","Goal","Value"],"relationships":[{"a":"Desire","b":"Goal","label":"Goal formation"},{"a":"Goal","b":"Value","label":"Self-concordance"},{"a":"Value","b":"Desire","label":"Preference"}]},"Valence":{"nodes":["Pleasant","Unpleasant","Neutral"],"relationships":[{"a":"Pleasant","b":"Unpleasant","label":"Ambivalence"},{"a":"Unpleasant","b":"Neutral","label":"Negative contrast"},{"a":"Neutral","b":"Pleasant","label":"Positive contrast"}]},"Dominance":{"nodes":["Self","Situation","Others"],"relationships":[{"a":"Self","b":"Situation","label":"Mastery"},{"a":"Situation","b":"Others","label":"Influence"},{"a":"Others","b":"Self","label":"Interpersonal agency"}]},"Arousal":{"nodes":["Neural","Bodily","Felt"],"relationships":[{"a":"Neural","b":"Bodily","label":"Autonomic regulation"},{"a":"Bodily","b":"Felt","label":"Interoception"},{"a":"Felt","b":"Neural","label":"Conscious activation"}]},"Intentional":{"nodes":["Choice","Planning","Execution"],"relationships":[{"a":"Choice","b":"Planning","label":"Strategizing"},{"a":"Planning","b":"Execution","label":"Implementation"},{"a":"Execution","b":"Choice","label":"Volition"}]},"Habitual":{"nodes":["Context","Repetition","Automaticity"],"relationships":[{"a":"Context","b":"Repetition","label":"Consistent practice"},{"a":"Repetition","b":"Automaticity","label":"Habit formation"},{"a":"Automaticity","b":"Context","label":"Triggering"}]},"Reactive":{"nodes":["Orienting","Approach","Defence"],"relationships":[{"a":"Orienting","b":"Approach","label":"Opportunity recognition"},{"a":"Approach","b":"Defence","label":"Competition"},{"a":"Defence","b":"Orienting","label":"Threat detection"}]}};
@@ -425,7 +436,7 @@ const terminalIdentities=["Be","Do","Reason","Actuality","Possibility","Necessit
 const galleryRelationshipLabels={"Discrepancy":true,"Unfulfilled desire":true,"Tension":true,"Affective agency":true,"Activated agency":true,"Affective activation":true,"Readjustment":true,"Automatic responding":true,"Modulation":true,"Normative agency":true,"Justification":true,"Grounding":true,"Contingency":true,"Constraint":true,"Necessary truth":true,"Goal formation":true,"Self-concordance":true,"Preference":true,"Ambivalence":true,"Negative contrast":true,"Positive contrast":true,"Mastery":true,"Influence":true,"Interpersonal agency":true,"Autonomic regulation":true,"Interoception":true,"Conscious activation":true,"Strategizing":true,"Implementation":true,"Volition":true,"Consistent practice":true,"Habit formation":true,"Triggering":true,"Opportunity recognition":true,"Competition":true,"Threat detection":true};
 const thoughtsVisual={"relationLabels":{"Discrepancy":"Normative relation","Unfulfilled desire":"Attainment","Tension":"Alignment"}};
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sourceRevision":"017a8f444f60eb1d6a83b7c720983128d1ef2267"};
+const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sourceRevision":"4a670b707d4d1c861cfc8bd1cd6919eb93dae92c"};
 /* Triangle component viewer transport, independent of the production stage.
  * The renderer page uses the canonical standalone Triangles runtime in
  * Applications/Triangles/src/components/, assembled by src/manifest.json.
@@ -543,17 +554,29 @@ const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sou
   const views=new WeakMap();
 
   // === Identity mapping ===
+  // Contract: never transmit an incomplete or ambiguous identity to the iframe.
+  // A malformed Gallery record is a data error, not a request for a default scene.
+  function identityPart(value, field) {
+    if (typeof value !== 'string' || !value.trim() || value !== value.trim() ||
+        value.includes(':')) {
+      throw TypeError('Invalid Gallery identity field: ' + field);
+    }
+    return value;
+  }
   function nativeId(r){
     if (!r || typeof r.kind !== 'string') throw TypeError('Gallery record kind is required');
     switch(r.kind){
-      case 'triangle':return 'space:'+r.key;
-      case 'gyro':return 'space:Is';
-      case 'tetra':return 'group:Ought:Four';
-      case 'pad':return 'space:Feelings';
-      case 'axis':return 'axis:Feelings:'+r.key;
-      case 'glyph':return 'glyph:'+r.key;
-      case 'relation':return 'edge:'+r.space+':'+r.edge.a+':'+r.edge.b;
-      default:throw Error('No canonical viewer identity: '+r.kind);
+      case 'triangle': return 'space:' + identityPart(r.key, 'key');
+      case 'gyro': return 'space:Is';
+      case 'tetra': return 'group:Ought:Four';
+      case 'pad': return 'space:Feelings';
+      case 'axis': return 'axis:Feelings:' + identityPart(r.key, 'key');
+      case 'glyph': return 'glyph:' + identityPart(r.key, 'key');
+      case 'relation':
+        if (!r.edge || typeof r.edge !== 'object') throw TypeError('Gallery relation requires an edge');
+        return 'edge:' + identityPart(r.space, 'space') + ':' +
+          identityPart(r.edge.a, 'edge.a') + ':' + identityPart(r.edge.b, 'edge.b');
+      default: throw Error('No canonical viewer identity: ' + r.kind);
     }
   }
   // === Mount and state forwarding (component-transport.js) ===
