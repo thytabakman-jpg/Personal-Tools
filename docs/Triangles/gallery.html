@@ -251,6 +251,13 @@ dialog::backdrop {
   outline:2px solid #c3dfff
 }
 body:not(.review-mode) .review-only {display:none!important}
+.inspector-primary-actions { justify-content:space-between; }
+.inspector-gesture-hint { grid-column:1/-1; margin:0; color:#a9c1d8; font-size:12px; }
+.inspector-advanced { border:1px solid #40566f; border-radius:8px; }
+.inspector-advanced summary { cursor:pointer; padding:12px; font-weight:600; }
+.inspector-advanced summary:focus-visible { outline:2px solid #c3dfff; }
+.inspector-advanced-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:12px; padding:12px; border-top:1px solid #29415b; }
+.inspector-advanced-grid .wide { grid-column:1/-1; }
 /* === Footer === */
 footer {
   padding:20px;
@@ -351,18 +358,22 @@ nav button {
 <div class="inspector-view" id="inspectCanvas" tabindex="0" aria-label="Interactive object viewport"></div>
 <!-- Inspector controls: transport-facing view and playback state; review controls are optional. -->
 <div class="inspector-controls">
-<div class="toolbar wide">
+<div class="toolbar wide inspector-primary-actions">
 <button id="prevObject">Previous</button>
 <button id="nextObject">Next</button>
 <button id="inspectPause">Pause</button>
-<button id="restartObject">Restart</button>
-<button id="framePrev">−1 frame</button>
-<button id="frameNext">+1 frame</button>
 <button id="resetView">Reset view</button>
-<button id="fullScreen">Full screen</button>
 </div>
+<p class="inspector-gesture-hint">Drag to rotate · Scroll or pinch to zoom</p>
 <label>Zoom <input id="zoomControl" type="range" min="0.5" max="2.5" value="1" step="0.05">
 </label>
+<details class="inspector-advanced wide"><summary>Advanced controls</summary><div class="inspector-advanced-grid">
+<div class="toolbar wide">
+<button id="restartObject">Restart animation</button>
+<button id="framePrev">−1 frame</button>
+<button id="frameNext">+1 frame</button>
+<button id="fullScreen">Full screen</button>
+</div>
 <label>Animation speed<select id="inspectSpeed">
 <option value="0.1">0.1×</option>
 <option value="0.25">0.25×</option>
@@ -385,6 +396,7 @@ nav button {
 </span>
 <input id="timeControl" type="range" min="0" max="30" step="0.033333" value="0">
 </label>
+</div></details>
 <label class="review-only">Status<select id="inspectStatus">
 <option value="none">Unmarked</option>
 <option value="good">Looks good</option>
@@ -395,13 +407,13 @@ nav button {
 <label class="wide review-only">Repair or editing notes<textarea id="inspectNotes" placeholder="Describe the change you want for this object">
 </textarea>
 </label>
-<p class="note wide">Drag to rotate any object; on touch, open Inspect for unrestricted rotation. Shift-drag to pan, scroll to zoom, arrows to rotate, Q/E to roll, +/− to zoom, Space to pause. Terminal objects use the native spatial camera; relationship artwork retains its own teaching geometry. Camera controls and notes affect this preview; source artwork remains unchanged.</p>
+<p class="note wide">Drag to rotate; pinch or scroll to zoom. Shift-drag to pan, arrows to rotate, Q/E to roll, +/− to zoom, Space to pause. Terminal objects use the native spatial camera; relationship artwork retains its own teaching geometry. Camera controls and notes affect this preview; source artwork remains unchanged.</p>
 </div>
 <div class="inspector-meta" id="sourceInfo">
 </div>
 </dialog>
 <!-- === Footer === -->
-<footer>Source-derived gallery. Review choices stay in this browser and can be exported. Geometric categories and conceptual roles are independent; native transition playback is not yet a Gallery object category. <span id="buildIdentity">Native Triangle renderer: 41fe6a16d6680d093bcb0066e669a4735ad8f205</span></footer>
+<footer>Source-derived gallery. Review choices stay in this browser and can be exported. Geometric categories and conceptual roles are independent; native transition playback is not yet a Gallery object category. <span id="buildIdentity">Native Triangle renderer: 017a8f444f60eb1d6a83b7c720983128d1ef2267</span></footer>
 <script>
 // Gallery UI source: catalogue and review controls live here. Rendering is
 // mounted through component-gallery-adapter.js; build_native_gallery_preview.py
@@ -413,7 +425,7 @@ const terminalIdentities=["Be","Do","Reason","Actuality","Possibility","Necessit
 const galleryRelationshipLabels={"Discrepancy":true,"Unfulfilled desire":true,"Tension":true,"Affective agency":true,"Activated agency":true,"Affective activation":true,"Readjustment":true,"Automatic responding":true,"Modulation":true,"Normative agency":true,"Justification":true,"Grounding":true,"Contingency":true,"Constraint":true,"Necessary truth":true,"Goal formation":true,"Self-concordance":true,"Preference":true,"Ambivalence":true,"Negative contrast":true,"Positive contrast":true,"Mastery":true,"Influence":true,"Interpersonal agency":true,"Autonomic regulation":true,"Interoception":true,"Conscious activation":true,"Strategizing":true,"Implementation":true,"Volition":true,"Consistent practice":true,"Habit formation":true,"Triggering":true,"Opportunity recognition":true,"Competition":true,"Threat detection":true};
 const thoughtsVisual={"relationLabels":{"Discrepancy":"Normative relation","Unfulfilled desire":"Attainment","Tension":"Alignment"}};
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sourceRevision":"41fe6a16d6680d093bcb0066e669a4735ad8f205"};
+const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sourceRevision":"017a8f444f60eb1d6a83b7c720983128d1ef2267"};
 /* Triangle component viewer transport, independent of the production stage.
  * The renderer page uses the canonical standalone Triangles runtime in
  * Applications/Triangles/src/components/, assembled by src/manifest.json.
