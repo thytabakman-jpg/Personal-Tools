@@ -22,8 +22,10 @@ DOCS = (
 SYMBOLS = {
     "Applications/Triangles/src/components/runtime/geometry.js":
         ("cameraVector", "project", "drawScene"),
+    "Applications/Triangles/src/components/runtime/object-geometry.js":
+        ("objectSpatialPainter",),
     "Applications/Triangles/src/components/runtime/terminal-objects.js":
-        ("terminalSpatialPainter", "reviewedTerminalGlyph", "terminalGlyph"),
+        ("reviewedTerminalGlyph", "terminalGlyph"),
     "Applications/Triangles/src/components/runtime/semantic-geometry.js":
         ("semanticSpec", "semanticProject"),
     "Applications/Triangles/src/components/runtime/animation.js": ("drawZoom", "draw"),
