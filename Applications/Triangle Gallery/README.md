@@ -11,7 +11,9 @@ This directory owns the **editable public Gallery presentation source**, not the
 ## Ownership and Authority
 
 - [Triangle Gallery.template](Triangle%20Gallery.template): page markup and assembly markers. Its pinned Git blob is checked against the qualified Triangle release receipt.
-- [Triangle Gallery Interface.js](Triangle%20Gallery%20Interface.js): catalogue, review state, cards, filters, inspector and animation loop. The native preview builder embeds it into the template before connecting the shared renderer. UI changes trigger Triangles qualification.
+- [Triangle Gallery Catalogue.js](Triangle%20Gallery%20Catalogue.js): authoritative ordered object records and category definitions. Change this file to change Gallery card order; dynamic groups retain source order.
+- [Triangle Gallery Review.js](Triangle%20Gallery%20Review.js): review status, persistence, controls and JSON export, embedded into the interface by the native preview builder.
+- [Triangle Gallery Interface.js](Triangle%20Gallery%20Interface.js): review state, cards, filters, inspector and animation loop. The preview builder injects the catalogue before embedding the interface. The native preview builder embeds it into the template before connecting the shared renderer. UI changes trigger Triangles qualification.
 - [Triangle Gallery Base.css](Triangle%20Gallery%20Base.css): shared base styles and native component host sizing, embedded into each qualified native Gallery page by the native preview builder. Changes trigger Triangles qualification.
 - [Triangle Gallery Presentation.css](Triangle%20Gallery%20Presentation.css): Gallery-only presentation CSS, copied unchanged to the existing public root URL by the [site builder](../../docs/Build%20Library%20Site.py).
 - [Build Triangle Gallery.py](Build%20Triangle%20Gallery.py): validates `docs/Triangles/release.json`, the three qualified Triangle artifacts, template hash and component endpoint, then produces the existing `Triangle Gallery.html` public route.
