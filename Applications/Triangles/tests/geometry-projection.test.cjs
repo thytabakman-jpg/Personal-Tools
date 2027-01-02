@@ -11,10 +11,16 @@ function extract(start, end) {
   assert.ok(a >= 0 && b > a, 'production function boundaries exist: ' + start);
   return source.slice(a, b);
 }
-const rotation = (v, axis, angle) => {
-  const [x, y, z] = v, c = Math.cos(angle), s = Math.sin(angle);
-  return axis[0] ? [x, y*c-z*s, y*s+z*c] : [x*c+z*s, y, -x*s+z*c];
-};
+// Evaluate the production rotation implementation, not a simplified test double.
+// A private duplicate could conceal a regression in the shared motion engine.
+const motionSource = fs.readFileSync(path.join(__dirname, '../src/components/runtime/state.js'), 'utf8');
+const motionStart = motionSource.indexOf('function motionRotateVector(');
+const motionEnd = motionSource.indexOf('// Arc-length sampler', motionStart);
+assert.ok(motionStart >= 0 && motionEnd > motionStart, 'production rotation boundaries exist');
+const motionContext = {};
+vm.createContext(motionContext);
+vm.runInContext(motionSource.slice(motionStart, motionEnd), motionContext);
+const rotation = motionContext.motionRotateVector;
 const context = {
   motionRotateVector: rotation, parentTumbleAngle: 0, parentSpinAngle: 0,
   sceneScale: () => 120, stageCentreY: () => 250, W: 800,
@@ -60,4 +66,28 @@ test('rotation preserves world-space distance before perspective', () => {
   for(const c of [{yaw:0,pitch:0},{yaw:.8,pitch:-.5},{yaw:-1.2,pitch:.4}]) {
     close(norm(context.cameraVector(v,c)),norm(v));
   }
+});
+
+test('shared production rotation preserves norm for all principal axes', () => {
+  const v=[.27,-.64,.91], norm=Math.hypot(...v);
+  for(const axis of [[1,0,0],[0,1,0],[0,0,1]]) {
+    for(const angle of [-2.4,-.8,0,.6,2.1]) {
+      const rotated=rotation(v,axis,angle);
+      close(Math.hypot(...rotated),norm);
+      for(const value of rotated) assert.ok(Number.isFinite(value));
+    }
+  }
+});
+test('camera parent spin and tumble use the shared rotation implementation', () => {
+  const v=[.2,.6,-.4], camera={yaw:.4,pitch:-.3};
+  context.parentTumbleAngle=.7;
+  context.parentSpinAngle=-.9;
+  const actual=context.cameraVector(v,camera);
+  let expected=rotation(v,[1,0,0],.7);
+  expected=rotation(expected,[0,1,0],.9);
+  expected=rotation(expected,[0,1,0],-.4);
+  expected=rotation(expected,[1,0,0],-.3);
+  actual.forEach((n,i)=>close(n,expected[i]));
+  context.parentTumbleAngle=0;
+  context.parentSpinAngle=0;
 });
