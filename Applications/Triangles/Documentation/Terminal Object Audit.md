@@ -81,6 +81,58 @@ The zero-dependency terminal contract test covers invalid geometry, strict
 distance ordering, endpoint clamping and finite intermediate samples. This
 tests mathematical integrity, not visual or live publication quality.
 
+## Stage 4: individual source review, all 27 identities
+
+This is a **source-level review**, not a claim that 27 objects have passed
+visual inspection in a browser or OBS. Each identity was traced to its
+existing family case and checked for its distinct conceptual/geometry
+intent. The executable contract test verifies exactly one reviewed case
+per identity. No generic artwork substitutions are permitted.
+
+| Identity | Owner | Individual geometry/concept review | Outcome |
+|---|---|---|---|
+| Be | Concepts | Current/ideal anchor separation; ring depth | Retain two anchors and discrepancy |
+| Do | Concepts | Gate, actor and directed route | Retain gate between actor and outcome |
+| Reason | Concepts | Two premises converge into conclusion | Retain premise colour and distinctness |
+| Actuality | Concepts | Single volumetric realised state | Retain three orthogonal meridians |
+| Possibility | Concepts | Three uncommitted modal branches | Retain unselected endpoints |
+| Necessity | Concepts | Invariant repeated across contexts | Retain context depth |
+| Desire | Concepts | Attraction route and weaker impulses | Remove redundant cycle of normalised progress |
+| Goal | Concepts | Goal target, forming shell, travel | Retain goal versus desire distinction |
+| Value | Concepts | Faceted depth-sorted guiding crystal | Retain normal-based lighting |
+| Pleasant | Experience | Positive end of valence field | Retain distinct polarity |
+| Unpleasant | Experience | Negative end of valence field | Retain distinct polarity |
+| Neutral | Experience | Neutral midpoint of valence field | Retain midpoint marker |
+| Self | Experience | Focal agent with peripheral directions | Retain self-reference |
+| Situation | Experience | Actor, barrier, detour and outcome | Retain obstacle and detour |
+| Others | Experience | Two agents with reciprocal routes | Retain plural reciprocity |
+| Neural | Experience | Connected neuron and bent axon | Sheath alignment repaired in prior Stage 4 commit |
+| Bodily | Experience | Five spatial physiological channels | Clamp negative/inverted radial excursions |
+| Felt | Experience | Subjective intensity within awareness | Retain distinct subjective field |
+| Choice | Experience | Modal fork with one committed option | Retain distinction from Possibility |
+| Planning | Actions | Anticipated dashed route | Retain shared XYZ distance model |
+| Execution | Actions | Completed route and moving agent | Retain shared XYZ distance model |
+| Context | Actions | Distributed context and focal response | Retain contextual anchors |
+| Repetition | Actions | Three separated episodes | Retain independent episode phases |
+| Automaticity | Actions | Cue and rapid learned response | Retain cue-first ordering |
+| Orienting | Actions | Attention moves, agent stays | Retain stationary agent |
+| Approach | Actions | Agent travels toward stimulus | Retain moving agent |
+| Defence | Actions | Six organism-threat responses | Retain six distinct stable poses |
+
+**Cross-object checks:** All 27 have one case owner; Pleasant, Unpleasant
+and Neutral share one authored valence case without losing their individual
+identities. Shared XYZ arc length and modal/context/defence models have
+contract tests. The Desire motion cleanup avoids a redundant wrap of an
+already normalised phase. The Bodily channel radius is now bounded away
+from negative/inverted radial geometry. Neural myelin follows its bent
+axon from the preceding repair.
+
+**Not yet visually certified:** rotated native-camera views, miniature
+legibility, expanded views, reduced-motion screenshots, Gallery parity and
+OBS for every identity. These require actual rendered visual inspection,
+not a source-level assertion. Treat any visual grade as pending until
+those checks are performed.
+
 ## Individual geometry repair: Neural
 
 The Neural identity retains its authored dendrites, soma, hillock, axon,
