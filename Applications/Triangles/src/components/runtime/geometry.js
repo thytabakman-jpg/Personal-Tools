@@ -784,6 +784,37 @@ function paintSceneLabels(k,pts,labelItems,interactive,localEdgeHits,departAlpha
             ctx.save();ctx.globalAlpha*=Math.min(1,departAlpha/Math.max(labelAlpha,1e-6));renderSceneLabel(a);ctx.restore();
         }
 }
+// Relationship painter owns edge highlights, glyphs and relationship-label candidates.
+// Hit boxes and labels share the same projected endpoints as the coloured core.
+function paintSceneRelationships(k,pts,centre,relationshipsByNode,edgeClearances,camera,scale,interactive,localEdgeHits,labelItems){
+        for (let i = 0; i < pts.length; i++) {
+            const a = pts[i], b = pts[(i + 1) % pts.length], mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = mx - centre.x, dy = my - centre.y, d = Math.hypot(dx, dy) || 1;
+            const record=sceneRelationship(relationshipsByNode,a,b);
+            if(!record)continue;
+            const label=record.label,displayLabel=k==='Thoughts'?(thoughtsVisual.relationLabels[label]||label):label,fs=W<500?10:12;
+            const hot=hoverRelation===label||selectedRelation===label||triangleKeySelection==='relation:'+label;
+            // Paint selection underneath the glyph so no highlight crosses its strokes.
+            if (selectedRelation === label || hoverRelation === label) {
+                ctx.save();
+                ctx.globalAlpha *= selectedRelation === label ? .92 : .58;
+                ctx.strokeStyle = selectedRelation === label ? '#f4fbff' : '#9ddcf5';
+                ctx.lineWidth = selectedRelation === label ? 4.2 : 3.2;
+                ctx.lineCap = 'round';
+                ctx.shadowColor = '#b7e7ff';
+                ctx.shadowBlur = selectedRelation === label ? 13 : 8;
+                for(const [from,to] of relationshipEdgeSegments(a,b,edgeClearances[i])){ctx.beginPath();ctx.moveTo(from.x,from.y);ctx.lineTo(to.x,to.y);ctx.stroke();}
+                ctx.restore();
+            }
+            const tile=k==='Thoughts'&&label==='Discrepancy'?drawThoughtsProductTile(a,b,hot,camera.zoom*scale):drawRelationGlyph(k,record,a,b,hot,camera.zoom*scale);
+            if(interactive&&tile)localEdgeHits.push({...tile,label,a:record.a,b:record.b,p1:a,p2:b,keyboardVisible:true});
+            // Continuous outward displacement, including edge-on orientations.
+            const norm=Math.sqrt(dx*dx+dy*dy+16);
+            const lx=mx+dx/norm*24,ly=my+dy/norm*24;
+            labelItems.push({id:'edge:'+label,kind:'edge',label:displayLabel,offset:tile?tile.hh+13:13,fs,weight:500,x:lx,y:ly,ax:mx,ay:my,color:'#a2bbd2',visible:links,record,p1:a,p2:b});
+
+        }
+}
+
 // AI CONTRACT: top-level scene compositor and hit-registration owner.
 // k selects a semantic space; camera is the production camera object.
 // opts.override supplies already projected points; otherwise coords(k,camera)
@@ -821,32 +852,7 @@ function drawScene(k, camera, opts = {}) {
     if (detail > 0) {
         ctx.save();
         ctx.globalAlpha *= detail;
-        for (let i = 0; i < pts.length; i++) {
-            const a = pts[i], b = pts[(i + 1) % pts.length], mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = mx - centre.x, dy = my - centre.y, d = Math.hypot(dx, dy) || 1;
-            const record=sceneRelationship(relationshipsByNode,a,b);
-            if(!record)continue;
-            const label=record.label,displayLabel=k==='Thoughts'?(thoughtsVisual.relationLabels[label]||label):label,fs=W<500?10:12;
-            const hot=hoverRelation===label||selectedRelation===label||triangleKeySelection==='relation:'+label;
-            // Paint selection underneath the glyph so no highlight crosses its strokes.
-            if (selectedRelation === label || hoverRelation === label) {
-                ctx.save();
-                ctx.globalAlpha *= selectedRelation === label ? .92 : .58;
-                ctx.strokeStyle = selectedRelation === label ? '#f4fbff' : '#9ddcf5';
-                ctx.lineWidth = selectedRelation === label ? 4.2 : 3.2;
-                ctx.lineCap = 'round';
-                ctx.shadowColor = '#b7e7ff';
-                ctx.shadowBlur = selectedRelation === label ? 13 : 8;
-                for(const [from,to] of relationshipEdgeSegments(a,b,edgeClearances[i])){ctx.beginPath();ctx.moveTo(from.x,from.y);ctx.lineTo(to.x,to.y);ctx.stroke();}
-                ctx.restore();
-            }
-            const tile=k==='Thoughts'&&label==='Discrepancy'?drawThoughtsProductTile(a,b,hot,camera.zoom*scale):drawRelationGlyph(k,record,a,b,hot,camera.zoom*scale);
-            if(interactive&&tile)localEdgeHits.push({...tile,label,a:record.a,b:record.b,p1:a,p2:b,keyboardVisible:true});
-            // Continuous outward displacement, including edge-on orientations.
-            const norm=Math.sqrt(dx*dx+dy*dy+16);
-            const lx=mx+dx/norm*24,ly=my+dy/norm*24;
-            labelItems.push({id:'edge:'+label,kind:'edge',label:displayLabel,offset:tile?tile.hh+13:13,fs,weight:500,x:lx,y:ly,ax:mx,ay:my,color:'#a2bbd2',visible:links,record,p1:a,p2:b});
-
-        }
+        paintSceneRelationships(k,pts,centre,relationshipsByNode,edgeClearances,camera,scale,interactive,localEdgeHits,labelItems);
         paintSceneNodes(pts,exclude,scale,interactive);
         collectSceneNodeLabels(pts,centre,exclude,departAlpha,labelItems);
         ctx.restore(); // detail geometry
