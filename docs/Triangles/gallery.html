@@ -1,19 +1,10 @@
 <!--
-  Triangle Gallery.template
-  -------------------------
-  Template used by Build Triangle Gallery.py to produce the public
-  3D Object Gallery for My Drawing Library.
-
-  Organisation:
-  - Base styles live in Triangle Gallery Base.css; page and inspector markup follow.
-  - The script defines catalogue and state, cards and filters, inspector controls,
-    then the animation loop. Native painting is supplied by the Triangles component.
-  - build_native_gallery_preview.py replaces specific markup and script snippets.
-    Update that builder and its template blob when changing those boundaries.
-
-  Build placeholders (must be preserved exactly):
-  - PUBLIC_TRIANGLE_RENDERER marker  ← injected renderer code
-  - SOURCE_DIGEST marker            ← SHA-256 of the injected renderer
+  Gallery page markup. Triangle Gallery Interface.js owns behaviour;
+  Triangle Gallery Base.css owns shared styles.
+  build_native_gallery_preview.py assembles the qualified page, and
+  Build Triangle Gallery.py attaches public-only presentation.
+  Preserve the style, interface and source identity assembly markers.
+  Page order: header and toolbar, grid, inspector, footer, script.
 -->
 <!doctype html><html lang="en-CA"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Triangle Object Gallery</title><style>
 /* Shared qualified Gallery styles. Embedded by build_native_gallery_preview.py.
@@ -30,7 +21,7 @@ body {
   color:#eaf3ff;
   font:14px system-ui,sans-serif
 }
-/* === Layout === */
+/* === Header, navigation and shared controls === */
 header {
   position:sticky;
   top:0;
@@ -67,6 +58,30 @@ button[aria-pressed=true] {
 input {
   width:min(300px,100%)
 }
+/* === Shared select, textarea and toolbar controls === */
+select,textarea {
+  font:inherit;
+  background:#182b40;
+  color:#eaf3ff;
+  border:1px solid #40566f;
+  border-radius:6px;
+  padding:8px
+}
+select {
+  max-width:100%
+}
+.toolbar {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:7px
+}
+.toolbar input[type=search] {
+  flex:1;
+  min-width:135px
+}
+
+/* === Main grid === */
 main {
   max-width:1440px;
   margin:auto;
@@ -107,37 +122,12 @@ main {
   font-size:12px;
   margin:6px 0
 }
-footer {
-  padding:20px;
-  color:#a1b5ca
-}
 button:focus-visible {
   outline:2px solid #c3dfff
 }
 
 .card[hidden] {
   display:none!important
-}
-select,textarea {
-  font:inherit;
-  background:#182b40;
-  color:#eaf3ff;
-  border:1px solid #40566f;
-  border-radius:6px;
-  padding:8px
-}
-select {
-  max-width:100%
-}
-.toolbar {
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:7px
-}
-.toolbar input[type=search] {
-  flex:1;
-  min-width:135px
 }
 /* === Card Controls === */
 .card-controls {
@@ -253,6 +243,11 @@ dialog::backdrop {
   outline:2px solid #c3dfff
 }
 body:not(.review-mode) .review-only {display:none!important}
+/* === Footer === */
+footer {
+  padding:20px;
+  color:#a1b5ca
+}
 /* === Responsive === */
 @media(max-width:520px) {
   header {
@@ -400,22 +395,19 @@ nav button {
 </div>
 </dialog>
 <!-- === Footer === -->
-<footer>Source-derived gallery. Review choices stay in this browser and can be exported. Native transition playback remains pending. <span id="buildIdentity">Native Triangle renderer: 68bd7a83c645da2ed13885d1620a2d4d6b7a179a</span></footer>
+<footer>Source-derived gallery. Review choices stay in this browser and can be exported. Native transition playback remains pending. <span id="buildIdentity">Native Triangle renderer: 08f0a350984ef3255a319de4a433ba1784ba6078</span></footer>
 <script>
 // Gallery UI source: catalogue and review controls live here. Rendering is
-// installed by Triangles/tools/build_native_gallery_preview.py; edit native
-// object geometry in Triangles/src/components/runtime, not this template.
+// mounted through component-gallery-adapter.js; build_native_gallery_preview.py
+// embeds the native transport and catalogue metadata. Geometry lives in Triangles/src/components/runtime.
 'use strict';
 // === Constants & Initial State ===
-let previewGyroYaw=0,previewGyroPitch=0;
-let ctx,W=400,H=300,isGyroPhase=0,isGyroPrecession=0,parentSpinAngle=0,parentTumbleAngle=0,parentRockPhase=0,padPhase=0,feelingsGyroSpinAngle=0,feelingsGyroPrecessionAngle=0,tumbleSpeed=3;
-const reduced=false,spin=true,affectDemoPaused=false,links=true,axisValues={Valence:50,Arousal:50,Dominance:50};
 const data={"root":{"nodes":["Thoughts","Feelings","Behaviours"],"relationships":[{"a":"Thoughts","b":"Feelings","label":"Appraisal"},{"a":"Feelings","b":"Behaviours","label":"Affective feedback"},{"a":"Behaviours","b":"Thoughts","label":"Direction"}]},"Thoughts":{"nodes":["Ought","Is","Want"],"relationships":[{"a":"Ought","b":"Is","label":"Discrepancy"},{"a":"Is","b":"Want","label":"Unfulfilled desire"},{"a":"Want","b":"Ought","label":"Tension"}]},"Feelings":{"nodes":["Valence","Dominance","Arousal"],"relationships":[{"a":"Valence","b":"Dominance","label":"Affective agency"},{"a":"Dominance","b":"Arousal","label":"Activated agency"},{"a":"Arousal","b":"Valence","label":"Affective activation"}]},"Behaviours":{"nodes":["Intentional","Habitual","Reactive"],"relationships":[{"a":"Intentional","b":"Habitual","label":"Readjustment"},{"a":"Habitual","b":"Reactive","label":"Automatic responding"},{"a":"Reactive","b":"Intentional","label":"Modulation"}]},"Ought":{"nodes":["Be","Do","Reason"],"relationships":[{"a":"Be","b":"Do","label":"Normative agency"},{"a":"Do","b":"Reason","label":"Justification"},{"a":"Reason","b":"Be","label":"Grounding"}]},"Is":{"nodes":["Actuality","Possibility","Necessity"],"relationships":[{"a":"Actuality","b":"Possibility","label":"Contingency"},{"a":"Possibility","b":"Necessity","label":"Constraint"},{"a":"Necessity","b":"Actuality","label":"Necessary truth"}]},"Want":{"nodes":["Desire","Goal","Value"],"relationships":[{"a":"Desire","b":"Goal","label":"Goal formation"},{"a":"Goal","b":"Value","label":"Self-concordance"},{"a":"Value","b":"Desire","label":"Preference"}]},"Valence":{"nodes":["Pleasant","Unpleasant","Neutral"],"relationships":[{"a":"Pleasant","b":"Unpleasant","label":"Ambivalence"},{"a":"Unpleasant","b":"Neutral","label":"Negative contrast"},{"a":"Neutral","b":"Pleasant","label":"Positive contrast"}]},"Dominance":{"nodes":["Self","Situation","Others"],"relationships":[{"a":"Self","b":"Situation","label":"Mastery"},{"a":"Situation","b":"Others","label":"Influence"},{"a":"Others","b":"Self","label":"Interpersonal agency"}]},"Arousal":{"nodes":["Neural","Bodily","Felt"],"relationships":[{"a":"Neural","b":"Bodily","label":"Autonomic regulation"},{"a":"Bodily","b":"Felt","label":"Interoception"},{"a":"Felt","b":"Neural","label":"Conscious activation"}]},"Intentional":{"nodes":["Choice","Planning","Execution"],"relationships":[{"a":"Choice","b":"Planning","label":"Strategizing"},{"a":"Planning","b":"Execution","label":"Implementation"},{"a":"Execution","b":"Choice","label":"Volition"}]},"Habitual":{"nodes":["Context","Repetition","Automaticity"],"relationships":[{"a":"Context","b":"Repetition","label":"Consistent practice"},{"a":"Repetition","b":"Automaticity","label":"Habit formation"},{"a":"Automaticity","b":"Context","label":"Triggering"}]},"Reactive":{"nodes":["Orienting","Approach","Defence"],"relationships":[{"a":"Orienting","b":"Approach","label":"Opportunity recognition"},{"a":"Approach","b":"Defence","label":"Competition"},{"a":"Defence","b":"Orienting","label":"Threat detection"}]}};
-const TERMINAL_MOTION_SCALE={"Be":true,"Do":true,"Reason":true,"Actuality":true,"Possibility":true,"Necessity":true,"Desire":true,"Goal":true,"Value":true,"Pleasant":true,"Unpleasant":true,"Neutral":true,"Self":true,"Situation":true,"Others":true,"Neural":true,"Bodily":true,"Felt":true,"Choice":true,"Planning":true,"Execution":true,"Context":true,"Repetition":true,"Automaticity":true,"Orienting":true,"Approach":true,"Defence":true};
-const RELATION_GLYPH_PATHS={"Discrepancy":true,"Unfulfilled desire":true,"Tension":true,"Affective agency":true,"Activated agency":true,"Affective activation":true,"Readjustment":true,"Automatic responding":true,"Modulation":true,"Normative agency":true,"Justification":true,"Grounding":true,"Contingency":true,"Constraint":true,"Necessary truth":true,"Goal formation":true,"Self-concordance":true,"Preference":true,"Ambivalence":true,"Negative contrast":true,"Positive contrast":true,"Mastery":true,"Influence":true,"Interpersonal agency":true,"Autonomic regulation":true,"Interoception":true,"Conscious activation":true,"Strategizing":true,"Implementation":true,"Volition":true,"Consistent practice":true,"Habit formation":true,"Triggering":true,"Opportunity recognition":true,"Competition":true,"Threat detection":true};
+const terminalIdentities=["Be","Do","Reason","Actuality","Possibility","Necessity","Desire","Goal","Value","Pleasant","Unpleasant","Neutral","Self","Situation","Others","Neural","Bodily","Felt","Choice","Planning","Execution","Context","Repetition","Automaticity","Orienting","Approach","Defence"];
+const galleryRelationshipLabels={"Discrepancy":true,"Unfulfilled desire":true,"Tension":true,"Affective agency":true,"Activated agency":true,"Affective activation":true,"Readjustment":true,"Automatic responding":true,"Modulation":true,"Normative agency":true,"Justification":true,"Grounding":true,"Contingency":true,"Constraint":true,"Necessary truth":true,"Goal formation":true,"Self-concordance":true,"Preference":true,"Ambivalence":true,"Negative contrast":true,"Positive contrast":true,"Mastery":true,"Influence":true,"Interpersonal agency":true,"Autonomic regulation":true,"Interoception":true,"Conscious activation":true,"Strategizing":true,"Implementation":true,"Volition":true,"Consistent practice":true,"Habit formation":true,"Triggering":true,"Opportunity recognition":true,"Competition":true,"Threat detection":true};
 const thoughtsVisual={"relationLabels":{"Discrepancy":"Normative relation","Unfulfilled desire":"Attainment","Tension":"Alignment"}};
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sourceRevision":"68bd7a83c645da2ed13885d1620a2d4d6b7a179a"};
+const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sourceRevision":"08f0a350984ef3255a319de4a433ba1784ba6078"};
 /* Triangle component viewer transport, independent of the production stage.
  * The renderer page uses the canonical standalone Triangles runtime in
  * Applications/Triangles/src/components/, assembled by src/manifest.json.
@@ -429,6 +421,7 @@ const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sou
   const METHODS = new Set(['setState', 'play', 'pause', 'seek', 'resize', 'step']);
   let serial = 0;
 
+  // === Inputs and validation ===
   function mount({ element, componentId, sourceUrl, sourceRevision, initialState = {}, mode = 'object' }) {
     if (!(element instanceof HTMLElement)) throw new TypeError('mount.element must be an HTMLElement');
     if (typeof componentId !== 'string' || !componentId.trim()) throw new TypeError('componentId is required');
@@ -439,6 +432,7 @@ const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sou
     if (url.protocol !== 'https:' && !(url.protocol === 'http:' && url.hostname === 'localhost')) {
       throw new TypeError('Only HTTPS or local development renderer URLs are allowed');
     }
+    // === Frame creation and instance state ===
     const token = 'triangle-view-' + (++serial);
     url.searchParams.set('componentId', componentId);
     url.searchParams.set('revision', sourceRevision);
@@ -453,6 +447,7 @@ const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sou
     let disposed = false;
     const pending = [];
     let lastError = null;
+    // === Protocol handshake and commands (component-native-bridge.js) ===
     function fail(message) {
       if (lastError) return;
       lastError = message;
@@ -492,6 +487,7 @@ const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sou
     url.searchParams.set('token', token);
     frame.src = url.href;
     element.appendChild(frame);
+    // === Public controller and disposal ===
     return Object.freeze({
       setState: state => send('setState', state),
       play: () => send('play'),
@@ -524,6 +520,8 @@ const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sou
 (function(root){
   'use strict';
   const views=new WeakMap();
+
+  // === Identity mapping ===
   function nativeId(r){
     switch(r.kind){
       case 'triangle':return 'space:'+r.key;
@@ -536,6 +534,7 @@ const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sou
       default:throw Error('No canonical viewer identity: '+r.kind);
     }
   }
+  // === Mount and state forwarding (component-transport.js) ===
   function mount(host,record,options){
     const id=nativeId(record);
     const controller=root.TriangleComponentTransport.mount({element:host,componentId:id,
@@ -558,6 +557,7 @@ const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sou
     }
     return {id,sourceUrl:options.sourceUrl,sourceRevision:options.sourceRevision,controller,render,dispose(){controller.dispose();}};
   }
+  // === Render lifecycle and disposal ===
   function render(record,time,options){
     const host=record.canvas,id=nativeId(record);
     let view=views.get(host);
@@ -583,8 +583,8 @@ const recs=[
  {name:'The Four',kind:'tetra',cats:['Shapes & Layers','Terminal Objects']},
  {name:'Feelings · PAD',kind:'pad',cats:['Shapes & Layers','Lines & Artwork']},
  ...['Valence','Arousal','Dominance'].map(name=>({name,kind:'axis',key:name,cats:['Lines & Artwork','Ends','Terminal Objects']})),
- ...Object.keys(TERMINAL_MOTION_SCALE).map(name=>({name,kind:'glyph',key:name,cats:['Terminal Objects','Ends']})),
- ...Object.entries(data).flatMap(([space,d])=>d.relationships.filter(e=>RELATION_GLYPH_PATHS[e.label]&&space!=='root').map(edge=>({name:thoughtsVisual.relationLabels[edge.label]||edge.label,kind:'relation',edge,space,cats:['Lines & Artwork','Labels & Colours']})))
+ ...terminalIdentities.map(name=>({name,kind:'glyph',key:name,cats:['Terminal Objects','Ends']})),
+ ...Object.entries(data).flatMap(([space,d])=>d.relationships.filter(e=>galleryRelationshipLabels[e.label]&&space!=='root').map(edge=>({name:thoughtsVisual.relationLabels[edge.label]||edge.label,kind:'relation',edge,space,cats:['Lines & Artwork','Labels & Colours']})))
 ];
 const visible=new Set(),cards=[],grid=document.querySelector('#grid'),nav=document.querySelector('#filters'),query=document.querySelector('#query');
 const $=id=>document.getElementById(id);
@@ -608,7 +608,7 @@ function rotateKey(r,key){
  else return false;
  return true;
 }
-const sourceName=r=>r.kind==='gyro'||r.kind==='tetra'?'semantic-geometry.js':r.kind==='pad'||r.kind==='axis'?'pad.js':'geometry.js';
+const sourceName=r=>r.kind==='glyph'?'terminal-objects.js':r.kind==='gyro'||r.kind==='tetra'?'semantic-geometry.js':r.kind==='pad'||r.kind==='axis'?'pad.js':'geometry.js';
 const defaults = () => ({
   yaw: 0, pitch: 0, roll: 0, zoom: 1, panX: 0, panY: 0,
   speed: 1, time: 0, paused: false
@@ -630,7 +630,7 @@ for(const r of recs){
  const card=document.createElement('article');card.className='card';card.record=r;r.card=card;
  const heading=document.createElement('h2');heading.textContent=r.name;
  const caption=document.createElement('p');caption.textContent=kindNames[r.kind];
- const canvas=document.createElement('div');canvas.className='viewport';canvas.tabIndex=0;canvas.setAttribute('aria-label',r.name+' animated preview. Drag or use arrow keys to rotate; Enter to inspect.');r.canvas=canvas;r.ctx=null;
+ const canvas=document.createElement('div');canvas.className='viewport';canvas.tabIndex=0;canvas.setAttribute('aria-label',r.name+' animated preview. Drag or use arrow keys to rotate; Enter to inspect.');r.canvas=canvas;
  let cardDrag=null,dragged=false;
  canvas.addEventListener('pointerdown',e=>{dragged=false;if(e.button!==0)return;cardDrag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});
  canvas.addEventListener('pointermove',e=>{if(!cardDrag)return;const dx=e.clientX-cardDrag.x,dy=e.clientY-cardDrag.y;if(!dragged&&Math.hypot(dx,dy)<3)return;dragged=true;orbit(r,dx*.012,dy*.008);cardDrag={x:e.clientX,y:e.clientY};drawCard(r)});
@@ -659,7 +659,7 @@ $('globalSpeed').onchange=()=>globalRate=Number($('globalSpeed').value);
 $('exportReview').onclick=()=>{const payload={version:2,records:cards.filter(r=>r.status!=='none'||r.notes).map(r=>({id:r.id,name:r.name,status:r.status,notes:r.notes,source:sourceName(r)}))};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='triangle-object-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 query.value=new URLSearchParams(location.search).get('q')||'';
 window.gallerySetFilter=(category,search,status)=>{if(categories.includes(category))filter=category;query.value=search||'';$('statusFilter').value=({ok:'good',del:'hide',fix:'fix',none:'none'})[status]||'';update();syncUrl()};update();
-const dialog=$('inspector'),inspectCanvas=$('inspectCanvas'),inspectCtx=null;let inspectorOpener=null;
+const dialog=$('inspector'),inspectCanvas=$('inspectCanvas');let inspectorOpener=null;
 // === Inspector: selection, timeline, camera, and review controls ===
 function syncInspector(){
  if(!selected)return;const r=selected;
@@ -693,15 +693,14 @@ inspectCanvas.addEventListener('pointerup',()=>drag=null);inspectCanvas.addEvent
 inspectCanvas.addEventListener('wheel',e=>{if(!selected)return;e.preventDefault();selected.zoom=clamp(selected.zoom*Math.exp(-e.deltaY*.001),.5,2.5);syncInspector();drawInspector()},{passive:false});
 inspectCanvas.addEventListener('keydown',e=>{if(!selected)return;const r=selected;if(e.key===' '){pauseSelected()}else if(e.key==='+'||e.key==='='){r.zoom=clamp(r.zoom+.1,.5,2.5)}else if(e.key==='-'){r.zoom=clamp(r.zoom-.1,.5,2.5)}else if(!rotateKey(r,e.key))return;e.preventDefault();syncInspector();drawInspector()});
 // === Renderer navigation map ===
-// draw(r, t): shared canvas entry point for gallery cards and inspector.
+// draw(r, t): shared native component entry point for cards and inspector.
 // drawCard(r): renders an individual gallery preview.
 // drawInspector(): renders the selected object in the enlarged inspector.
 // tick(now): advances animation and refreshes visible previews.
 // The canonical renderer is injected by build_native_gallery_preview.py.
 function draw(r,t){NativeTriangleGallery.render(r,t,nativeOptions);}
-
 function drawCard(r){draw(r,r.time)}
-function drawInspector(){if(!selected||!dialog.open)return;draw({...selected,canvas:inspectCanvas,ctx:inspectCtx},selected.time)}
+function drawInspector(){if(!selected||!dialog.open)return;draw({...selected,canvas:inspectCanvas},selected.time)}
 let last=0,previous=null;window.galleryStats={frames:0,errors:[]};
 function tick(now){
  if(now-last>=32){
