@@ -2161,7 +2161,7 @@ body[data-presentation-display="true"] #dimensionPanel .ought-object-svg { backg
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-standalone-source" content="f42371ab4fea4475fac3152fa446d5935914332e"/>
+<meta name="triangle-standalone-source" content="7ed7aaa05f88b892c86e63fb69d1afd660e3e82e"/>
 </head>
 <body><script>if(new URLSearchParams(location.search).get("obs")==="1")document.body.dataset.obsOutput="true";</script>
   <!-- Set the initial workspace before rendering; OBS retains the Triangle surface. -->
@@ -7080,7 +7080,7 @@ function paintTerminalConcepts(state){
    // five overlapping paths that read as a tangled cable.
    const primary=[a,[-.25,.18,-.18],[.22,.12,.13],b];
    spatialLoop(b,.28,'yz',.22);
-   beamPath(primary,.86,1.65);seek(primary,reduced?1:cyc(v),c,.09);
+   beamPath(primary,.86,1.65);seek(primary,reduced?1:v,c,.09);
    for(const y of [-.35,.35]){
     const q=[-.12,y,.05];spatialLine(a,q,.23,1);arrow(q,b,.25,1);
    }
@@ -7254,10 +7254,22 @@ function paintTerminalExperience(state){
    // Separate sheath internodes, with visible unmyelinated Ranvier gaps.
    // Small paired contours imply thickness without false ring connections.
    const axonDistances=terminalArcDistances(axon);
+   // Sheath boundaries are authored as X positions on the axon. Locate
+   // each boundary on its actual XYZ segment rather than treating X as
+   // cumulative arc length (which drifts on a bent axon).
+   const axonAtX=x=>{
+    for(let i=1;i<axon.length;i++){
+     const a=axon[i-1],b=axon[i];
+     if(x>=a[0]&&x<=b[0])return lerp(a,b,(x-a[0])/(b[0]-a[0]));
+    }
+    throw new RangeError('Neural sheath boundary outside axon');
+   };
    for(const [start,end] of [[.08,.22],[.28,.41],[.47,.59]]){
-    const at=x=>actionSpatialPoint(axon,axonDistances,terminalProgress((x-.07)/(.74-.07)));
-    const p=at(start),q=at(end),mid=lerp(p,q,.5);
-    spatialPath([p,mid,q],.95,4.1);
+    const p=axonAtX(start),q=axonAtX(end);
+    // Sample each crossed polyline vertex so the sheath follows the axon
+    // instead of cutting diagonally across its bends.
+    const sheath=[p,...axon.filter(v=>v[0]>start&&v[0]<end),q];
+    spatialPath(sheath,.95,4.1);
     spatialNode(p,.028,.45);spatialNode(q,.028,.45);
    }
    const terminal=[
@@ -7282,7 +7294,7 @@ function paintTerminalExperience(state){
    // Bodily activation propagates through spatial physiological channels.
    const phase=reduced?.72:cyc(t*.22),amp=.10+.25*f;
    const channels=Array.from({length:5},(_,j)=>Array.from({length:25},(_,i)=>{
-    const u=i/24,theta=j*2*pi/5,rad=.24+amp*Math.sin(pi*u)*Math.sin(5*pi*u-t);
+    const u=i/24,theta=j*2*pi/5,rad=Math.max(.04,.24+amp*Math.sin(pi*u)*Math.sin(5*pi*u-t));
     return [-.82+1.64*u,rad*Math.cos(theta),rad*Math.sin(theta)];
    }));
    channels.forEach((p,j)=>{beamPath(p,j===0?.95:.38,j===0?1.6:1.1);seek(p,phase,c,.085,j===0?.95:.45);});
