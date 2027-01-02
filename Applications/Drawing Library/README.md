@@ -7,6 +7,7 @@ This folder owns the editable Drawing Library site build entry point. The canoni
 - [Build Library Site.py](Build%20Library%20Site.py) builds the complete site into a new isolated output directory. It does not modify canonical artwork or the source checkout.
 - [docs/Build Library Site.py](../../docs/Build%20Library%20Site.py) is a compatibility command wrapper for existing workflows, tests and local commands; it is not a second editable builder.
 - [Publish Drawing Library](../../.github/workflows/publish-drawing-library.yml) retains the existing public URLs and publication pipeline.
+- The read-only [Inventory Library tool](tools/Inventory%20Library%20v1.py) is now application-owned; the former `docs/Inventory Library v1.py` command remains a compatibility entry point. Other development tools have not yet moved.
 - [Machine-readable source ownership](source-ownership.json) records current canonical locations, published URL contracts, proposed destinations and migration status. Its pending entries are a plan, not permission to edit future paths or evidence of a completed move.
 - [Living architecture plan](../../Infrastructure/Visual%20Operations/Visual%20Sites%20Architecture%20Living%20Plan.md) records the remaining source grouping and release-isolation work.
 
