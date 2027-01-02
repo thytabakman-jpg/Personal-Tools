@@ -1046,7 +1046,7 @@ for(const item of ITEMS){
   jump.add(new Option(`${item.title} ${displayName(item)}`,item.file));
 }
 jump.prepend(new Option('Jump to drawing...',''));jump.value='';
-for(const tab of TABS){const b=el('button','filter-btn',tab.label);b.type='button';b.setAttribute('role','tab');b.dataset.tab=tab.id;b.onclick=()=>{active=tab.id;render()};(tab.id.startsWith('q')?document.getElementById('questionFilters'):fl).append(b)}
+for(const tab of TABS){const b=el('button','filter-btn',tab.label);b.type='button';b.dataset.tab=tab.id;b.onclick=()=>{active=tab.id;render()};(tab.id.startsWith('q')?document.getElementById('questionFilters'):fl).append(b)}
 function tabItems(){return ITEMS.filter(item=>matches(item,active))}
 function render(){
   const t=q.value.toLowerCase();let shown=0,good=0,total=0;
@@ -1067,12 +1067,12 @@ function render(){
     for(const [button,key] of [[item.ok,'ok'],[item.fix,'fix'],[item.del,'del']]){button.classList.toggle('active',p===key);if(key==='del')button.textContent=p==='del'?'Restore':'Delete'}
     if(matches(item,active)&&p!=='del'){total++;if(p==='ok')good++}
   }
-  for(const b of document.querySelectorAll('.sidebar-nav button[data-tab]')){const selected=b.dataset.tab===active;b.classList.toggle('active',selected);b.setAttribute('aria-selected',selected?'true':'false')}
+  for(const b of document.querySelectorAll('.sidebar-nav button[data-tab]')){const selected=b.dataset.tab===active;b.classList.toggle('active',selected);if(selected)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')}
   pt.textContent=good+' / '+total+' look good';pf.style.width=(total?100*good/total:0)+'%';
   const label=TABS.find(t=>t.id===active)?.label||'';
-  const hint=active==='combined-people'?'These layouts use the existing People cards as live source slots. The note on each layout says what position and lines mean. Changes to source cards appear on reload.':active.startsWith('q')?'Every SVG identified for this question appears here. The same SVG is shared with its subject tab; saved edits follow it across both views.':active.startsWith('triangle-')?'Triangle materials are grouped here. Triangle Etymology and Triangle People will show any matching triangle SVGs included in this file.':'This tab collects SVGs by subject. Blank Feedback cards are linked to original Purple Book answer positions and can be edited or downloaded.';
+  const hint=active==='combined-people'?'These layouts use the existing People cards as live source slots. The note on each layout says what position and lines mean. Changes to source cards appear on reload.':active.startsWith('q')?'Every SVG identified for this question appears here. The same SVG is shared with its subject tab; saved edits follow it across both views.':active.startsWith('triangle-')?'Triangle materials are grouped here. Triangle Etymology and Triangle People will show any matching triangle SVGs included in this file.':'Browse the artwork in this category. Use search or status to narrow the results.';
   viewHelp.textContent=label+' · '+shown+' visible SVG'+(shown===1?'':'s')+'. '+hint+(active==='feedback'?' · Source version: Feedback clean v4':'');
-  let empty=g.querySelector('.empty-state');if(!shown){if(!empty){empty=el('div','empty-state');empty.className='empty-state';g.append(empty)}empty.textContent='No SVGs match this tab and the current search or status filter.'}else if(empty)empty.remove();
+  let empty=g.querySelector('.empty-state');if(!shown){if(!empty){empty=el('div','empty-state');empty.className='empty-state';g.append(empty)}empty.textContent='No drawings match this view and your current filters. Try clearing the search or choosing All status.'}else if(empty)empty.remove();
 }
 const sidebar=document.getElementById('librarySidebar'),sidebarToggle=document.getElementById('sidebarToggle');
 function setSidebarOpen(open){sidebar.hidden=!open;sidebarToggle.setAttribute('aria-expanded',String(open));sidebarToggle.textContent=open?'◀ Hide sidebar':'▶ Show sidebar'}
