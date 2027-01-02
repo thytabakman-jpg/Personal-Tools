@@ -1,15 +1,3 @@
-/* AI navigation: production renderer ownership map
- * 1. Canvas sizing, native camera, perspective and terminal coordinate contract.
- * 2. Shared hull, alpha occupancy and drawing primitives.
- * 3. Portal geometry and triangle surface painting.
- * 4. Relationship glyph painting and stage scene composition.
- * 5. drawCurrent(): top-level scene/transition dispatch.
- *
- * Ownership boundary: semantic stage coordinates live in semantic-geometry.js;
- * reviewed terminal identities live in terminal-objects.js; animation timing
- * lives in animation.js. Keep the single cameraVector/project authority here.
- * When changing an output, inspect the manifest order and Gallery/OBS consumers.
- */
 /*
  * geometry.js | Native Canvas camera, geometry and scene renderer
  *
@@ -84,8 +72,7 @@
  * - Publication uses the documented qualified release, not manual edits to
  *   generated docs/Triangles assets.
  */
-// === Native camera and scene renderer ===
-// === Canvas sizing and camera projection ===
+// === Canvas sizing and canonical camera projection ===
 let visualReady=false;
 // Resize is a display operation, not a transition: redraw only when settled.
 function resize() {
@@ -893,6 +880,8 @@ function drawThoughtsDiscrepancyTransition(){
 }
 
 // === Scene rendering dispatch (transition selection) ===
+// Entry point: dispatch to Ought, detail, Thoughts, terminal or ordinary scene.
+// Camera projection remains in this file; semantic placement remains external.
 function drawCurrent(interactive=true){
  if(interactive)clearDetailVertices();
  if(viewModeMotion){
