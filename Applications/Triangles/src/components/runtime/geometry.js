@@ -849,6 +849,29 @@ function drawScene(k, camera, opts = {}) {
     return pts;
 }
 
+// === Thoughts discrepancy transition: owns its expansion and return frames ===
+// Returns true only when this transition has painted the current frame.
+function drawThoughtsDiscrepancyTransition(){
+ if(current()==='Thoughts'&&(selectedRelation==='Discrepancy'||leafTransition?.key==='Discrepancy')){
+  const camera=view(),o=origin(camera),a=leafTransition;
+  const {raw,p:progress}=motionContainmentProgress(a);
+  if(a?.direction==='out'&&raw>=1){leafTransition=null;drawAny(current(),camera,{interactive});return true;}
+  if(progress<1){
+   drawAny(current(),camera,{alpha:1-progress});
+   const points=coords('Thoughts',camera),v=points.find(q=>q.n==='Ought'),w=points.find(q=>q.n==='Is');
+   const at=v&&w?{x:(v.x+w.x)/2,y:(v.y+w.y)/2}:a.at;
+   const length=v&&w?Math.hypot(v.x-w.x,v.y-w.y):null;
+   const radius=length===null?null:thoughtsProductTileRadius(length,camera.zoom);
+   const initial=radius===null?a.initialScale:clamp(radius/(2*thoughtsProductRadius()*camera.zoom),.04,1);
+   const scale=initial+(1-initial)*progress;
+   ctx.save();ctx.translate(at.x+(o.x-at.x)*progress,at.y+(o.y-at.y)*progress);ctx.scale(scale,scale);ctx.translate(-o.x,-o.y);
+   ctx.globalAlpha*=ease(clamp(progress/.18,0,1));drawThoughtsProductSpace(camera);ctx.restore();
+  }else{leafTransition=null;drawThoughtsProductSpace(camera);}
+  return true;
+ }
+ return false;
+}
+
 // === Scene rendering dispatch (transition selection) ===
 function drawCurrent(interactive=true){
  if(interactive)clearDetailVertices();
@@ -863,23 +886,7 @@ function drawCurrent(interactive=true){
  }
  if(drawOughtNativeStage(interactive)){if(interactive&&!oughtNativeMotion)drawReturnContext();return;}
  if(activeDetail()){if(interactive){hit=[];edgeHit=[];}return;}
- if(current()==='Thoughts'&&(selectedRelation==='Discrepancy'||leafTransition?.key==='Discrepancy')){
-  const camera=view(),o=origin(camera),a=leafTransition;
-  const {raw,p:progress}=motionContainmentProgress(a);
-  if(a?.direction==='out'&&raw>=1){leafTransition=null;drawAny(current(),camera,{interactive});return;}
-  if(progress<1){
-   drawAny(current(),camera,{alpha:1-progress});
-   const points=coords('Thoughts',camera),v=points.find(q=>q.n==='Ought'),w=points.find(q=>q.n==='Is');
-   const at=v&&w?{x:(v.x+w.x)/2,y:(v.y+w.y)/2}:a.at;
-   const length=v&&w?Math.hypot(v.x-w.x,v.y-w.y):null;
-   const radius=length===null?null:thoughtsProductTileRadius(length,camera.zoom);
-   const initial=radius===null?a.initialScale:clamp(radius/(2*thoughtsProductRadius()*camera.zoom),.04,1);
-   const scale=initial+(1-initial)*progress;
-   ctx.save();ctx.translate(at.x+(o.x-at.x)*progress,at.y+(o.y-at.y)*progress);ctx.scale(scale,scale);ctx.translate(-o.x,-o.y);
-   ctx.globalAlpha*=ease(clamp(progress/.18,0,1));drawThoughtsProductSpace(camera);ctx.restore();
-  }else{leafTransition=null;drawThoughtsProductSpace(camera);}
-  return;
- }
+ if(drawThoughtsDiscrepancyTransition())return;
  if(leafTransition?.key&&graphLeaf(leafTransition.key)){drawLeafDive(leafTransition.key,interactive);return;}
  if(graphLeaf(selected)){drawLeafDive(selected,interactive);return;}
  drawAny(current(),view(),{interactive});if(interactive)drawReturnContext();
