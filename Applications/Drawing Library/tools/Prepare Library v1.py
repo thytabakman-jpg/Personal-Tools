@@ -16,8 +16,12 @@ import subprocess
 import sys
 
 HOOK_MARKER = '# Drawing Library managed pre-commit sync v1'
-CANONICAL_PREFIXES = ('docs/Drawings/', 'docs/Feedback/', 'Applications/Drawing Library/src/', 'Applications/Drawing Library/catalogues/')
+CANONICAL_PREFIXES = ('docs/Drawings/', 'docs/Feedback/')
 CANONICAL_EXACT = {
+    'docs/Library App v1.js', 'docs/Library Sidebar v1.js', 'docs/Library Identity Registry v1.js', 'docs/Library Styles v1.css',
+    'docs/Library Catalogue v1.js', 'docs/People Catalogue v1.js',
+    'docs/Feedback Catalogue v1.js', 'docs/Blank Feedback Catalogue v1.js',
+    'docs/Question Card Map v1.json',
     'docs/Card Links v1.py', 'docs/Check Library v1.py',
     'docs/Check Artwork Mirror v1.py', 'docs/Inventory Library v1.py',
     'docs/Sync Artwork v1.py', 'docs/Sync Library v1.py',
@@ -35,7 +39,7 @@ def install_hook():
     hook.parent.mkdir(parents=True, exist_ok=True)
     if hook.exists() and HOOK_MARKER not in hook.read_text(encoding='utf-8'):
         raise RuntimeError(f'Existing pre-commit hook left untouched: {hook}')
-    script = f'''#!/usr/bin/env python3\n{HOOK_MARKER}\nimport pathlib, subprocess, sys\nrepo = pathlib.Path(subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], text=True).strip())\nchanged = subprocess.check_output(['git', 'diff', '--cached', '--name-only', '-z'], cwd=repo).decode().split('\\0')\ncanonical = {CANONICAL_EXACT!r}\nif any(p.startswith({CANONICAL_PREFIXES!r}) or p in canonical for p in changed):\n    unstaged = subprocess.check_output(['git', 'diff', '--name-only', '-z', '--', 'docs/Drawings', 'docs/Feedback', 'Applications/Drawing Library/src', 'Applications/Drawing Library/catalogues', 'docs/Artwork Index/Refresh Index.py'], cwd=repo).decode().split('\\0')\n    if any(unstaged):\n        sys.exit('Canonical files have unstaged changes; stage or stash them before committing to avoid mixing versions')\n    subprocess.run([sys.executable, str(repo / 'docs/Prepare Library v1.py'), '--write'], cwd=repo, check=True)\n    subprocess.run(['git', 'add', '--', 'docs/Artwork Index'], cwd=repo, check=True)\n    subprocess.run([sys.executable, str(repo / 'docs/Prepare Library v1.py'), '--check'], cwd=repo, check=True)\n'''
+    script = f'''#!/usr/bin/env python3\n{HOOK_MARKER}\nimport pathlib, subprocess, sys\nrepo = pathlib.Path(subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], text=True).strip())\nchanged = subprocess.check_output(['git', 'diff', '--cached', '--name-only', '-z'], cwd=repo).decode().split('\\0')\ncanonical = {CANONICAL_EXACT!r}\nif any(p.startswith({CANONICAL_PREFIXES!r}) or p in canonical for p in changed):\n    unstaged = subprocess.check_output(['git', 'diff', '--name-only', '-z', '--', 'docs/Drawings', 'docs/Feedback', 'docs/Library App v1.js', 'docs/Library Sidebar v1.js', 'docs/Library Identity Registry v1.js', 'docs/Library Styles v1.css', 'docs/Library Catalogue v1.js', 'docs/People Catalogue v1.js', 'docs/Feedback Catalogue v1.js', 'docs/Blank Feedback Catalogue v1.js', 'docs/Question Card Map v1.json', 'docs/Artwork Index/Refresh Index.py'], cwd=repo).decode().split('\\0')\n    if any(unstaged):\n        sys.exit('Canonical files have unstaged changes; stage or stash them before committing to avoid mixing versions')\n    subprocess.run([sys.executable, str(repo / 'docs/Prepare Library v1.py'), '--write'], cwd=repo, check=True)\n    subprocess.run(['git', 'add', '--', 'docs/Artwork Index'], cwd=repo, check=True)\n    subprocess.run([sys.executable, str(repo / 'docs/Prepare Library v1.py'), '--check'], cwd=repo, check=True)\n'''
     hook.write_text(script, encoding='utf-8')
     hook.chmod(hook.stat().st_mode | 0o111)
     print('Installed managed pre-commit artwork-index preparation:', hook)
@@ -72,7 +76,11 @@ def main():
             "People Catalogue v1.js", "Feedback Catalogue v1.js",
             "Blank Feedback Catalogue v1.js",
         ]:
-            run("node", "--check", str(ROOT / path))
+            canonical = ROOT / path
+            if not canonical.is_file():
+                owner = "catalogues" if "Catalogue" in path else "src"
+                canonical = REPO / "Applications" / "Drawing Library" / owner / path
+            run("node", "--check", str(canonical))
         print("PASS: source artwork navigation, catalogue references and JS syntax")
         return 0
     except (subprocess.CalledProcessError, FileNotFoundError, RuntimeError, OSError) as error:
