@@ -34,8 +34,9 @@
 </select>
 <button id="exportReview" class="review-only">Export review</button>
 </div>
-<nav id="filters" aria-label="Object categories">
+<nav id="filters" aria-label="Object geometry categories">
 </nav>
+<label class="meta" for="roleFilter">Conceptual role <select id="roleFilter" aria-label="Filter by conceptual role"></select></label>
 </header>
 <!-- === Main Gallery Grid === -->
 <main>
@@ -108,7 +109,7 @@
 </div>
 </dialog>
 <!-- === Footer === -->
-<footer>Source-derived gallery. Review choices stay in this browser and can be exported. Native transition playback remains pending. <span id="buildIdentity">Public Triangle renderer: __SOURCE_DIGEST__</span></footer>
+<footer>Source-derived gallery. Review choices stay in this browser and can be exported. Geometric categories and conceptual roles are independent; native transition playback is not yet a Gallery object category. <span id="buildIdentity">Public Triangle renderer: __SOURCE_DIGEST__</span></footer>
 <script>
 /*__GALLERY_INTERFACE__*/
 </script></html>
